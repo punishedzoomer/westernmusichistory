@@ -1,174 +1,115 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>A History of Western Music — Finals Revision Edition</title>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body>
 
-  <!-- Top Header & Progress Bar -->
+  <!-- Slim Frosted Sticky Header -->
   <header class="top-header">
     <div class="header-inner">
       <div class="brand">
         <div class="brand-icon">𝄞</div>
         <div>
-          <h1>A History of Western Music — Finals Study Edition</h1>
-          <p>Prof. Chae Sooah (채수아) · Romantic Era to 20th/21st Centuries · 25 Theory MCQs + 15 Listening MCQs</p>
+          <h1>A History of Western Music — Finals</h1>
+          <p>Prof. Chae Sooah (채수아) · Romantic to 20th/21st C. · 25 Theory + 15 Listening</p>
         </div>
       </div>
-      <div class="stats-pills">
-        <div class="stat-pill"><span class="dot" style="background:var(--green)"></span><span id="stat-mastered">0 / 58 Mastered</span></div>
-        <div class="stat-pill"><span class="dot" style="background:var(--brass)"></span><span id="stat-flagged">0 Flagged</span></div>
-        <div class="stat-pill"><span class="dot" style="background:var(--accent)"></span><span id="stat-listen-score">Listening: 0/0 (0%)</span></div>
-        <div class="stat-pill"><span class="dot" style="background:var(--border-dark)"></span><span id="stat-theory-score">Theory: 0/0 (0%)</span></div>
-        <a class="btn btn-sm" href="../">← Midterm Edition</a>
+
+      <div class="header-right">
+        <div class="stats-pills">
+          <div class="stat-pill mastery-pill">
+            <span class="dot" style="background:var(--green)"></span>
+            <span id="stat-mastered">0 / 58 Mastered</span>
+            <span class="mastery-mini-bar"><span id="mastery-bar-fill" class="mastery-mini-fill"></span></span>
+          </div>
+          <div class="stat-pill"><span class="dot" style="background:var(--brass)"></span><span id="stat-flagged">0 Flagged</span></div>
+          <div class="stat-pill"><span class="dot" style="background:var(--accent)"></span><span id="stat-listen-score">Listening: 0/0 (0%)</span></div>
+          <div class="stat-pill"><span class="dot" style="background:var(--text-muted)"></span><span id="stat-theory-score">Theory: 0/0 (0%)</span></div>
+        </div>
+        <button class="btn btn-sm btn-pill" id="btn-theme-toggle" title="Toggle Light / Dark Mode">☾ Dark</button>
+        <a class="btn btn-sm btn-pill" href="../">← Midterm</a>
       </div>
     </div>
 
-    <!-- Navigation Tabs -->
+    <!-- Segmented Navigation Tabs -->
     <nav class="nav-tabs">
       <button class="nav-tab active" data-target="view-blind-quiz">I. Blind Listening Quiz</button>
-      <button class="nav-tab" data-target="view-traps">II. Confusable Pairs (10 Groups)</button>
-      <button class="nav-tab" data-target="view-library">III. Repertoire Index (58 Works)</button>
-      <button class="nav-tab" data-target="view-notes">IV. Reconstructed Lecture Notes</button>
-      <button class="nav-tab" data-target="view-mock-exam">V. 40-Question Mock Final Exam</button>
+      <button class="nav-tab" data-target="view-traps">II. Confusable Pairs (10)</button>
+      <button class="nav-tab" data-target="view-library">III. Repertoire Index (58)</button>
+      <button class="nav-tab" data-target="view-notes">IV. Lecture Notes (47)</button>
+      <button class="nav-tab" data-target="view-mock-exam">V. Mock Final Exam (40 Qs)</button>
     </nav>
   </header>
 
   <main class="container">
 
-    <!-- Persistent Blind-Capable YouTube Audio Deck -->
-    <section class="audio-deck">
-      <div class="yt-box">
-        <div id="yt-player"></div>
-        <div id="local-audio-card" class="local-audio-card hidden">
-          <div class="disc-icon">𝄞</div>
-          <div class="audio-stream-label">Direct Audio Stream Active</div>
-          <div id="local-audio-title" class="audio-stream-title">Track Name</div>
-          <div id="local-audio-time" class="audio-stream-time">0:00 / 0:00</div>
-          <div class="audio-stream-note">Bypassing YouTube embed restriction via cached high-fidelity audio</div>
-        </div>
-        <div id="blind-curtain" class="blind-curtain">
-          <div class="curtain-icon">𝄽</div>
-          <div class="curtain-title">Blind Examination Screen</div>
-          <div class="curtain-sub">Title and video concealed until answer submission</div>
-        </div>
-      </div>
-
-      <div class="deck-controls">
-        <div class="deck-now-playing">
-          <div>
-            <div class="now-playing-label" id="deck-title">Ready — Select "Next Blind Track" below to begin</div>
-            <div class="now-playing-sub" id="deck-sub">58 required Finals listening works configured with Prof. Chae's exact timestamps</div>
-          </div>
-          <div style="display:flex;align-items:center;gap:8px;">
-            <span id="deck-playlist-counter" class="playlist-counter-pill">Track 1 of 58 · All Works</span>
-            <a id="deck-yt-link" class="btn btn-sm" href="#" target="_blank" rel="noopener" style="display:none;">Open Source ↗</a>
-          </div>
-        </div>
-
-        <div class="deck-playlist-bar">
-          <label for="deck-category-select">Playlist Scope:</label>
-          <select id="deck-category-select">
-            <optgroup label="Complete Repertoire">
-              <option value="all" selected>All 58 Finals Works (Complete)</option>
-            </optgroup>
-            <optgroup label="By Style & Era">
+    <!-- =================================================================== -->
+    <!-- VIEW 1: BLIND DROP-THE-NEEDLE LISTENING TRAINER                     -->
+    <!-- =================================================================== -->
+    <section id="view-blind-quiz" class="view-section active">
+      <div class="quiz-stage">
+        <div class="control-bar">
+          <div class="filter-group">
+            <label for="quiz-pool-filter">Scope:</label>
+            <select id="quiz-pool-filter">
+              <option value="all">All 58 Finals Works</option>
+              <option value="unmastered">Unmastered Works Only</option>
+              <option value="flagged">! Flagged Works Only</option>
+              <option value="traps">§ Confusable Trap Works Only</option>
+              <option value="timestamps">† Timestamp-Cued Only (9 works)</option>
               <option value="era:Romantic">Early &amp; High Romantic (#1–#19)</option>
               <option value="era:Opera">Romantic &amp; Verismo Opera (#20–#27)</option>
               <option value="era:Nationalism">Nationalism (#28–#39)</option>
               <option value="era:LateRomantic">Late Romantic (#40–#47)</option>
               <option value="era:Impressionism">Impressionism (#48–#51)</option>
               <option value="era:Modern">20th Century Modern (#52–#58)</option>
-            </optgroup>
-            <optgroup label="By Composer Cluster">
               <option value="comp:EarlyGerman">Schubert, Schumann &amp; Mendelssohn (#1–#5)</option>
               <option value="comp:Virtuoso">Chopin, Liszt, Berlioz &amp; Brahms (#8–#15)</option>
-              <option value="comp:French19">Saint-Saëns &amp; Offenbach (#16–#19)</option>
               <option value="comp:ItalianOpera">Bizet, Leoncavallo, Mascagni, Verdi &amp; Puccini (#20–#27)</option>
               <option value="comp:Russian">Russian Masters (#32–#39, #52, #53, #57)</option>
               <option value="comp:WagnerStrauss">Wagner, Mahler &amp; R./J. Strauss (#40–#45)</option>
               <option value="comp:French20American">Debussy, Ravel &amp; Gershwin (#48–#51, #55–#56)</option>
-            </optgroup>
-            <optgroup label="By Musical Genre">
-              <option value="genre:Piano">Solo Piano &amp; Character Pieces (9 works)</option>
-              <option value="genre:Concerto">Concertos &amp; Rhapsody (7 works)</option>
-              <option value="genre:Symphony">Symphonies, Suites &amp; Tone Poems (19 works)</option>
-              <option value="genre:Vocal">Lieder, Opera Arias &amp; Choral (12 works)</option>
-              <option value="genre:Dance">Waltzes, Marches &amp; Folk Dances (7 works)</option>
-              <option value="genre:Strings">Solo Violin, Cello &amp; Guitar (6 works)</option>
-            </optgroup>
-            <optgroup label="Study Focus">
-              <option value="traps">§ Confusable Trap Works Only</option>
-              <option value="timestamps">† Timestamp-Cued Works Only (9 works)</option>
-              <option value="unmastered">Unmastered Works Only</option>
-              <option value="flagged">! Flagged for Review Only</option>
-            </optgroup>
-          </select>
+            </select>
+
+            <label for="quiz-drop-mode" style="margin-left:6px;">Needle:</label>
+            <select id="quiz-drop-mode">
+              <option value="cue">Professor's Cue / Opening</option>
+              <option value="random">⤮ Random Mid-Movement Drop</option>
+              <option value="theme">⇥ Direct Main Theme Entry</option>
+            </select>
+          </div>
+
+          <button class="btn btn-primary btn-pill" id="btn-next-listen-q">▸ Next Blind Track <span class="kbd">N</span></button>
         </div>
 
-        <div class="btn-row">
-          <button class="btn" id="btn-prev-track" title="Previous Track in Category (P or [)">⏮ Prev</button>
-          <button class="btn btn-primary" id="btn-play-pause">▸ / ❚❚ Play · Pause <span class="kbd">Space</span></button>
-          <button class="btn" id="btn-next-track" title="Next Track in Category (N or ])">⏭ Next</button>
-          <button class="btn btn-gold" id="btn-toggle-loop" title="Toggle Auto-Advance & Looping (L)">↻ Loop: ON</button>
-          <button class="btn" id="btn-replay-cue">↻ Replay Cue <span class="kbd">R</span></button>
-          <button class="btn" id="btn-jump-theme">⇥ Main Theme</button>
-          <button class="btn" id="btn-random-drop">⤮ Random Drop <span class="kbd">J</span></button>
-          <button class="btn" id="btn-plus-15">+15s →</button>
-          <button class="btn" id="btn-toggle-curtain">[ Toggle Blind Screen ]</button>
+        <div class="quiz-card">
+          <div class="quiz-header">
+            <span class="track-num">§ I · Blind Listening Examination</span>
+            <span style="font-size:12px;color:var(--text-muted);font-family:var(--font-mono);">Keys: <span class="kbd">Space</span> play · <span class="kbd">1</span>–<span class="kbd">4</span> select · <span class="kbd">N</span> next · <span class="kbd">J</span> drop</span>
+          </div>
+
+          <div class="listening-stage-banner">
+            <div class="wave-status" id="quiz-wave-status">
+              <div class="wave-bars"><span></span><span></span><span></span><span></span></div>
+              <div>
+                <div style="font-size:13px;font-weight:700;color:var(--text);" id="quiz-stage-label">Ready — Press Play or Space to drop the needle</div>
+                <div style="font-size:11.5px;color:var(--text-muted);font-family:var(--font-mono);" id="quiz-stage-sub">Blind curtain active · Video &amp; title concealed</div>
+              </div>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-sm btn-pill" onclick="document.getElementById('btn-replay-cue').click()">↻ Replay Cue</button>
+              <button class="btn btn-sm btn-pill" onclick="document.getElementById('btn-random-drop').click()">⤮ Random Drop</button>
+            </div>
+          </div>
+
+          <div class="quiz-prompt">Identify the work currently playing from the Finals Listening List:</div>
+          <div id="listening-quiz-options" class="options-grid"></div>
+          <div id="listening-quiz-feedback" class="feedback-box"></div>
         </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- VIEW 1: BLIND DROP-THE-NEEDLE LISTENING TRAINER                     -->
-    <!-- =================================================================== -->
-    <section id="view-blind-quiz" class="view-section active">
-      <div class="control-bar">
-        <div class="filter-group">
-          <label for="quiz-pool-filter">Repertoire Scope:</label>
-          <select id="quiz-pool-filter">
-            <option value="all">All 58 Finals Works</option>
-            <option value="unmastered">Unmastered Works Only</option>
-            <option value="flagged">! Flagged Works Only (Confused / Review)</option>
-            <option value="traps">§ Confusable Trap Works Only</option>
-            <option value="timestamps">† Timestamp-Cued Works Only (#8, #18, #31, #33, #35, #38, #39, #41, #54)</option>
-            <option value="era:Romantic">Early &amp; High Romantic (#1–#19)</option>
-            <option value="era:Opera">Romantic &amp; Verismo Opera (#20–#27)</option>
-            <option value="era:Nationalism">Nationalism (#28–#39)</option>
-            <option value="era:LateRomantic">Late Romantic (#40–#47)</option>
-            <option value="era:Impressionism">Impressionism (#48–#51)</option>
-            <option value="era:Modern">20th Century Modern (#52–#58)</option>
-            <option value="comp:EarlyGerman">Schubert, Schumann &amp; Mendelssohn (#1–#5)</option>
-            <option value="comp:Virtuoso">Chopin, Liszt, Berlioz &amp; Brahms (#8–#15)</option>
-            <option value="comp:ItalianOpera">Bizet, Leoncavallo, Mascagni, Verdi &amp; Puccini (#20–#27)</option>
-            <option value="comp:Russian">Russian Masters (#32–#39, #52, #53, #57)</option>
-            <option value="comp:WagnerStrauss">Wagner, Mahler &amp; R./J. Strauss (#40–#45)</option>
-            <option value="comp:French20American">Debussy, Ravel &amp; Gershwin (#48–#51, #55–#56)</option>
-          </select>
-
-          <label for="quiz-drop-mode" style="margin-left:8px;">Needle Position:</label>
-          <select id="quiz-drop-mode">
-            <option value="cue">Professor's Cue / Opening (0:00 or Specified Time)</option>
-            <option value="random">⤮ Random Mid-Movement Drop (Exam Simulation)</option>
-            <option value="theme">⇥ Direct Main Theme / 18th Var. Entry</option>
-          </select>
-        </div>
-
-        <button class="btn btn-primary" id="btn-next-listen-q">▸ Next Blind Track <span class="kbd">N</span></button>
-      </div>
-
-      <div class="quiz-card">
-        <div class="quiz-header">
-          <span class="track-num">§ I · Blind Listening Examination</span>
-          <span style="font-size:12px;color:var(--text-muted);font-family:var(--font-mono);">Keys: <span class="kbd">1</span>–<span class="kbd">4</span> select · <span class="kbd">N</span> next · <span class="kbd">J</span> random drop</span>
-        </div>
-        <div class="quiz-prompt">Identify the work currently playing from the Finals Listening List:</div>
-        <div id="listening-quiz-options" class="options-grid"></div>
-        <div id="listening-quiz-feedback" class="feedback-box"></div>
       </div>
     </section>
 
@@ -178,7 +119,7 @@
     <section id="view-traps" class="view-section">
       <div class="control-bar">
         <div>
-          <h2 style="font-family:var(--font-serif);font-size:19px;">§ II · The Ten Confusable Finals Repertoire Groups</h2>
+          <h2 style="font-family:var(--font-serif);font-size:18px;">§ II · The Ten Confusable Finals Repertoire Groups</h2>
           <p style="font-size:13px;color:var(--text-muted);">Compare similar-sounding works side-by-side using ▸ Play Cue or ⤮ Mid-Track Drop to isolate their distinguishing musical fingerprints.</p>
         </div>
       </div>
@@ -192,9 +133,9 @@
       <div class="control-bar">
         <div class="filter-group">
           <label for="lib-search">Filter:</label>
-          <input type="text" id="lib-search" placeholder="Composer, title, Op./D., instrument, film..." style="min-width:250px;" />
+          <input type="text" id="lib-search" placeholder="Composer, title, Op./D., instrument, film..." style="min-width:240px;" />
 
-          <label for="lib-era-filter">Era / Style:</label>
+          <label for="lib-era-filter">Era:</label>
           <select id="lib-era-filter">
             <option value="all">All Styles (58)</option>
             <option value="Romantic">Early &amp; High Romantic (19)</option>
@@ -213,7 +154,10 @@
             <option value="mastered">✓ Mastered Only</option>
           </select>
         </div>
-        <div id="lib-count-label" style="font-size:12.5px;color:var(--text-muted);font-family:var(--font-mono);">Showing 58 of 58 works</div>
+        <div class="btn-row">
+          <button class="btn btn-sm btn-pill" id="btn-toggle-all-details">Expand All Details ▾</button>
+          <div id="lib-count-label" style="font-size:12px;color:var(--text-muted);font-family:var(--font-mono);">Showing 58 of 58 works</div>
+        </div>
       </div>
 
       <div id="library-grid" class="tracks-grid"></div>
@@ -223,10 +167,12 @@
     <!-- VIEW 4: RECONSTRUCTED PPT 3 & PPT 4 LECTURE NOTES + CHEAT SHEETS    -->
     <!-- =================================================================== -->
     <section id="view-notes" class="view-section">
-      <!-- High-Yield Finals Exam Cheat Sheet Table -->
-      <div class="slide-card">
-        <h2 style="font-family:var(--font-serif);font-size:19px;color:var(--accent);margin-bottom:12px;">§ IV.A · Finals Reference Compendium: Schools, Techniques &amp; -isms</h2>
-        <div style="overflow-x:auto;">
+      <details class="slide-card compendium-details" open>
+        <summary>
+          <h2 style="font-family:var(--font-serif);font-size:18px;color:var(--accent);">§ IV.A · Finals Reference Compendium: Schools, Techniques &amp; -isms</h2>
+          <span class="compendium-chevron">▾</span>
+        </summary>
+        <div style="overflow-x:auto;margin-top:8px;">
           <table class="cheat-table">
             <thead>
               <tr>
@@ -282,20 +228,20 @@
             </tbody>
           </table>
         </div>
-      </div>
+      </details>
 
       <div class="control-bar" style="display:block;">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
           <div class="filter-group">
             <label for="notes-deck-filter">Deck:</label>
-            <select id="notes-deck-filter" style="max-width:280px;">
+            <select id="notes-deck-filter" style="max-width:270px;">
               <option value="all">Both Decks (All 47 Slides)</option>
               <option value="ppt3">PPT 3: The Romantic Period (Slides 1–36)</option>
               <option value="ppt4">PPT 4: 20th &amp; 21st Centuries (Slides 1–11)</option>
             </select>
 
             <label for="notes-era-filter">Unit:</label>
-            <select id="notes-era-filter" style="max-width:220px;">
+            <select id="notes-era-filter" style="max-width:210px;">
               <option value="all">All Units</option>
               <option value="Overview">Romantic Overview &amp; Program/Absolute</option>
               <option value="EarlyRomantic">Early Romantics (Schubert–Saint-Saëns)</option>
@@ -309,7 +255,7 @@
             <label for="notes-search">Search:</label>
             <input type="text" id="notes-search" placeholder="Eusebius, Leitmotif, Verismo, 12-tone..." style="width:220px;" />
           </div>
-          <div id="notes-count-label" style="font-size:12.5px;color:var(--text-muted);font-family:var(--font-mono);">Showing 47 slide lecture modules</div>
+          <div id="notes-count-label" style="font-size:12px;color:var(--text-muted);font-family:var(--font-mono);">Showing 47 slide lecture modules</div>
         </div>
         <div id="slides-jump-bar" style="display:flex;flex-wrap:wrap;gap:5px;width:100%;max-height:112px;overflow-y:auto;margin-top:10px;padding-top:10px;border-top:1px solid var(--border);"></div>
       </div>
@@ -321,27 +267,139 @@
     <!-- VIEW 5: 40-QUESTION MOCK FINAL EXAM & THEORY DRILL                  -->
     <!-- =================================================================== -->
     <section id="view-mock-exam" class="view-section">
-      <div class="control-bar">
-        <div>
-          <h2 style="font-family:var(--font-serif);font-size:19px;">§ V · Written &amp; Listening Finals Simulator (25 Theory + 15 Listening)</h2>
-          <p style="font-size:13px;color:var(--text-muted);">Select an examination mode below. Keys <span class="kbd">1</span>–<span class="kbd">4</span> submit an option; <span class="kbd">Enter</span> or <span class="kbd">N</span> advances.</p>
+      <div class="quiz-stage">
+        <div class="control-bar">
+          <div>
+            <h2 style="font-family:var(--font-serif);font-size:18px;">§ V · Written &amp; Listening Finals Simulator (25 Theory + 15 Listening)</h2>
+            <p style="font-size:13px;color:var(--text-muted);">Keys <span class="kbd">1</span>–<span class="kbd">4</span> submit an option; <span class="kbd">Enter</span> or <span class="kbd">N</span> advances.</p>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary btn-pill" onclick="window.startExamMode('mock40')">I. 40-Q Mock Final (25+15)</button>
+            <button class="btn btn-pill" onclick="window.startExamMode('theory25')">II. 25-Q Theory</button>
+            <button class="btn btn-pill" onclick="window.startExamMode('theoryAll')">III. All 60 Theory Qs</button>
+            <button class="btn btn-red btn-pill" onclick="window.startExamMode('theoryMissed')">! Retry Missed</button>
+          </div>
         </div>
-        <div class="btn-row">
-          <button class="btn btn-primary" onclick="window.startExamMode('mock40')">I. Full 40-Q Mock Final (25 Theory + 15 Listening)</button>
-          <button class="btn" onclick="window.startExamMode('theory25')">II. 25-Q Theory Examination</button>
-          <button class="btn" onclick="window.startExamMode('theoryAll')">III. Complete 60-Q Theory Bank</button>
-          <button class="btn btn-red" onclick="window.startExamMode('theoryMissed')">! Retry Missed Questions</button>
-        </div>
-      </div>
 
-      <div id="exam-stage"></div>
+        <div id="exam-stage"></div>
+      </div>
     </section>
 
   </main>
 
+  <!-- Floating PiP Video Popover (Always mounted in DOM so YouTube IFrame plays cleanly) -->
+  <div id="pip-popover" class="pip-popover">
+    <div class="pip-header">
+      <span>♪ Stage Monitor (Video Preview)</span>
+      <button class="btn btn-sm" id="btn-pip-close" style="padding:2px 7px;">✕</button>
+    </div>
+    <div class="yt-box">
+      <div id="yt-player"></div>
+      <div id="local-audio-card" class="local-audio-card hidden">
+        <div class="disc-icon">𝄞</div>
+        <div class="audio-stream-label">Direct Audio Stream Active</div>
+        <div id="local-audio-title" class="audio-stream-title">Track Name</div>
+        <div id="local-audio-time" class="audio-stream-time">0:00 / 0:00</div>
+        <div class="audio-stream-note">Bypassing YouTube embed restriction via cached audio</div>
+      </div>
+      <div id="blind-curtain" class="blind-curtain">
+        <div class="curtain-icon">𝄽</div>
+        <div class="curtain-title">Blind Examination Screen</div>
+        <div class="curtain-sub">Title and video concealed until answer submission</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Persistent Glassmorphic Bottom Player Dock -->
+  <footer class="player-dock" id="player-dock">
+    <div class="dock-scrubber-row">
+      <span class="dock-time" id="dock-time-cur">0:00</span>
+      <input type="range" id="dock-scrubber" class="dock-scrubber" min="0" max="100" value="0" aria-label="Seek timeline" />
+      <span class="dock-time" id="dock-time-dur">0:00</span>
+    </div>
+
+    <div class="dock-main">
+      <!-- Left: Now Playing Info -->
+      <div class="dock-left">
+        <div class="dock-art-badge" id="dock-art-badge">
+          <span class="dock-clef">𝄞</span>
+          <div class="wave-bars"><span></span><span></span><span></span><span></span></div>
+        </div>
+        <div class="dock-meta">
+          <div class="now-playing-label" id="deck-title">Ready — Select "Next Blind Track" to begin</div>
+          <div class="now-playing-sub" id="deck-sub">58 Finals works · Prof. Chae's exact cue timestamps</div>
+        </div>
+        <span id="deck-playlist-counter" class="playlist-counter-pill">1 of 58 · All</span>
+      </div>
+
+      <!-- Center: Transport Controls -->
+      <div class="dock-center">
+        <button class="btn btn-icon" id="btn-prev-track" title="Previous Track (P or [)">⏮</button>
+        <button class="btn btn-play-circle" id="btn-play-pause" title="Play / Pause (Space)">▸</button>
+        <button class="btn btn-icon" id="btn-next-track" title="Next Track (])">⏭</button>
+        <button class="btn btn-sm btn-pill btn-gold" id="btn-toggle-loop" title="Toggle Auto-Advance & Looping (L)">↻ Loop</button>
+        <button class="btn btn-sm btn-pill" id="btn-plus-15" title="Skip forward 15 seconds">+15s</button>
+      </div>
+
+      <!-- Right: Study Cues, Scope & PiP Video Toggle -->
+      <div class="dock-right">
+        <button class="btn btn-sm btn-pill" id="btn-replay-cue" title="Replay from Professor's Cue (R)">↻ Cue</button>
+        <button class="btn btn-sm btn-pill" id="btn-jump-theme" title="Jump to Main Theme">⇥ Theme</button>
+        <button class="btn btn-sm btn-pill" id="btn-random-drop" title="Random Mid-Movement Drop (J)">⤮ Drop</button>
+        <button class="btn btn-sm btn-pill" id="btn-toggle-curtain" title="Toggle Blind Curtain">Blind</button>
+        <select id="deck-category-select" class="dock-scope-select" aria-label="Playlist Scope">
+          <optgroup label="Complete">
+            <option value="all" selected>All 58 Works</option>
+          </optgroup>
+          <optgroup label="By Style &amp; Era">
+            <option value="era:Romantic">Romantic (#1–#19)</option>
+            <option value="era:Opera">Opera (#20–#27)</option>
+            <option value="era:Nationalism">Nationalism (#28–#39)</option>
+            <option value="era:LateRomantic">Late Romantic (#40–#47)</option>
+            <option value="era:Impressionism">Impressionism (#48–#51)</option>
+            <option value="era:Modern">20th C. Modern (#52–#58)</option>
+          </optgroup>
+          <optgroup label="By Composer Cluster">
+            <option value="comp:EarlyGerman">Schubert–Mendelssohn</option>
+            <option value="comp:Virtuoso">Chopin, Liszt, Berlioz, Brahms</option>
+            <option value="comp:French19">Saint-Saëns &amp; Offenbach</option>
+            <option value="comp:ItalianOpera">Bizet, Verismo, Verdi, Puccini</option>
+            <option value="comp:Russian">Russian Masters</option>
+            <option value="comp:WagnerStrauss">Wagner, Mahler, Strauss</option>
+            <option value="comp:French20American">Debussy, Ravel, Gershwin</option>
+          </optgroup>
+          <optgroup label="By Genre">
+            <option value="genre:Piano">Solo Piano (9)</option>
+            <option value="genre:Concerto">Concertos (7)</option>
+            <option value="genre:Symphony">Symphonies &amp; Tone Poems (19)</option>
+            <option value="genre:Vocal">Lieder, Opera &amp; Choral (12)</option>
+            <option value="genre:Dance">Waltzes &amp; Dances (7)</option>
+            <option value="genre:Strings">Solo Strings &amp; Guitar (6)</option>
+          </optgroup>
+          <optgroup label="Study Focus">
+            <option value="traps">§ Trap Works Only</option>
+            <option value="timestamps">† Timestamp-Cued (9)</option>
+            <option value="unmastered">Unmastered Only</option>
+            <option value="flagged">! Flagged Only</option>
+          </optgroup>
+        </select>
+        <button class="btn btn-sm btn-pill" id="btn-toggle-pip" title="Show/Hide Video Preview">📺 Video</button>
+        <a id="deck-yt-link" class="btn btn-sm btn-pill" href="#" target="_blank" rel="noopener" style="display:none;">↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Image Lightbox Modal (Tab IV) -->
+  <div id="image-lightbox" class="lightbox-overlay hidden" role="dialog" aria-modal="true">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" id="btn-lightbox-close" aria-label="Close">✕</button>
+      <img id="lightbox-img" src="" alt="Slide visual enlarged" />
+    </div>
+  </div>
+
   <script src="tracks_data.js"></script>
   <script src="slides_and_quiz_data.js"></script>
   <script src="slides_lecture_full.js"></script>
-  <script src="app.js"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>

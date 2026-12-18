@@ -1,11 +1,10 @@
-// Western Music History Finals Revision App Logic (Urtext Editorial Edition)
+// Western Music History Finals Revision App Logic (Concert Hall Modern Edition)
 (function () {
   const TRACKS = window.LISTENING_TRACKS || [];
   const TRAPS = window.TRAP_GROUPS || [];
   const SLIDES = window.FULL_SLIDE_DECKS || { ppt3: [], ppt4: [] };
   const THEORY_QS = window.THEORY_QUESTIONS || [];
 
-  // Tracks pre-cached or known to have record-label iframe embed restrictions
   const LOCAL_AUDIO_IDS = new Set([]);
 
   function escHtml(str) {
@@ -22,13 +21,42 @@
       .replace(/\*\*\*(.+?)\*\*\*/g, "<strong><em>$1</em></strong>")
       .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
       .replace(/\*(.+?)\*/g, "<em>$1</em>")
-      .replace(/`([^`]+)`/g, "<code style='font-family:var(--font-mono);font-size:12px;background:var(--bg-elevated);padding:1px 4px;border-radius:2px;'>$1</code>");
+      .replace(/`([^`]+)`/g, "<code style='font-family:var(--font-mono);font-size:12px;background:var(--bg-elevated);padding:1px 5px;border-radius:4px;'>$1</code>");
+  }
+
+  // Theme State (Light / Dark)
+  const THEME_KEY = "wmh_finals_theme_v1";
+  function applyTheme(theme) {
+    const resolved = theme === "dark" ? "dark" : "light";
+    document.documentElement.dataset.theme = resolved;
+    const btn = document.getElementById("btn-theme-toggle");
+    if (btn) {
+      btn.textContent = resolved === "dark" ? "☀︎ Light" : "☾ Dark";
+    }
+    try {
+      localStorage.setItem(THEME_KEY, resolved);
+    } catch (e) {}
+  }
+
+  function initTheme() {
+    let saved = "light";
+    try {
+      saved = localStorage.getItem(THEME_KEY) || "light";
+    } catch (e) {}
+    applyTheme(saved);
+    const btn = document.getElementById("btn-theme-toggle");
+    if (btn) {
+      btn.addEventListener("click", () => {
+        const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        applyTheme(next);
+      });
+    }
   }
 
   // Persistent Mastery State in localStorage (separate namespace from Midterm)
   const STORAGE_KEY = "wmh_finals_2026_state_v1";
   let state = {
-    trackStatus: {}, // id -> 'mastered' | 'confused' | 'review'
+    trackStatus: {},
     listeningCorrect: 0,
     listeningTotal: 0,
     theoryCorrect: 0,
@@ -64,6 +92,11 @@
   let hasLoadedVideoOnce = false;
   let pendingPlayRequest = null;
   let usingLocalAudio = false;
+  let isScrubbing = false;
+
+  // Library expandable details state
+  const expandedTrackIds = new Set();
+  let allDetailsExpanded = false;
 
   // Continuous Category-Scoped Playlist & Looping State
   let activePlaylistCategory = "all";
@@ -71,28 +104,28 @@
   let activePlaylistQueue = TRACKS.slice();
 
   const CATEGORY_MAP = {
-    "all": { label: `All ${TRACKS.length} Works`, getTracks: () => TRACKS.slice() },
-    "era:Romantic": { label: "Early & High Romantic", getTracks: () => TRACKS.filter((t) => t.era === "Romantic") },
-    "era:Opera": { label: "Romantic & Verismo Opera", getTracks: () => TRACKS.filter((t) => t.era === "Opera") },
+    "all": { label: "All", getTracks: () => TRACKS.slice() },
+    "era:Romantic": { label: "Romantic", getTracks: () => TRACKS.filter((t) => t.era === "Romantic") },
+    "era:Opera": { label: "Opera", getTracks: () => TRACKS.filter((t) => t.era === "Opera") },
     "era:Nationalism": { label: "Nationalism", getTracks: () => TRACKS.filter((t) => t.era === "Nationalism") },
     "era:LateRomantic": { label: "Late Romantic", getTracks: () => TRACKS.filter((t) => t.era === "LateRomantic") },
     "era:Impressionism": { label: "Impressionism", getTracks: () => TRACKS.filter((t) => t.era === "Impressionism") },
     "era:Modern": { label: "20th C. Modern", getTracks: () => TRACKS.filter((t) => t.era === "Modern") },
-    "comp:EarlyGerman": { label: "Schubert, Schumann & Mendelssohn", getTracks: () => TRACKS.filter((t) => t.id >= 1 && t.id <= 5) },
-    "comp:Virtuoso": { label: "Chopin, Liszt, Berlioz & Brahms", getTracks: () => TRACKS.filter((t) => t.id >= 8 && t.id <= 15) },
+    "comp:EarlyGerman": { label: "Schubert–Mendelssohn", getTracks: () => TRACKS.filter((t) => t.id >= 1 && t.id <= 5) },
+    "comp:Virtuoso": { label: "Chopin, Liszt, Berlioz, Brahms", getTracks: () => TRACKS.filter((t) => t.id >= 8 && t.id <= 15) },
     "comp:French19": { label: "Saint-Saëns & Offenbach", getTracks: () => TRACKS.filter((t) => t.id >= 16 && t.id <= 19) },
-    "comp:ItalianOpera": { label: "Bizet, Verismo, Verdi & Puccini", getTracks: () => TRACKS.filter((t) => t.id >= 20 && t.id <= 27) },
+    "comp:ItalianOpera": { label: "Bizet, Verismo, Verdi, Puccini", getTracks: () => TRACKS.filter((t) => t.id >= 20 && t.id <= 27) },
     "comp:Russian": { label: "Russian Masters", getTracks: () => TRACKS.filter((t) => [32, 33, 34, 35, 36, 37, 38, 39, 52, 53, 57].includes(t.id)) },
-    "comp:WagnerStrauss": { label: "Wagner, Mahler & Strauss", getTracks: () => TRACKS.filter((t) => t.id >= 40 && t.id <= 45) },
-    "comp:French20American": { label: "Debussy, Ravel & Gershwin", getTracks: () => TRACKS.filter((t) => [48, 49, 50, 51, 55, 56].includes(t.id)) },
-    "genre:Piano": { label: "Solo Piano Pieces", getTracks: () => TRACKS.filter((t) => [3, 4, 8, 9, 10, 11, 12, 48, 51].includes(t.id)) },
-    "genre:Concerto": { label: "Concertos & Rhapsody", getTracks: () => TRACKS.filter((t) => [5, 29, 31, 34, 38, 39, 55].includes(t.id)) },
-    "genre:Symphony": { label: "Symphonies, Suites & Tone Poems", getTracks: () => TRACKS.filter((t) => [7, 13, 14, 17, 18, 19, 23, 28, 30, 32, 33, 35, 37, 42, 43, 49, 50, 52, 53].includes(t.id)) },
-    "genre:Vocal": { label: "Lieder, Opera & Choral", getTracks: () => TRACKS.filter((t) => [1, 2, 20, 21, 22, 24, 25, 26, 27, 41, 45, 56].includes(t.id)) },
-    "genre:Dance": { label: "Waltzes, Marches & Dances", getTracks: () => TRACKS.filter((t) => [15, 36, 44, 45, 54, 57, 58].includes(t.id)) },
+    "comp:WagnerStrauss": { label: "Wagner, Mahler, Strauss", getTracks: () => TRACKS.filter((t) => t.id >= 40 && t.id <= 45) },
+    "comp:French20American": { label: "Debussy, Ravel, Gershwin", getTracks: () => TRACKS.filter((t) => [48, 49, 50, 51, 55, 56].includes(t.id)) },
+    "genre:Piano": { label: "Solo Piano", getTracks: () => TRACKS.filter((t) => [3, 4, 8, 9, 10, 11, 12, 48, 51].includes(t.id)) },
+    "genre:Concerto": { label: "Concertos", getTracks: () => TRACKS.filter((t) => [5, 29, 31, 34, 38, 39, 55].includes(t.id)) },
+    "genre:Symphony": { label: "Symphonies & Tone Poems", getTracks: () => TRACKS.filter((t) => [7, 13, 14, 17, 18, 19, 23, 28, 30, 32, 33, 35, 37, 42, 43, 49, 50, 52, 53].includes(t.id)) },
+    "genre:Vocal": { label: "Vocal & Opera", getTracks: () => TRACKS.filter((t) => [1, 2, 20, 21, 22, 24, 25, 26, 27, 41, 45, 56].includes(t.id)) },
+    "genre:Dance": { label: "Waltzes & Dances", getTracks: () => TRACKS.filter((t) => [15, 36, 44, 45, 54, 57, 58].includes(t.id)) },
     "genre:Strings": { label: "Solo Strings & Guitar", getTracks: () => TRACKS.filter((t) => [5, 6, 16, 31, 46, 47].includes(t.id)) },
-    "traps": { label: "Confusable Traps", getTracks: () => TRACKS.filter((t) => !!t.trapGroup) },
-    "timestamps": { label: "Timestamp-Cued (9 Works)", getTracks: () => TRACKS.filter((t) => t.cueStart > 0 || t.id === 39) },
+    "traps": { label: "Traps", getTracks: () => TRACKS.filter((t) => !!t.trapGroup) },
+    "timestamps": { label: "Timestamp-Cued", getTracks: () => TRACKS.filter((t) => t.cueStart > 0 || t.id === 39) },
     "unmastered": {
       label: "Unmastered",
       getTracks: () => {
@@ -101,7 +134,7 @@
       }
     },
     "flagged": {
-      label: "Flagged for Review",
+      label: "Flagged",
       getTracks: () => {
         const p = TRACKS.filter((t) => state.trackStatus[t.id] === "confused" || state.trackStatus[t.id] === "review");
         return p.length ? p : TRACKS.slice();
@@ -114,9 +147,9 @@
     if (!counterEl || !currentTrack) return;
     const total = activePlaylistQueue.length;
     const idx = activePlaylistQueue.findIndex((t) => t.id === currentTrack.id);
-    const catObj = CATEGORY_MAP[activePlaylistCategory] || { label: "Category Selection" };
+    const catObj = CATEGORY_MAP[activePlaylistCategory] || { label: "Selection" };
     const posLabel = idx >= 0 ? `${idx + 1} of ${total}` : `– of ${total}`;
-    counterEl.textContent = `Track ${posLabel} · ${catObj.label}${isLoopPlaylist ? " ↻" : ""}`;
+    counterEl.textContent = `${posLabel} · ${catObj.label}${isLoopPlaylist ? " ↻" : ""}`;
   }
 
   function setDeckCategory(categoryKey, andPlay = false) {
@@ -154,7 +187,7 @@
     isLoopPlaylist = !isLoopPlaylist;
     const loopBtn = document.getElementById("btn-toggle-loop");
     if (loopBtn) {
-      loopBtn.textContent = isLoopPlaylist ? "↻ Loop: ON" : "↻ Loop: OFF";
+      loopBtn.textContent = isLoopPlaylist ? "↻ Loop" : "↻ Off";
       loopBtn.classList.toggle("btn-gold", isLoopPlaylist);
     }
     updatePlaylistCounter();
@@ -277,7 +310,7 @@
 
     const subEl = document.getElementById("deck-sub");
     if (subEl && !isBlindMode && currentTrack) {
-      subEl.textContent = `${currentTrack.era} · ${currentTrack.genre} · Direct Audio Stream (${formatTime(startSec)})`;
+      subEl.textContent = `${currentTrack.era} · ${currentTrack.genre} · Direct Audio (${formatTime(startSec)})`;
     }
 
     if (!localAudio.src || !localAudio.src.endsWith(targetSrc)) {
@@ -302,8 +335,8 @@
 
   window.onYouTubeIframeAPIReady = function () {
     ytPlayer = new YT.Player("yt-player", {
-      height: "158",
-      width: "280",
+      height: "180",
+      width: "320",
       videoId: currentTrack ? currentTrack.ytId : "JS91p-vmSf0",
       playerVars: {
         autoplay: 0,
@@ -440,6 +473,16 @@
     updateLiveTimers();
   };
 
+  function seekAbsolute(sec) {
+    if (usingLocalAudio) {
+      localAudio.currentTime = Math.max(0, sec);
+      return;
+    }
+    if (ytReady && ytPlayer && typeof ytPlayer.seekTo === "function") {
+      ytPlayer.seekTo(Math.max(0, sec), true);
+    }
+  }
+
   function toggleDeckPlayPause() {
     if (!currentTrack) {
       currentTrack = currentListeningQ ? currentListeningQ.target : TRACKS[0];
@@ -469,9 +512,28 @@
   function syncPlayPauseButtons() {
     const mainBtn = document.getElementById("btn-play-pause");
     if (mainBtn) {
-      mainBtn.innerHTML = isPlaying
-        ? `❚❚ Pause <span class="kbd">Space</span>`
-        : `▸ Play <span class="kbd">Space</span>`;
+      mainBtn.textContent = isPlaying ? "❚❚" : "▸";
+    }
+
+    const artBadge = document.getElementById("dock-art-badge");
+    if (artBadge) {
+      artBadge.classList.toggle("is-playing", isPlaying);
+    }
+
+    const waveStatus = document.getElementById("quiz-wave-status");
+    if (waveStatus) {
+      waveStatus.classList.toggle("is-playing", isPlaying);
+    }
+
+    const stageLabel = document.getElementById("quiz-stage-label");
+    if (stageLabel) {
+      if (isPlaying) {
+        stageLabel.textContent = isBlindMode ? "Listening in Progress (Blind Mode)" : `Playing: No. ${currentTrack.id}. ${currentTrack.composer}`;
+      } else if (hasLoadedVideoOnce) {
+        stageLabel.textContent = isBlindMode ? "Paused — Press Space to resume" : `Paused: No. ${currentTrack.id}. ${currentTrack.composer}`;
+      } else {
+        stageLabel.textContent = "Ready — Press Play or Space to drop the needle";
+      }
     }
 
     document.querySelectorAll(".track-card").forEach((el) => {
@@ -521,28 +583,39 @@
     const timeStr = dur > 0 ? `${formatTime(cur)} / ${formatTime(dur)}` : `${formatTime(cur)}`;
     const stateLabel = isPlaying ? "▸ Playing" : "❚❚ Paused";
 
+    // Update Bottom Dock Scrubber
+    const curEl = document.getElementById("dock-time-cur");
+    const durEl = document.getElementById("dock-time-dur");
+    const scrubber = document.getElementById("dock-scrubber");
+    if (!isScrubbing) {
+      if (curEl) curEl.textContent = formatTime(cur);
+      if (durEl) durEl.textContent = dur > 0 ? formatTime(dur) : "0:00";
+      if (scrubber) {
+        const maxVal = dur > 0 ? dur : Math.max(100, cur + 10);
+        scrubber.max = String(maxVal);
+        scrubber.value = String(Math.min(cur, maxVal));
+        const pct = maxVal > 0 ? Math.min(100, (cur / maxVal) * 100) : 0;
+        scrubber.style.setProperty("--progress", `${pct.toFixed(2)}%`);
+      }
+    }
+
     document.querySelectorAll("[data-live-badge]").forEach((badge) => {
       const tid = Number(badge.dataset.liveBadge);
       const tObj = TRACKS.find((x) => x.id === tid);
       if (currentTrack && currentTrack.id === tid && hasLoadedVideoOnce) {
         badge.textContent = `${stateLabel} · ${timeStr}`;
-        badge.style.background = isPlaying ? "#e3efe7" : "#f5ebd6";
-        badge.style.color = isPlaying ? "var(--green)" : "#6e4811";
+        badge.style.background = isPlaying ? "var(--green-soft)" : "var(--gold-soft)";
+        badge.style.color = isPlaying ? "var(--green)" : "var(--brass)";
         badge.style.display = "inline-block";
       } else if (tObj && (tObj.cueStart > 0 || tObj.id === 39)) {
-        badge.textContent = `† Exam Start Cue: ${tObj.cueNote}`;
-        badge.style.background = "#f5ebd6";
-        badge.style.color = "#6e4811";
+        badge.textContent = `† Cue: ${tObj.cueNote}`;
+        badge.style.background = "var(--gold-soft)";
+        badge.style.color = "var(--brass)";
         badge.style.display = "inline-block";
       } else {
         badge.style.display = "none";
       }
     });
-
-    const deckTimerEl = document.getElementById("deck-live-time");
-    if (deckTimerEl) {
-      deckTimerEl.textContent = `${stateLabel} · ${timeStr}`;
-    }
 
     const localCard = document.getElementById("local-audio-card");
     if (localCard && usingLocalAudio && currentTrack) {
@@ -553,10 +626,6 @@
       const localTimeEl = document.getElementById("local-audio-time");
       if (localTimeEl) {
         localTimeEl.textContent = `${stateLabel} · ${timeStr}`;
-      }
-      const discIcon = localCard.querySelector(".disc-icon");
-      if (discIcon) {
-        discIcon.style.animationPlayState = isPlaying ? "running" : "paused";
       }
     }
   }
@@ -574,6 +643,10 @@
     const curtain = document.getElementById("blind-curtain");
     const ytBox = document.querySelector(".yt-box");
     const localCard = document.getElementById("local-audio-card");
+    const blindBtn = document.getElementById("btn-toggle-curtain");
+    if (blindBtn) {
+      blindBtn.classList.toggle("btn-gold", isBlindMode);
+    }
     if (!curtain || !ytBox) return;
     if (isBlindMode) {
       curtain.classList.remove("hidden");
@@ -592,17 +665,22 @@
     const titleEl = document.getElementById("deck-title");
     const subEl = document.getElementById("deck-sub");
     const ytLink = document.getElementById("deck-yt-link");
+    const stageSub = document.getElementById("quiz-stage-sub");
 
     if (!currentTrack) return;
 
+    const modeName = mode === "random" ? "Random Drop" : mode === "theme" ? "Main Theme" : "Cue / Opening";
+
     if (isBlindMode) {
-      titleEl.innerHTML = `♪ Blind Examination Audio Active <span id="deck-live-time" class="cue-badge" style="margin-left:8px;">Starting at ${formatTime(startSec)}</span>`;
-      subEl.textContent = `Needle position: ${formatTime(startSec)} (${mode === "random" ? "Random Mid-Movement Drop" : mode === "theme" ? "Main Theme Entry" : "Professor's Cue / Opening"}) — Identify the work below`;
+      titleEl.textContent = `♪ Blind Examination Audio (${formatTime(startSec)})`;
+      subEl.textContent = `Needle at ${formatTime(startSec)} · ${modeName} — Identify below`;
+      if (stageSub) stageSub.textContent = `Needle at ${formatTime(startSec)} (${modeName}) · Video & title concealed`;
       ytLink.style.display = "none";
     } else {
       const idPrefix = currentTrack.id > 0 ? `No. ${currentTrack.id}. ` : "";
-      titleEl.innerHTML = `${idPrefix}${escHtml(currentTrack.composer)} — ${escHtml(currentTrack.title)} <span id="deck-live-time" class="cue-badge" style="margin-left:8px;">${formatTime(startSec)}</span>`;
-      subEl.textContent = `${currentTrack.era} · ${currentTrack.forces || currentTrack.genre}${currentTrack.cueStart > 0 || currentTrack.id === 39 ? ` · Exam Cue: ${currentTrack.cueNote}` : ""}`;
+      titleEl.textContent = `${idPrefix}${currentTrack.composer} — ${currentTrack.title}`;
+      subEl.textContent = `${currentTrack.era} · ${currentTrack.forces || currentTrack.genre}${currentTrack.cueStart > 0 || currentTrack.id === 39 ? ` · Cue: ${currentTrack.cueNote}` : ""}`;
+      if (stageSub) stageSub.textContent = `Revealed: No. ${currentTrack.id}. ${currentTrack.composer} — ${currentTrack.title}`;
       ytLink.href = `https://www.youtube.com/watch?v=${currentTrack.origYtId || currentTrack.ytId}&t=${startSec}s`;
       ytLink.style.display = "inline-flex";
     }
@@ -661,7 +739,43 @@
       isBlindMode = !isBlindMode;
       updateBlindCurtain();
       updateDeckLabels(currentDropMode, currentStartSec);
+      syncPlayPauseButtons();
     });
+
+    // Floating PiP Popover toggle
+    const pipBtn = document.getElementById("btn-toggle-pip");
+    const pipPop = document.getElementById("pip-popover");
+    const pipClose = document.getElementById("btn-pip-close");
+    function togglePip(forceOpen) {
+      if (!pipPop) return;
+      const open = typeof forceOpen === "boolean" ? forceOpen : !pipPop.classList.contains("open");
+      pipPop.classList.toggle("open", open);
+      if (pipBtn) pipBtn.classList.toggle("btn-primary", open);
+    }
+    if (pipBtn) pipBtn.addEventListener("click", () => togglePip());
+    if (pipClose) pipClose.addEventListener("click", () => togglePip(false));
+
+    // Interactive Scrubber
+    const scrubber = document.getElementById("dock-scrubber");
+    const curEl = document.getElementById("dock-time-cur");
+    if (scrubber) {
+      scrubber.addEventListener("mousedown", () => { isScrubbing = true; });
+      scrubber.addEventListener("touchstart", () => { isScrubbing = true; }, { passive: true });
+      scrubber.addEventListener("input", () => {
+        const val = Number(scrubber.value) || 0;
+        const maxVal = Number(scrubber.max) || 100;
+        const pct = maxVal > 0 ? Math.min(100, (val / maxVal) * 100) : 0;
+        scrubber.style.setProperty("--progress", `${pct.toFixed(2)}%`);
+        if (curEl) curEl.textContent = formatTime(val);
+      });
+      scrubber.addEventListener("change", () => {
+        const val = Number(scrubber.value) || 0;
+        seekAbsolute(val);
+        isScrubbing = false;
+      });
+      window.addEventListener("mouseup", () => { isScrubbing = false; });
+      window.addEventListener("touchend", () => { isScrubbing = false; });
+    }
   }
 
   function updateHeaderStats() {
@@ -673,6 +787,10 @@
       else if (st === "review") review++;
     });
     document.getElementById("stat-mastered").textContent = `${mastered} / ${TRACKS.length} Mastered`;
+    const barFill = document.getElementById("mastery-bar-fill");
+    if (barFill) {
+      barFill.style.width = `${TRACKS.length ? Math.round((mastered / TRACKS.length) * 100) : 0}%`;
+    }
     document.getElementById("stat-flagged").textContent = `${confused + review} Flagged`;
     const lPct = state.listeningTotal ? Math.round((state.listeningCorrect / state.listeningTotal) * 100) : 0;
     document.getElementById("stat-listen-score").textContent = `Listening: ${state.listeningCorrect}/${state.listeningTotal} (${lPct}%)`;
@@ -763,8 +881,9 @@
       btn.innerHTML = `
         <span class="option-num">${idx + 1}</span>
         <div>
-          <strong style="font-family:var(--font-serif);font-size:15px;">${escHtml(opt.composer)}</strong> — ${escHtml(opt.title)}
-          <div style="font-size:12px;color:var(--text-muted);margin-top:2px;font-family:var(--font-mono);">No. ${opt.id} · ${escHtml(opt.era)} (${escHtml(opt.genre)})</div>
+          <div style="font-family:var(--font-serif);font-size:15px;font-weight:700;line-height:1.3;">${escHtml(opt.composer)}</div>
+          <div style="font-size:13.5px;color:var(--text-body);margin-top:2px;">${escHtml(opt.title)}</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:4px;font-family:var(--font-mono);">No. ${opt.id} · ${escHtml(opt.era)} · ${escHtml(opt.genre)}</div>
         </div>
       `;
       btn.addEventListener("click", () => handleListeningAnswer(idx));
@@ -784,6 +903,7 @@
     isBlindMode = false;
     updateBlindCurtain();
     updateDeckLabels(currentDropMode, currentStartSec);
+    syncPlayPauseButtons();
 
     const buttons = document.querySelectorAll("#listening-quiz-options .option-btn");
     buttons.forEach((btn, idx) => {
@@ -805,15 +925,15 @@
       <div class="info-block" style="margin-bottom:8px;">
         <strong>§ Historical Context:</strong> ${formatRichText(t.history || t.mnemonic)}
       </div>
-      ${t.musicalAnalysis ? `<div class="info-block" style="margin-bottom:8px;"><strong>𝄞 Form & Texture:</strong> ${formatRichText(t.musicalAnalysis)}</div>` : ""}
+      ${t.musicalAnalysis ? `<div class="info-block" style="margin-bottom:8px;"><strong>𝄞 Form &amp; Texture:</strong> ${formatRichText(t.musicalAnalysis)}</div>` : ""}
       <div class="trap-alert" style="margin-bottom:12px;">
         <strong>† Examination Distinction:</strong> ${formatRichText(t.trapTip)}
       </div>
       <div class="btn-row">
-        <span style="font-size:12px;color:var(--text-muted);margin-right:4px;font-family:var(--font-mono);">Record Status (No. ${t.id}):</span>
-        <button class="btn btn-sm ${curStatus === "mastered" ? "btn-green" : ""}" onclick="window.setTrackMastery(${t.id}, 'mastered')">✓ Mastered</button>
-        <button class="btn btn-sm ${curStatus === "confused" ? "btn-red" : ""}" onclick="window.setTrackMastery(${t.id}, 'confused')">! Confused</button>
-        <button class="btn btn-sm ${curStatus === "review" ? "btn-gold" : ""}" onclick="window.setTrackMastery(${t.id}, 'review')">* Review</button>
+        <span style="font-size:11.5px;color:var(--text-muted);margin-right:4px;font-family:var(--font-mono);">Status (No. ${t.id}):</span>
+        <button class="btn btn-sm btn-pill ${curStatus === "mastered" ? "btn-green" : ""}" onclick="window.setTrackMastery(${t.id}, 'mastered')">✓ Mastered</button>
+        <button class="btn btn-sm btn-pill ${curStatus === "confused" ? "btn-red" : ""}" onclick="window.setTrackMastery(${t.id}, 'confused')">! Confused</button>
+        <button class="btn btn-sm btn-pill ${curStatus === "review" ? "btn-gold" : ""}" onclick="window.setTrackMastery(${t.id}, 'review')">* Review</button>
       </div>
     `;
     feedback.classList.add("visible");
@@ -834,9 +954,9 @@
       if (feedback) {
         const btns = feedback.querySelectorAll(".btn-row button");
         if (btns.length === 3) {
-          btns[0].className = `btn btn-sm ${curStatus === "mastered" ? "btn-green" : ""}`;
-          btns[1].className = `btn btn-sm ${curStatus === "confused" ? "btn-red" : ""}`;
-          btns[2].className = `btn btn-sm ${curStatus === "review" ? "btn-gold" : ""}`;
+          btns[0].className = `btn btn-sm btn-pill ${curStatus === "mastered" ? "btn-green" : ""}`;
+          btns[1].className = `btn btn-sm btn-pill ${curStatus === "confused" ? "btn-red" : ""}`;
+          btns[2].className = `btn btn-sm btn-pill ${curStatus === "review" ? "btn-gold" : ""}`;
         }
       }
     }
@@ -859,16 +979,16 @@
       const trackButtonsHtml = groupTracks
         .map(
           (t) => `
-          <div style="background:var(--bg-subtle);border:1px solid var(--border);border-radius:2px;padding:12px;display:flex;flex-direction:column;gap:8px;">
+          <div style="background:var(--bg-subtle);border:1px solid var(--border);border-radius:12px;padding:13px;display:flex;flex-direction:column;gap:8px;">
             <div style="display:flex;justify-content:space-between;align-items:center;">
               <span class="track-num">No. ${t.id}</span>
-              <span class="cue-badge" data-live-badge="${t.id}" style="${t.cueStart > 0 || t.id === 39 ? "" : "display:none;"}">${t.cueStart > 0 || t.id === 39 ? `† Exam Start: ${escHtml(t.cueNote)}` : ""}</span>
+              <span class="cue-badge" data-live-badge="${t.id}" style="${t.cueStart > 0 || t.id === 39 ? "" : "display:none;"}">${t.cueStart > 0 || t.id === 39 ? `† Cue: ${escHtml(t.cueNote)}` : ""}</span>
             </div>
-            <div style="font-family:var(--font-serif);font-weight:700;font-size:14.5px;">${escHtml(t.composer)} — ${escHtml(t.title)}</div>
+            <div style="font-family:var(--font-serif);font-weight:700;font-size:14.5px;color:var(--text);">${escHtml(t.composer)} — ${escHtml(t.title)}</div>
             <div style="font-size:12px;color:var(--text-muted);">${escHtml(t.forces)}</div>
             <div class="btn-row" style="margin-top:auto;">
-              <button class="btn btn-sm btn-primary trap-play-toggle" data-id="${t.id}" onclick="window.toggleTrackPlay(${t.id}, 'cue', false)">▸ Play Cue</button>
-              <button class="btn btn-sm" onclick="window.playTrackById(${t.id}, 'random', false)">⤮ Mid-Track Drop</button>
+              <button class="btn btn-sm btn-pill btn-primary trap-play-toggle" data-id="${t.id}" onclick="window.toggleTrackPlay(${t.id}, 'cue', false)">▸ Play Cue</button>
+              <button class="btn btn-sm btn-pill" onclick="window.playTrackById(${t.id}, 'random', false)">⤮ Drop</button>
             </div>
           </div>
         `
@@ -879,7 +999,7 @@
         <div class="trap-group-title">${escHtml(group.title)}</div>
         <div class="trap-group-sub">${escHtml(group.subtitle)}</div>
         <ul class="trap-list">${bulletsHtml}</ul>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;">
           ${trackButtonsHtml}
         </div>
       `;
@@ -893,8 +1013,33 @@
   };
 
   // =========================================================================
-  // TAB 3: 58-TRACK LISTENING LIBRARY & SONIC ID CARDS
+  // TAB 3: 58-TRACK LISTENING LIBRARY & SCANNABLE EXPANDABLE CARDS
   // =========================================================================
+  window.toggleCardDetails = function (trackId) {
+    if (expandedTrackIds.has(trackId)) {
+      expandedTrackIds.delete(trackId);
+    } else {
+      expandedTrackIds.add(trackId);
+    }
+    const detailsEl = document.getElementById(`track-details-${trackId}`);
+    const toggleEl = document.getElementById(`track-details-btn-${trackId}`);
+    const isOpen = expandedTrackIds.has(trackId);
+    if (detailsEl) detailsEl.classList.toggle("collapsed", !isOpen);
+    if (toggleEl) toggleEl.textContent = isOpen ? "Details ▴" : "Details ▾";
+  };
+
+  function toggleAllCardDetails() {
+    allDetailsExpanded = !allDetailsExpanded;
+    if (allDetailsExpanded) {
+      TRACKS.forEach((t) => expandedTrackIds.add(t.id));
+    } else {
+      expandedTrackIds.clear();
+    }
+    const btn = document.getElementById("btn-toggle-all-details");
+    if (btn) btn.textContent = allDetailsExpanded ? "Compact View ▴" : "Expand All Details ▾";
+    renderTrackLibrary();
+  }
+
   function renderTrackLibrary() {
     const grid = document.getElementById("library-grid");
     if (!grid) return;
@@ -923,6 +1068,7 @@
         const st = state.trackStatus[t.id] || "unseen";
         const isCurrent = currentTrack && currentTrack.id === t.id && hasLoadedVideoOnce;
         const hasSpecialCue = t.cueStart > 0 || t.id === 39;
+        const isExpanded = expandedTrackIds.has(t.id);
         return `
         <div class="track-card ${isCurrent ? "playing" : ""}" data-id="${t.id}" data-cue="${t.cueStart}">
           <div class="track-top">
@@ -930,13 +1076,13 @@
               <span class="track-num">No. ${t.id}</span>
               <span class="era-badge era-${t.era}">${escHtml(t.era)}</span>
               <span class="cue-badge" data-live-badge="${t.id}" style="${hasSpecialCue || isCurrent ? "" : "display:none;"}">
-                ${hasSpecialCue ? `† Exam Start Cue: ${escHtml(t.cueNote)}` : ""}
+                ${hasSpecialCue ? `† Cue: ${escHtml(t.cueNote)}` : ""}
               </span>
             </div>
             <div class="btn-row">
-              <button class="btn btn-sm ${st === "mastered" ? "btn-green" : ""}" title="Mark Mastered" onclick="window.setTrackMastery(${t.id}, 'mastered')">✓</button>
-              <button class="btn btn-sm ${st === "confused" ? "btn-red" : ""}" title="Mark Confused" onclick="window.setTrackMastery(${t.id}, 'confused')">!</button>
-              <button class="btn btn-sm ${st === "review" ? "btn-gold" : ""}" title="Mark Review" onclick="window.setTrackMastery(${t.id}, 'review')">*</button>
+              <button class="btn btn-sm btn-pill ${st === "mastered" ? "btn-green" : ""}" title="Mark Mastered" onclick="window.setTrackMastery(${t.id}, 'mastered')">✓</button>
+              <button class="btn btn-sm btn-pill ${st === "confused" ? "btn-red" : ""}" title="Mark Confused" onclick="window.setTrackMastery(${t.id}, 'confused')">!</button>
+              <button class="btn btn-sm btn-pill ${st === "review" ? "btn-gold" : ""}" title="Mark Review" onclick="window.setTrackMastery(${t.id}, 'review')">*</button>
             </div>
           </div>
           <div>
@@ -946,23 +1092,28 @@
           <div class="info-block">
             <strong>♪ Sonic Signature:</strong> ${formatRichText(t.hook)}
           </div>
-          <div class="info-block">
-            <strong>§ Historical Background &amp; Lecture Context:</strong> ${formatRichText(t.history || t.mnemonic)}
-          </div>
-          ${t.musicalAnalysis ? `<div class="info-block"><strong>𝄞 Musical Form &amp; Texture:</strong> ${formatRichText(t.musicalAnalysis)}</div>` : ""}
-          <div class="trap-alert">
-            <strong>† Examination Distinction:</strong> ${formatRichText(t.trapTip)}
-          </div>
-          <div class="btn-row" style="margin-top:auto;padding-top:4px;">
-            <button class="btn btn-sm btn-primary card-play-toggle" onclick="window.toggleTrackPlay(${t.id}, 'cue', false)">
+          <div class="btn-row" style="padding-top:2px;">
+            <button class="btn btn-sm btn-pill btn-primary card-play-toggle" onclick="window.toggleTrackPlay(${t.id}, 'cue', false)">
               ${isCurrent && isPlaying ? "❚❚ Pause" : `▸ Play (${formatTime(t.cueStart)})`}
             </button>
-            <button class="btn btn-sm" title="Restart from Cue" onclick="window.playTrackById(${t.id}, 'cue', false)">↻ Restart</button>
-            ${t.themeStart !== t.cueStart ? `<button class="btn btn-sm" onclick="window.playTrackById(${t.id}, 'theme', false)">⇥ Theme (${formatTime(t.themeStart)})</button>` : ""}
-            <button class="btn btn-sm" onclick="window.playTrackById(${t.id}, 'random', false)">⤮ Drop</button>
-            <button class="btn btn-sm" onclick="window.seekRelative(-15)">-15s</button>
-            <button class="btn btn-sm" onclick="window.seekRelative(15)">+15s</button>
-            <a class="btn btn-sm" href="https://www.youtube.com/watch?v=${t.origYtId || t.ytId}&t=${t.cueStart}s" target="_blank" rel="noopener">Source ↗</a>
+            ${t.themeStart !== t.cueStart ? `<button class="btn btn-sm btn-pill" onclick="window.playTrackById(${t.id}, 'theme', false)">⇥ Theme (${formatTime(t.themeStart)})</button>` : ""}
+            <button class="btn btn-sm btn-pill" onclick="window.playTrackById(${t.id}, 'random', false)">⤮ Drop</button>
+            <button class="btn btn-sm btn-pill" id="track-details-btn-${t.id}" onclick="window.toggleCardDetails(${t.id})">${isExpanded ? "Details ▴" : "Details ▾"}</button>
+            <a class="btn btn-sm btn-pill" href="https://www.youtube.com/watch?v=${t.origYtId || t.ytId}&t=${t.cueStart}s" target="_blank" rel="noopener">YT ↗</a>
+          </div>
+          <div class="track-details ${isExpanded ? "" : "collapsed"}" id="track-details-${t.id}">
+            <div class="info-block">
+              <strong>§ Historical Context:</strong> ${formatRichText(t.history || t.mnemonic)}
+            </div>
+            ${t.musicalAnalysis ? `<div class="info-block"><strong>𝄞 Musical Form &amp; Texture:</strong> ${formatRichText(t.musicalAnalysis)}</div>` : ""}
+            <div class="trap-alert">
+              <strong>† Exam Distinction:</strong> ${formatRichText(t.trapTip)}
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-sm btn-pill" onclick="window.playTrackById(${t.id}, 'cue', false)">↻ Restart Cue</button>
+              <button class="btn btn-sm btn-pill" onclick="window.seekRelative(-15)">-15s</button>
+              <button class="btn btn-sm btn-pill" onclick="window.seekRelative(15)">+15s</button>
+            </div>
           </div>
         </div>
       `;
@@ -998,8 +1149,41 @@
   };
 
   // =========================================================================
-  // TAB 4: RECONSTRUCTED LECTURE NOTES (PPT 3: 36 SLIDES & PPT 4: 11 SLIDES)
+  // TAB 4: RECONSTRUCTED LECTURE NOTES + IMAGE LIGHTBOX
   // =========================================================================
+  function openLightbox(src, alt) {
+    const lb = document.getElementById("image-lightbox");
+    const img = document.getElementById("lightbox-img");
+    if (!lb || !img) return;
+    img.src = src;
+    img.alt = alt || "Slide visual enlarged";
+    lb.classList.remove("hidden");
+  }
+
+  function closeLightbox() {
+    const lb = document.getElementById("image-lightbox");
+    if (lb) lb.classList.add("hidden");
+  }
+
+  function initLightbox() {
+    const lb = document.getElementById("image-lightbox");
+    const closeBtn = document.getElementById("btn-lightbox-close");
+    const notesContainer = document.getElementById("slides-notes-container");
+    if (notesContainer) {
+      notesContainer.addEventListener("click", (e) => {
+        if (e.target && e.target.tagName === "IMG" && e.target.classList.contains("slide-img-thumb")) {
+          openLightbox(e.target.src, e.target.alt);
+        }
+      });
+    }
+    if (closeBtn) closeBtn.addEventListener("click", closeLightbox);
+    if (lb) {
+      lb.addEventListener("click", (e) => {
+        if (e.target === lb) closeLightbox();
+      });
+    }
+  }
+
   function renderSlidesNotes() {
     const deckSelect = document.getElementById("notes-deck-filter").value;
     const eraSelectEl = document.getElementById("notes-era-filter");
@@ -1058,7 +1242,7 @@
       jumpBar.innerHTML = items
         .map((s) => {
           const shortSlide = String(s.slideNum || s.slides || "").replace(/\s*\(p\.\s*\d+[^)]*\)/i, "");
-          return `<button class="btn btn-sm" title="${escHtml(s.title)}" style="font-family:var(--font-mono);font-size:11px;padding:3px 8px;" onclick="window.scrollToSlideCard('${s.domId}')">${escHtml(s.deckName)} · ${escHtml(shortSlide)}</button>`;
+          return `<button class="btn btn-sm btn-pill" title="${escHtml(s.title)}" style="font-family:var(--font-mono);font-size:11px;padding:3px 9px;" onclick="window.scrollToSlideCard('${s.domId}')">${escHtml(s.deckName)} · ${escHtml(shortSlide)}</button>`;
         })
         .join("");
     }
@@ -1069,17 +1253,17 @@
         const paragraphsHtml = (s.narrative || s.lectureNotes || [])
           .map(
             (p) =>
-              `<p style="font-size:14.5px;line-height:1.74;color:var(--text);margin-bottom:11px;">${formatRichText(p)}</p>`
+              `<p style="font-size:14.5px;line-height:1.74;color:var(--text-body);margin-bottom:11px;">${formatRichText(p)}</p>`
           )
           .join("");
 
         const imagesHtml =
           s.images && s.images.length > 0
-            ? `<div style="display:flex;gap:12px;flex-wrap:wrap;margin:12px 0;padding:10px;background:var(--bg-subtle);border:1px solid var(--border);border-radius:2px;">
+            ? `<div class="slide-img-strip">
                 ${s.images
                   .map(
                     (imgSrc) =>
-                      `<img src="${escHtml(imgSrc)}" alt="Slide visual" style="max-height:190px;max-width:100%;object-fit:contain;border:1px solid var(--border);border-radius:2px;background:#fff;padding:3px;" />`
+                      `<img src="${escHtml(imgSrc)}" alt="Slide visual (${escHtml(slideLabel)})" class="slide-img-thumb" />`
                   )
                   .join("")}
                </div>`
@@ -1093,7 +1277,7 @@
                   ${s.concepts
                     .map(
                       (c) => `
-                      <div style="background:var(--bg-subtle);border:1px solid var(--border);border-left:3px solid var(--brass);padding:10px 12px;border-radius:2px;">
+                      <div style="background:var(--bg-subtle);border:1px solid var(--border);border-left:3px solid var(--brass);padding:10px 12px;border-radius:var(--radius-sm);">
                         <div style="font-family:var(--font-serif);font-weight:700;font-size:13.5px;color:var(--text);margin-bottom:4px;">${formatRichText(c.term)}</div>
                         <div style="font-size:13px;line-height:1.58;color:var(--text-muted);">${formatRichText(c.detail)}</div>
                       </div>`
@@ -1115,7 +1299,7 @@
                         ? `window.toggleTrackPlay(${v.trackId}, 'cue', false)`
                         : `window.playCustomClip('${escHtml(v.ytId)}', '${escHtml(v.label).replace(/'/g, "\\'")}', '${escHtml(s.era).replace(/'/g, "\\'")}')`;
                       return `
-                        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;background:${isExamTrack ? "#f5ebd6" : "var(--bg-subtle)"};border:1px solid ${isExamTrack ? "var(--brass)" : "var(--border)"};padding:9px 12px;border-radius:2px;">
+                        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;background:${isExamTrack ? "var(--gold-soft)" : "var(--bg-subtle)"};border:1px solid ${isExamTrack ? "rgba(180,131,44,0.32)" : "var(--border)"};padding:10px 13px;border-radius:var(--radius-sm);">
                           <div style="flex:1;min-width:220px;">
                             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px;">
                               ${isExamTrack ? `<span class="track-num" style="background:var(--accent);color:#fff;border-color:var(--accent);">Exam Track No. ${v.trackId}</span>` : `<span class="track-num">Class Clip</span>`}
@@ -1124,8 +1308,8 @@
                             <div style="font-size:12.5px;color:var(--text-muted);line-height:1.5;">${formatRichText(v.why)}</div>
                           </div>
                           <div class="btn-row" style="flex-shrink:0;">
-                            <button class="btn btn-sm ${isExamTrack ? "btn-primary" : ""}" onclick="${playCall}">▸ Play in Deck</button>
-                            <a class="btn btn-sm" href="https://www.youtube.com/watch?v=${escHtml(v.ytId)}" target="_blank" rel="noopener">YouTube ↗</a>
+                            <button class="btn btn-sm btn-pill ${isExamTrack ? "btn-primary" : ""}" onclick="${playCall}">▸ Play in Deck</button>
+                            <a class="btn btn-sm btn-pill" href="https://www.youtube.com/watch?v=${escHtml(v.ytId)}" target="_blank" rel="noopener">YouTube ↗</a>
                           </div>
                         </div>`;
                     })
@@ -1137,7 +1321,7 @@
         const takeawaysHtml =
           s.examTakeaways && s.examTakeaways.length > 0
             ? `<div class="slide-trivia" style="margin-top:14px;">
-                <div style="font-family:var(--font-serif);font-weight:700;font-size:13.5px;margin-bottom:4px;">† Finals Exam Takeaways &amp; Traps from ${escHtml(slideLabel)}:</div>
+                <div style="font-family:var(--font-serif);font-weight:700;font-size:13.5px;color:var(--brass);margin-bottom:4px;">† Finals Exam Takeaways &amp; Traps from ${escHtml(slideLabel)}:</div>
                 <ul style="margin-left:18px;display:flex;flex-direction:column;gap:4px;">
                   ${s.examTakeaways.map((t) => `<li style="font-size:13px;line-height:1.55;">${formatRichText(t)}</li>`).join("")}
                 </ul>
@@ -1148,7 +1332,7 @@
         <div class="slide-card" id="${s.domId}" style="transition:box-shadow 0.3s ease;">
           <div class="slide-header">
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-              <span class="track-num" style="font-size:12.5px;">${escHtml(s.deckName)} · ${escHtml(slideLabel)}</span>
+              <span class="track-num" style="font-size:12px;">${escHtml(s.deckName)} · ${escHtml(slideLabel)}</span>
               <span class="era-badge" style="background:var(--bg-elevated);color:var(--accent);border-color:var(--border);">${escHtml(s.era)}</span>
             </div>
           </div>
@@ -1241,9 +1425,9 @@
             ${pct >= 90 ? "Excellent mastery across both written theory and listening identification." : "Review any missed items below or use Section II to drill confusable repertoire pairs."}
           </p>
           <div class="btn-row" style="justify-content:center;">
-            <button class="btn btn-primary" onclick="window.startExamMode('mock40')">I. New 40-Q Mock Final (25 Theory + 15 Listening)</button>
-            <button class="btn" onclick="window.startExamMode('theory25')">II. New 25-Q Theory Examination</button>
-            ${state.missedTheoryIds.length > 0 ? `<button class="btn btn-red" onclick="window.startExamMode('theoryMissed')">! Retry Missed Theory Questions (${state.missedTheoryIds.length})</button>` : ""}
+            <button class="btn btn-primary btn-pill" onclick="window.startExamMode('mock40')">I. New 40-Q Mock Final (25 + 15)</button>
+            <button class="btn btn-pill" onclick="window.startExamMode('theory25')">II. New 25-Q Theory Examination</button>
+            ${state.missedTheoryIds.length > 0 ? `<button class="btn btn-red btn-pill" onclick="window.startExamMode('theoryMissed')">! Retry Missed Questions (${state.missedTheoryIds.length})</button>` : ""}
           </div>
         </div>
       `;
@@ -1252,6 +1436,7 @@
 
     const item = examSession.questions[examSession.currentIdx];
     examSession.answered = false;
+    const progressPct = Math.round(((examSession.currentIdx + 1) / examSession.questions.length) * 100);
 
     if (item.type === "theory") {
       const q = item.data;
@@ -1268,6 +1453,7 @@
 
       container.innerHTML = `
         <div class="quiz-card">
+          <div class="exam-progress-track"><div class="exam-progress-fill" style="width:${progressPct}%;"></div></div>
           <div class="quiz-header">
             <span class="track-num">Question ${examSession.currentIdx + 1} of ${examSession.questions.length} · Written Theory (${escHtml(q.era)})</span>
             <span class="cue-badge">Score: ${examSession.score} / ${examSession.currentIdx}</span>
@@ -1276,7 +1462,7 @@
           <div class="options-grid" id="exam-options-grid">${optsHtml}</div>
           <div class="feedback-box" id="exam-feedback-box"></div>
           <div class="btn-row" style="margin-top:14px;justify-content:flex-end;">
-            <button class="btn btn-primary" id="btn-exam-next" style="display:none;" onclick="window.nextExamQuestion()">Next Question →</button>
+            <button class="btn btn-primary btn-pill" id="btn-exam-next" style="display:none;" onclick="window.nextExamQuestion()">Next Question →</button>
           </div>
         </div>
       `;
@@ -1290,8 +1476,9 @@
           <button class="option-btn" onclick="window.submitExamAnswer(${idx})">
             <span class="option-num">${idx + 1}</span>
             <div>
-              <strong style="font-family:var(--font-serif);font-size:15px;">${escHtml(opt.composer)}</strong> — ${escHtml(opt.title)}
-              <div style="font-size:12px;color:var(--text-muted);font-family:var(--font-mono);">No. ${opt.id} · ${escHtml(opt.era)} (${escHtml(opt.genre)})</div>
+              <div style="font-family:var(--font-serif);font-size:15px;font-weight:700;">${escHtml(opt.composer)}</div>
+              <div style="font-size:13.5px;color:var(--text-body);margin-top:2px;">${escHtml(opt.title)}</div>
+              <div style="font-size:11px;color:var(--text-muted);font-family:var(--font-mono);margin-top:3px;">No. ${opt.id} · ${escHtml(opt.era)}</div>
             </div>
           </button>
         `
@@ -1300,19 +1487,20 @@
 
       container.innerHTML = `
         <div class="quiz-card">
+          <div class="exam-progress-track"><div class="exam-progress-fill" style="width:${progressPct}%;"></div></div>
           <div class="quiz-header">
             <span class="track-num">Question ${examSession.currentIdx + 1} of ${examSession.questions.length} · ♪ Blind Listening Identification</span>
             <span class="cue-badge">Score: ${examSession.score} / ${examSession.currentIdx}</span>
           </div>
           <div class="quiz-prompt">♪ Listen to the excerpt currently playing. Identify the composer and work:</div>
           <div class="btn-row" style="margin-bottom:14px;">
-            <button class="btn btn-sm btn-primary" onclick="window.playTrackById(${lq.target.id}, 'cue', true)">↻ Replay from Professor's Cue</button>
-            <button class="btn btn-sm" onclick="window.playTrackById(${lq.target.id}, 'random', true)">⤮ Drop Needle Mid-Movement</button>
+            <button class="btn btn-sm btn-pill btn-primary" onclick="window.playTrackById(${lq.target.id}, 'cue', true)">↻ Replay from Professor's Cue</button>
+            <button class="btn btn-sm btn-pill" onclick="window.playTrackById(${lq.target.id}, 'random', true)">⤮ Drop Needle Mid-Movement</button>
           </div>
           <div class="options-grid" id="exam-options-grid">${optsHtml}</div>
           <div class="feedback-box" id="exam-feedback-box"></div>
           <div class="btn-row" style="margin-top:14px;justify-content:flex-end;">
-            <button class="btn btn-primary" id="btn-exam-next" style="display:none;" onclick="window.nextExamQuestion()">Next Question →</button>
+            <button class="btn btn-primary btn-pill" id="btn-exam-next" style="display:none;" onclick="window.nextExamQuestion()">Next Question →</button>
           </div>
         </div>
       `;
@@ -1351,7 +1539,7 @@
         <div class="feedback-title" style="color:${isCorrect ? "var(--green)" : "var(--red)"}">
           ${isCorrect ? "✓ Correct" : `× Incorrect — Correct Answer: (${correctIdx + 1}) ${escHtml(item.data.options[correctIdx])}`}
         </div>
-        <div style="font-size:13.5px;">${formatRichText(item.data.exp)}</div>
+        <div style="font-size:13.5px;color:var(--text-body);">${formatRichText(item.data.exp)}</div>
       `;
     } else {
       state.listeningTotal++;
@@ -1361,6 +1549,7 @@
       isBlindMode = false;
       updateBlindCurtain();
       updateDeckLabels(currentDropMode, currentStartSec);
+      syncPlayPauseButtons();
 
       const t = item.data.target;
       fb.innerHTML = `
@@ -1402,6 +1591,10 @@
 
   function bindKeyboardShortcuts() {
     document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeLightbox();
+        return;
+      }
       if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || e.target.tagName === "TEXTAREA") return;
 
       const activeSection = document.querySelector(".view-section.active");
@@ -1438,11 +1631,13 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
+    initTheme();
     loadState();
     updateHeaderStats();
     bindNavigation();
     bindDeckControls();
     bindKeyboardShortcuts();
+    initLightbox();
 
     document.getElementById("btn-next-listen-q").addEventListener("click", startNextListeningQuestion);
     document.getElementById("quiz-pool-filter").addEventListener("change", (e) => {
@@ -1464,6 +1659,8 @@
     document.getElementById("lib-search").addEventListener("input", renderTrackLibrary);
     document.getElementById("lib-era-filter").addEventListener("change", renderTrackLibrary);
     document.getElementById("lib-status-filter").addEventListener("change", renderTrackLibrary);
+    const toggleAllBtn = document.getElementById("btn-toggle-all-details");
+    if (toggleAllBtn) toggleAllBtn.addEventListener("click", toggleAllCardDetails);
 
     renderSlidesNotes();
     document.getElementById("notes-deck-filter").addEventListener("change", renderSlidesNotes);
