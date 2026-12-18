@@ -1164,7 +1164,7 @@
   };
 
   // =========================================================================
-  // TAB 4: RECONSTRUCTED LECTURE NOTES + IMAGE LIGHTBOX
+  // TAB 4: RECONSTRUCTED LECTURE NOTES + INTERACTIVE SLIDE SCRUBBER + LIGHTBOX
   // =========================================================================
   function openLightbox(src, alt) {
     const lb = document.getElementById("image-lightbox");
@@ -1199,14 +1199,224 @@
     }
   }
 
-  function renderSlidesNotes() {
+  let filteredSlides = [];
+  let activeSlideIdx = 0;
+  let notesViewMode = "single"; // "single" | "all"
+
+  function syncSlideScrubberUI() {
+    const total = filteredSlides.length;
+    const scrubber = document.getElementById("slide-scrubber");
+    const quickSel = document.getElementById("slide-quick-select");
+    const badgeEl = document.getElementById("slide-preview-badge");
+    const eraEl = document.getElementById("slide-preview-era");
+    const titleEl = document.getElementById("slide-preview-title");
+    const posEl = document.getElementById("slide-preview-pos");
+    const prevBtn = document.getElementById("btn-slide-prev");
+    const nextBtn = document.getElementById("btn-slide-next");
+    const modeBtn = document.getElementById("btn-notes-view-mode");
+    const countLabel = document.getElementById("notes-count-label");
+
+    if (modeBtn) {
+      modeBtn.textContent = notesViewMode === "single" ? "Show All Slides" : "Single Slide Focus";
+      modeBtn.classList.toggle("btn-primary", notesViewMode === "all");
+    }
+
+    if (total === 0) {
+      if (scrubber) {
+        scrubber.min = "0";
+        scrubber.max = "0";
+        scrubber.value = "0";
+        scrubber.disabled = true;
+        scrubber.style.setProperty("--slide-progress", "0%");
+      }
+      if (badgeEl) badgeEl.textContent = "0 Slides";
+      if (eraEl) eraEl.style.display = "none";
+      if (titleEl) titleEl.textContent = "No slides match your filter";
+      if (posEl) posEl.textContent = "0 / 0";
+      if (prevBtn) prevBtn.disabled = true;
+      if (nextBtn) nextBtn.disabled = true;
+      if (countLabel) countLabel.textContent = "0 matching slides";
+      return;
+    }
+
+    activeSlideIdx = Math.max(0, Math.min(activeSlideIdx, total - 1));
+    const cur = filteredSlides[activeSlideIdx];
+    const shortSlide = String(cur.slideNum || cur.slides || "").replace(/\s*\(p\.\s*\d+[^)]*\)/i, "");
+
+    if (badgeEl) badgeEl.textContent = `${cur.deckName} · ${shortSlide}`;
+    if (eraEl) {
+      eraEl.style.display = "inline-block";
+      eraEl.textContent = cur.era;
+    }
+    if (titleEl) titleEl.textContent = cur.title;
+    if (posEl) posEl.textContent = `${activeSlideIdx + 1} / ${total}`;
+
+    if (scrubber) {
+      scrubber.min = "0";
+      scrubber.max = String(Math.max(0, total - 1));
+      scrubber.value = String(activeSlideIdx);
+      scrubber.disabled = total <= 1;
+      const pct = total > 1 ? (activeSlideIdx / (total - 1)) * 100 : 100;
+      scrubber.style.setProperty("--slide-progress", `${pct.toFixed(2)}%`);
+    }
+
+    if (quickSel && quickSel.value !== String(activeSlideIdx)) {
+      quickSel.value = String(activeSlideIdx);
+    }
+
+    if (prevBtn) prevBtn.disabled = activeSlideIdx <= 0;
+    if (nextBtn) nextBtn.disabled = activeSlideIdx >= total - 1;
+
+    if (countLabel) {
+      countLabel.textContent = notesViewMode === "single"
+        ? `Slide ${activeSlideIdx + 1} of ${total}`
+        : `Showing all ${total} slide lecture module${total === 1 ? "" : "s"}`;
+    }
+  }
+
+  function buildSlideCardHtml(s, includeFooterNav) {
+    const slideLabel = s.slideNum || s.slides || "";
+    const paragraphsHtml = (s.narrative || s.lectureNotes || [])
+      .map(
+        (p) =>
+          `<p style="font-size:14.5px;line-height:1.74;color:var(--text-body);margin-bottom:11px;">${formatRichText(p)}</p>`
+      )
+      .join("");
+
+    const imagesHtml =
+      s.images && s.images.length > 0
+        ? `<div class="slide-img-strip">
+            ${s.images
+              .map(
+                (imgSrc) =>
+                  `<img src="${escHtml(imgSrc)}" alt="Slide visual (${escHtml(slideLabel)})" class="slide-img-thumb" />`
+              )
+              .join("")}
+           </div>`
+        : "";
+
+    const conceptsHtml =
+      s.concepts && s.concepts.length > 0
+        ? `<div style="margin-top:14px;">
+            <div class="section-kicker" style="font-family:var(--font-serif);font-size:14px;font-weight:700;color:var(--accent);margin-bottom:8px;border-bottom:1px solid var(--border);padding-bottom:4px;width:100%;">${ico("layers", 14)} Key Concepts, Terms &amp; Contrasts</div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:10px;">
+              ${s.concepts
+                .map(
+                  (c) => `
+                  <div style="background:var(--bg-subtle);border:1px solid var(--border);border-left:3px solid var(--brass);padding:10px 12px;border-radius:var(--radius-sm);">
+                    <div style="font-family:var(--font-serif);font-weight:700;font-size:13.5px;color:var(--text);margin-bottom:4px;">${formatRichText(c.term)}</div>
+                    <div style="font-size:13px;line-height:1.58;color:var(--text-muted);">${formatRichText(c.detail)}</div>
+                  </div>`
+                )
+                .join("")}
+            </div>
+           </div>`
+        : "";
+
+    const videosHtml =
+      s.videos && s.videos.length > 0
+        ? `<div style="margin-top:14px;">
+            <div class="section-kicker" style="font-family:var(--font-serif);font-size:14px;font-weight:700;color:var(--accent);margin-bottom:8px;border-bottom:1px solid var(--border);padding-bottom:4px;width:100%;">${ico("list-music", 14)} Embedded Slide Video Clips &amp; Listening Examples (${s.videos.length})</div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              ${s.videos
+                .map((v) => {
+                  const isExamTrack = Boolean(v.trackId);
+                  const playCall = isExamTrack
+                    ? `window.toggleTrackPlay(${v.trackId}, 'cue', false)`
+                    : `window.playCustomClip('${escHtml(v.ytId)}', '${escHtml(v.label).replace(/'/g, "\\'")}', '${escHtml(s.era).replace(/'/g, "\\'")}')`;
+                  return `
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;background:${isExamTrack ? "var(--gold-soft)" : "var(--bg-subtle)"};border:1px solid ${isExamTrack ? "rgba(180,131,44,0.32)" : "var(--border)"};padding:10px 13px;border-radius:var(--radius-sm);">
+                      <div style="flex:1;min-width:220px;">
+                        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px;">
+                          ${isExamTrack ? `<span class="track-num" style="background:var(--accent);color:#fff;border-color:var(--accent);">Exam Track No. ${v.trackId}</span>` : `<span class="track-num">Class Clip</span>`}
+                          <strong style="font-family:var(--font-serif);font-size:13.5px;color:var(--text);">${escHtml(v.label)}</strong>
+                        </div>
+                        <div style="font-size:12.5px;color:var(--text-muted);line-height:1.5;">${formatRichText(v.why)}</div>
+                      </div>
+                      <div class="btn-row" style="flex-shrink:0;">
+                        <button class="btn btn-sm btn-pill ${isExamTrack ? "btn-primary" : ""}" onclick="${playCall}">${ico("play", 11)} Play in Deck</button>
+                        <a class="btn btn-sm btn-pill" href="https://www.youtube.com/watch?v=${escHtml(v.ytId)}" target="_blank" rel="noopener">YouTube ${ico("external-link", 11)}</a>
+                      </div>
+                    </div>`;
+                })
+                .join("")}
+            </div>
+           </div>`
+        : "";
+
+    const takeawaysHtml =
+      s.examTakeaways && s.examTakeaways.length > 0
+        ? `<div class="slide-trivia" style="margin-top:14px;">
+            <div class="section-kicker" style="font-family:var(--font-serif);font-weight:700;font-size:13.5px;color:var(--brass);margin-bottom:4px;">${ico("sparkles", 14)} Finals Exam Takeaways &amp; Traps from ${escHtml(slideLabel)}:</div>
+            <ul style="margin-left:18px;display:flex;flex-direction:column;gap:4px;">
+              ${s.examTakeaways.map((t) => `<li style="font-size:13px;line-height:1.55;">${formatRichText(t)}</li>`).join("")}
+            </ul>
+           </div>`
+        : "";
+
+    const footerNavHtml = includeFooterNav
+      ? `<div class="slide-footer-nav">
+          <button class="btn btn-sm btn-pill" onclick="window.stepSlide(-1)" ${activeSlideIdx <= 0 ? "disabled" : ""}>${ico("chevron-left", 14)} Previous Slide</button>
+          <span style="font-family:var(--font-mono);font-size:11.5px;color:var(--text-muted);">Slide ${activeSlideIdx + 1} of ${filteredSlides.length}</span>
+          <button class="btn btn-sm btn-pill btn-primary" onclick="window.stepSlide(1)" ${activeSlideIdx >= filteredSlides.length - 1 ? "disabled" : ""}>Next Slide ${ico("chevron-right", 14)}</button>
+         </div>`
+      : "";
+
+    return `
+      <div class="slide-card" id="${s.domId}" style="transition:box-shadow 0.3s ease;">
+        <div class="slide-header">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="track-num" style="font-size:12px;">${escHtml(s.deckName)} · ${escHtml(slideLabel)}</span>
+            <span class="era-badge" style="background:var(--bg-elevated);color:var(--accent);border-color:var(--border);">${escHtml(s.era)}</span>
+          </div>
+        </div>
+        <h3 style="font-family:var(--font-serif);font-size:19.5px;color:var(--text);margin:6px 0 10px 0;">${escHtml(s.title)}</h3>
+        <div class="slide-raw"><strong>Exact Text on Prof. Chae's Slide:</strong> ${escHtml(s.rawCues)}</div>
+        ${imagesHtml}
+        <div style="margin-top:12px;">
+          <div class="section-kicker" style="font-family:var(--font-serif);font-size:14px;font-weight:700;color:var(--accent);margin-bottom:8px;border-bottom:1px solid var(--border);padding-bottom:4px;width:100%;">${ico("book-open", 14)} Full Reconstructed Lecture Explanation</div>
+          ${paragraphsHtml}
+        </div>
+        ${conceptsHtml}
+        ${videosHtml}
+        ${takeawaysHtml}
+        ${footerNavHtml}
+      </div>
+    `;
+  }
+
+  function renderActiveSlideSet() {
+    const container = document.getElementById("slides-notes-container");
+    if (!container) return;
+    syncSlideScrubberUI();
+    if (!filteredSlides.length) {
+      container.innerHTML = `<div class="slide-empty-state">No lecture slides match your current search or filter.</div>`;
+      return;
+    }
+    if (notesViewMode === "single") {
+      container.innerHTML = buildSlideCardHtml(filteredSlides[activeSlideIdx], true);
+    } else {
+      container.innerHTML = filteredSlides.map((s) => buildSlideCardHtml(s, false)).join("");
+    }
+  }
+
+  window.stepSlide = function (delta) {
+    if (!filteredSlides.length) return;
+    const next = Math.max(0, Math.min(filteredSlides.length - 1, activeSlideIdx + delta));
+    if (next === activeSlideIdx) return;
+    activeSlideIdx = next;
+    renderActiveSlideSet();
+    if (notesViewMode === "all") {
+      window.scrollToSlideCard(filteredSlides[activeSlideIdx].domId);
+    }
+  };
+
+  function renderSlidesNotes(resetIndex = false) {
     const deckSelect = document.getElementById("notes-deck-filter").value;
     const eraSelectEl = document.getElementById("notes-era-filter");
     const eraSelect = eraSelectEl ? eraSelectEl.value : "all";
     const searchVal = (document.getElementById("notes-search").value || "").toLowerCase();
-    const container = document.getElementById("slides-notes-container");
-    const jumpBar = document.getElementById("slides-jump-bar");
-    const countLabel = document.getElementById("notes-count-label");
+    const quickSel = document.getElementById("slide-quick-select");
 
     let items = [];
     if (deckSelect === "all" || deckSelect === "ppt3") {
@@ -1249,122 +1459,67 @@
       });
     }
 
-    if (countLabel) {
-      countLabel.textContent = `Showing ${items.length} slide lecture module${items.length === 1 ? "" : "s"}`;
-    }
+    filteredSlides = items;
+    if (resetIndex) activeSlideIdx = 0;
+    if (activeSlideIdx >= filteredSlides.length) activeSlideIdx = Math.max(0, filteredSlides.length - 1);
 
-    if (jumpBar) {
-      jumpBar.innerHTML = items
-        .map((s) => {
+    if (quickSel) {
+      quickSel.innerHTML = filteredSlides
+        .map((s, idx) => {
           const shortSlide = String(s.slideNum || s.slides || "").replace(/\s*\(p\.\s*\d+[^)]*\)/i, "");
-          return `<button class="btn btn-sm btn-pill" title="${escHtml(s.title)}" style="font-family:var(--font-mono);font-size:11px;padding:3px 9px;" onclick="window.scrollToSlideCard('${s.domId}')">${escHtml(s.deckName)} · ${escHtml(shortSlide)}</button>`;
+          return `<option value="${idx}">${escHtml(s.deckName)} · ${escHtml(shortSlide)} — ${escHtml(s.title)}</option>`;
         })
         .join("");
     }
 
-    container.innerHTML = items
-      .map((s) => {
-        const slideLabel = s.slideNum || s.slides || "";
-        const paragraphsHtml = (s.narrative || s.lectureNotes || [])
-          .map(
-            (p) =>
-              `<p style="font-size:14.5px;line-height:1.74;color:var(--text-body);margin-bottom:11px;">${formatRichText(p)}</p>`
-          )
-          .join("");
+    renderActiveSlideSet();
+  }
 
-        const imagesHtml =
-          s.images && s.images.length > 0
-            ? `<div class="slide-img-strip">
-                ${s.images
-                  .map(
-                    (imgSrc) =>
-                      `<img src="${escHtml(imgSrc)}" alt="Slide visual (${escHtml(slideLabel)})" class="slide-img-thumb" />`
-                  )
-                  .join("")}
-               </div>`
-            : "";
+  function bindSlideNavigator() {
+    const scrubber = document.getElementById("slide-scrubber");
+    const quickSel = document.getElementById("slide-quick-select");
+    const prevBtn = document.getElementById("btn-slide-prev");
+    const nextBtn = document.getElementById("btn-slide-next");
+    const modeBtn = document.getElementById("btn-notes-view-mode");
 
-        const conceptsHtml =
-          s.concepts && s.concepts.length > 0
-            ? `<div style="margin-top:14px;">
-                <div class="section-kicker" style="font-family:var(--font-serif);font-size:14px;font-weight:700;color:var(--accent);margin-bottom:8px;border-bottom:1px solid var(--border);padding-bottom:4px;width:100%;">${ico("layers", 14)} Key Concepts, Terms &amp; Contrasts</div>
-                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:10px;">
-                  ${s.concepts
-                    .map(
-                      (c) => `
-                      <div style="background:var(--bg-subtle);border:1px solid var(--border);border-left:3px solid var(--brass);padding:10px 12px;border-radius:var(--radius-sm);">
-                        <div style="font-family:var(--font-serif);font-weight:700;font-size:13.5px;color:var(--text);margin-bottom:4px;">${formatRichText(c.term)}</div>
-                        <div style="font-size:13px;line-height:1.58;color:var(--text-muted);">${formatRichText(c.detail)}</div>
-                      </div>`
-                    )
-                    .join("")}
-                </div>
-               </div>`
-            : "";
+    if (scrubber) {
+      scrubber.addEventListener("input", () => {
+        const idx = Number(scrubber.value) || 0;
+        if (idx !== activeSlideIdx) {
+          activeSlideIdx = idx;
+          if (notesViewMode === "single") {
+            renderActiveSlideSet();
+          } else {
+            syncSlideScrubberUI();
+          }
+        }
+      });
+      scrubber.addEventListener("change", () => {
+        if (notesViewMode === "all" && filteredSlides[activeSlideIdx]) {
+          window.scrollToSlideCard(filteredSlides[activeSlideIdx].domId);
+        }
+      });
+    }
 
-        const videosHtml =
-          s.videos && s.videos.length > 0
-            ? `<div style="margin-top:14px;">
-                <div class="section-kicker" style="font-family:var(--font-serif);font-size:14px;font-weight:700;color:var(--accent);margin-bottom:8px;border-bottom:1px solid var(--border);padding-bottom:4px;width:100%;">${ico("list-music", 14)} Embedded Slide Video Clips &amp; Listening Examples (${s.videos.length})</div>
-                <div style="display:flex;flex-direction:column;gap:8px;">
-                  ${s.videos
-                    .map((v) => {
-                      const isExamTrack = Boolean(v.trackId);
-                      const playCall = isExamTrack
-                        ? `window.toggleTrackPlay(${v.trackId}, 'cue', false)`
-                        : `window.playCustomClip('${escHtml(v.ytId)}', '${escHtml(v.label).replace(/'/g, "\\'")}', '${escHtml(s.era).replace(/'/g, "\\'")}')`;
-                      return `
-                        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;background:${isExamTrack ? "var(--gold-soft)" : "var(--bg-subtle)"};border:1px solid ${isExamTrack ? "rgba(180,131,44,0.32)" : "var(--border)"};padding:10px 13px;border-radius:var(--radius-sm);">
-                          <div style="flex:1;min-width:220px;">
-                            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px;">
-                              ${isExamTrack ? `<span class="track-num" style="background:var(--accent);color:#fff;border-color:var(--accent);">Exam Track No. ${v.trackId}</span>` : `<span class="track-num">Class Clip</span>`}
-                              <strong style="font-family:var(--font-serif);font-size:13.5px;color:var(--text);">${escHtml(v.label)}</strong>
-                            </div>
-                            <div style="font-size:12.5px;color:var(--text-muted);line-height:1.5;">${formatRichText(v.why)}</div>
-                          </div>
-                          <div class="btn-row" style="flex-shrink:0;">
-                            <button class="btn btn-sm btn-pill ${isExamTrack ? "btn-primary" : ""}" onclick="${playCall}">${ico("play", 11)} Play in Deck</button>
-                            <a class="btn btn-sm btn-pill" href="https://www.youtube.com/watch?v=${escHtml(v.ytId)}" target="_blank" rel="noopener">YouTube ${ico("external-link", 11)}</a>
-                          </div>
-                        </div>`;
-                    })
-                    .join("")}
-                </div>
-               </div>`
-            : "";
+    if (quickSel) {
+      quickSel.addEventListener("change", () => {
+        activeSlideIdx = Number(quickSel.value) || 0;
+        renderActiveSlideSet();
+        if (notesViewMode === "all" && filteredSlides[activeSlideIdx]) {
+          window.scrollToSlideCard(filteredSlides[activeSlideIdx].domId);
+        }
+      });
+    }
 
-        const takeawaysHtml =
-          s.examTakeaways && s.examTakeaways.length > 0
-            ? `<div class="slide-trivia" style="margin-top:14px;">
-                <div class="section-kicker" style="font-family:var(--font-serif);font-weight:700;font-size:13.5px;color:var(--brass);margin-bottom:4px;">${ico("sparkles", 14)} Finals Exam Takeaways &amp; Traps from ${escHtml(slideLabel)}:</div>
-                <ul style="margin-left:18px;display:flex;flex-direction:column;gap:4px;">
-                  ${s.examTakeaways.map((t) => `<li style="font-size:13px;line-height:1.55;">${formatRichText(t)}</li>`).join("")}
-                </ul>
-               </div>`
-            : "";
+    if (prevBtn) prevBtn.addEventListener("click", () => window.stepSlide(-1));
+    if (nextBtn) nextBtn.addEventListener("click", () => window.stepSlide(1));
 
-        return `
-        <div class="slide-card" id="${s.domId}" style="transition:box-shadow 0.3s ease;">
-          <div class="slide-header">
-            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-              <span class="track-num" style="font-size:12px;">${escHtml(s.deckName)} · ${escHtml(slideLabel)}</span>
-              <span class="era-badge" style="background:var(--bg-elevated);color:var(--accent);border-color:var(--border);">${escHtml(s.era)}</span>
-            </div>
-          </div>
-          <h3 style="font-family:var(--font-serif);font-size:19.5px;color:var(--text);margin:6px 0 10px 0;">${escHtml(s.title)}</h3>
-          <div class="slide-raw"><strong>Exact Text on Prof. Chae's Slide:</strong> ${escHtml(s.rawCues)}</div>
-          ${imagesHtml}
-          <div style="margin-top:12px;">
-            <div class="section-kicker" style="font-family:var(--font-serif);font-size:14px;font-weight:700;color:var(--accent);margin-bottom:8px;border-bottom:1px solid var(--border);padding-bottom:4px;width:100%;">${ico("book-open", 14)} Full Reconstructed Lecture Explanation</div>
-            ${paragraphsHtml}
-          </div>
-          ${conceptsHtml}
-          ${videosHtml}
-          ${takeawaysHtml}
-        </div>
-      `;
-      })
-      .join("");
+    if (modeBtn) {
+      modeBtn.addEventListener("click", () => {
+        notesViewMode = notesViewMode === "single" ? "all" : "single";
+        renderActiveSlideSet();
+      });
+    }
   }
 
   // =========================================================================
@@ -1632,6 +1787,12 @@
         document.getElementById("btn-replay-cue").click();
       } else if (e.key === "j" || e.key === "J") {
         document.getElementById("btn-random-drop").click();
+      } else if (e.key === "ArrowLeft" && activeId === "view-notes") {
+        e.preventDefault();
+        window.stepSlide(-1);
+      } else if (e.key === "ArrowRight" && activeId === "view-notes") {
+        e.preventDefault();
+        window.stepSlide(1);
       } else if (["1", "2", "3", "4"].includes(e.key)) {
         const idx = Number(e.key) - 1;
         if (activeId === "view-blind-quiz" && !listeningAnswered) {
@@ -1682,11 +1843,12 @@
     const toggleAllBtn = document.getElementById("btn-toggle-all-details");
     if (toggleAllBtn) toggleAllBtn.addEventListener("click", toggleAllCardDetails);
 
-    renderSlidesNotes();
-    document.getElementById("notes-deck-filter").addEventListener("change", renderSlidesNotes);
+    bindSlideNavigator();
+    renderSlidesNotes(true);
+    document.getElementById("notes-deck-filter").addEventListener("change", () => renderSlidesNotes(true));
     const eraFilterEl = document.getElementById("notes-era-filter");
-    if (eraFilterEl) eraFilterEl.addEventListener("change", renderSlidesNotes);
-    document.getElementById("notes-search").addEventListener("input", renderSlidesNotes);
+    if (eraFilterEl) eraFilterEl.addEventListener("change", () => renderSlidesNotes(true));
+    document.getElementById("notes-search").addEventListener("input", () => renderSlidesNotes(true));
 
     buildExamSession("theory25");
 

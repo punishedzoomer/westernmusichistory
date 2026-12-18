@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>A History of Western Music — Finals Revision Edition</title>
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
 
@@ -167,7 +167,7 @@
     <!-- VIEW 4: RECONSTRUCTED PPT 3 & PPT 4 LECTURE NOTES + CHEAT SHEETS    -->
     <!-- =================================================================== -->
     <section id="view-notes" class="view-section">
-      <details class="slide-card compendium-details" open>
+      <details class="slide-card compendium-details">
         <summary>
           <h2 class="section-kicker" style="font-family:var(--font-serif);font-size:18px;color:var(--accent);"><i data-icon="book-open" data-size="17"></i> IV.A · Finals Reference Compendium: Schools, Techniques &amp; -isms</h2>
           <span class="compendium-chevron"><i data-icon="chevron-down" data-size="16"></i></span>
@@ -257,7 +257,25 @@
           </div>
           <div id="notes-count-label" style="font-size:12px;color:var(--text-muted);font-family:var(--font-mono);">Showing 47 slide lecture modules</div>
         </div>
-        <div id="slides-jump-bar" style="display:flex;flex-wrap:wrap;gap:5px;width:100%;max-height:112px;overflow-y:auto;margin-top:10px;padding-top:10px;border-top:1px solid var(--border);"></div>
+        <div class="slide-nav-wrap" id="slide-nav-wrap">
+          <div class="slide-preview-row">
+            <div class="slide-preview-info">
+              <span class="track-num" id="slide-preview-badge">PPT III · Slide 1</span>
+              <span class="era-badge" id="slide-preview-era" style="background:var(--bg-elevated);color:var(--accent);border-color:var(--border);">Romantic Overview</span>
+              <span class="slide-preview-title" id="slide-preview-title">Course Cover</span>
+            </div>
+            <div class="btn-row">
+              <span id="slide-preview-pos" style="font-family:var(--font-mono);font-size:11.5px;color:var(--text-muted);">1 / 47</span>
+              <button class="btn btn-sm btn-pill" id="btn-notes-view-mode" title="Switch between Single-Slide Focus and All Slides">Show All Slides</button>
+            </div>
+          </div>
+          <div class="slide-scrubber-row">
+            <button class="btn btn-icon" id="btn-slide-prev" title="Previous Slide (Left Arrow)" aria-label="Previous Slide"><i data-icon="chevron-left" data-size="16"></i></button>
+            <input type="range" id="slide-scrubber" class="slide-scrubber-range" min="0" max="46" value="0" aria-label="Scrub slides" />
+            <button class="btn btn-icon" id="btn-slide-next" title="Next Slide (Right Arrow)" aria-label="Next Slide"><i data-icon="chevron-right" data-size="16"></i></button>
+            <select id="slide-quick-select" class="slide-quick-select" aria-label="Jump to slide by topic"></select>
+          </div>
+        </div>
       </div>
 
       <div id="slides-notes-container"></div>
@@ -400,7 +418,7 @@
   <script src="tracks_data.js"></script>
   <script src="slides_and_quiz_data.js"></script>
   <script src="slides_lecture_full.js"></script>
-  <script src="icons.js?v=3"></script>
-  <script src="app.js?v=3"></script>
+  <script src="icons.js?v=4"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

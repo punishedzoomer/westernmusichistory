@@ -1399,6 +1399,125 @@ input[type="text"]:focus {
 }
 
 /* ============================================================================
+   TAB IV: INTERACTIVE SLIDE SCRUBBER & FOCUS DECK BAR
+   ============================================================================ */
+.slide-nav-wrap {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.slide-preview-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.slide-preview-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.slide-preview-title {
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.slide-scrubber-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.slide-scrubber-range {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(
+    to right,
+    var(--accent) 0%,
+    var(--accent) var(--slide-progress, 0%),
+    var(--border-strong) var(--slide-progress, 0%),
+    var(--border-strong) 100%
+  );
+  outline: none;
+  cursor: pointer;
+}
+
+.slide-scrubber-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+.slide-scrubber-range::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+
+.slide-scrubber-range:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.slide-quick-select {
+  max-width: 245px;
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.slide-footer-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.slide-empty-state {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+@media (max-width: 720px) {
+  .slide-scrubber-row {
+    flex-wrap: wrap;
+  }
+  .slide-quick-select {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+/* ============================================================================
    RESPONSIVE DOCK & MOBILE POLISH
    ============================================================================ */
 @media (max-width: 980px) {
