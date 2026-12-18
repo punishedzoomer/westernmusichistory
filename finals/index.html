@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>A History of Western Music — Finals Revision Edition</title>
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
 
@@ -12,7 +12,7 @@
   <header class="top-header">
     <div class="header-inner">
       <div class="brand">
-        <div class="brand-icon">𝄞</div>
+        <div class="brand-icon"><i data-icon="music" data-size="20"></i></div>
         <div>
           <h1>A History of Western Music — Finals</h1>
           <p>Prof. Chae Sooah (채수아) · Romantic to 20th/21st C. · 25 Theory + 15 Listening</p>
@@ -30,8 +30,8 @@
           <div class="stat-pill"><span class="dot" style="background:var(--accent)"></span><span id="stat-listen-score">Listening: 0/0 (0%)</span></div>
           <div class="stat-pill"><span class="dot" style="background:var(--text-muted)"></span><span id="stat-theory-score">Theory: 0/0 (0%)</span></div>
         </div>
-        <button class="btn btn-sm btn-pill" id="btn-theme-toggle" title="Toggle Light / Dark Mode">☾ Dark</button>
-        <a class="btn btn-sm btn-pill" href="../">← Midterm</a>
+        <button class="btn btn-sm btn-pill" id="btn-theme-toggle" title="Toggle Light / Dark Mode"><i data-icon="moon" data-size="14"></i> Dark</button>
+        <a class="btn btn-sm btn-pill" href="../"><i data-icon="arrow-left" data-size="13"></i> Midterm</a>
       </div>
     </div>
 
@@ -58,9 +58,9 @@
             <select id="quiz-pool-filter">
               <option value="all">All 58 Finals Works</option>
               <option value="unmastered">Unmastered Works Only</option>
-              <option value="flagged">! Flagged Works Only</option>
-              <option value="traps">§ Confusable Trap Works Only</option>
-              <option value="timestamps">† Timestamp-Cued Only (9 works)</option>
+              <option value="flagged">Flagged Works Only</option>
+              <option value="traps">Confusable Trap Works Only</option>
+              <option value="timestamps">Timestamp-Cued Only (9 works)</option>
               <option value="era:Romantic">Early &amp; High Romantic (#1–#19)</option>
               <option value="era:Opera">Romantic &amp; Verismo Opera (#20–#27)</option>
               <option value="era:Nationalism">Nationalism (#28–#39)</option>
@@ -78,17 +78,17 @@
             <label for="quiz-drop-mode" style="margin-left:6px;">Needle:</label>
             <select id="quiz-drop-mode">
               <option value="cue">Professor's Cue / Opening</option>
-              <option value="random">⤮ Random Mid-Movement Drop</option>
-              <option value="theme">⇥ Direct Main Theme Entry</option>
+              <option value="random">Random Mid-Movement Drop</option>
+              <option value="theme">Direct Main Theme Entry</option>
             </select>
           </div>
 
-          <button class="btn btn-primary btn-pill" id="btn-next-listen-q">▸ Next Blind Track <span class="kbd">N</span></button>
+          <button class="btn btn-primary btn-pill" id="btn-next-listen-q"><i data-icon="play" data-size="13"></i> Next Blind Track <span class="kbd">N</span></button>
         </div>
 
         <div class="quiz-card">
           <div class="quiz-header">
-            <span class="track-num">§ I · Blind Listening Examination</span>
+            <span class="track-num section-kicker"><i data-icon="headphones" data-size="13"></i> I · Blind Listening Examination</span>
             <span style="font-size:12px;color:var(--text-muted);font-family:var(--font-mono);">Keys: <span class="kbd">Space</span> play · <span class="kbd">1</span>–<span class="kbd">4</span> select · <span class="kbd">N</span> next · <span class="kbd">J</span> drop</span>
           </div>
 
@@ -101,8 +101,8 @@
               </div>
             </div>
             <div class="btn-row">
-              <button class="btn btn-sm btn-pill" onclick="document.getElementById('btn-replay-cue').click()">↻ Replay Cue</button>
-              <button class="btn btn-sm btn-pill" onclick="document.getElementById('btn-random-drop').click()">⤮ Random Drop</button>
+              <button class="btn btn-sm btn-pill" onclick="document.getElementById('btn-replay-cue').click()"><i data-icon="rotate-ccw" data-size="13"></i> Replay Cue</button>
+              <button class="btn btn-sm btn-pill" onclick="document.getElementById('btn-random-drop').click()"><i data-icon="shuffle" data-size="13"></i> Random Drop</button>
             </div>
           </div>
 
@@ -119,8 +119,8 @@
     <section id="view-traps" class="view-section">
       <div class="control-bar">
         <div>
-          <h2 style="font-family:var(--font-serif);font-size:18px;">§ II · The Ten Confusable Finals Repertoire Groups</h2>
-          <p style="font-size:13px;color:var(--text-muted);">Compare similar-sounding works side-by-side using ▸ Play Cue or ⤮ Mid-Track Drop to isolate their distinguishing musical fingerprints.</p>
+          <h2 class="section-kicker" style="font-family:var(--font-serif);font-size:18px;"><i data-icon="layers" data-size="17"></i> II · The Ten Confusable Finals Repertoire Groups</h2>
+          <p style="font-size:13px;color:var(--text-muted);">Compare similar-sounding works side-by-side using Play Cue or Mid-Track Drop to isolate their distinguishing musical fingerprints.</p>
         </div>
       </div>
       <div id="traps-container"></div>
@@ -150,12 +150,12 @@
           <select id="lib-status-filter">
             <option value="all">All Works</option>
             <option value="unmastered">Unmastered Only</option>
-            <option value="flagged">! Flagged (Confused / Review)</option>
-            <option value="mastered">✓ Mastered Only</option>
+            <option value="flagged">Flagged (Confused / Review)</option>
+            <option value="mastered">Mastered Only</option>
           </select>
         </div>
         <div class="btn-row">
-          <button class="btn btn-sm btn-pill" id="btn-toggle-all-details">Expand All Details ▾</button>
+          <button class="btn btn-sm btn-pill" id="btn-toggle-all-details">Expand All Details <i data-icon="chevron-down" data-size="13"></i></button>
           <div id="lib-count-label" style="font-size:12px;color:var(--text-muted);font-family:var(--font-mono);">Showing 58 of 58 works</div>
         </div>
       </div>
@@ -169,8 +169,8 @@
     <section id="view-notes" class="view-section">
       <details class="slide-card compendium-details" open>
         <summary>
-          <h2 style="font-family:var(--font-serif);font-size:18px;color:var(--accent);">§ IV.A · Finals Reference Compendium: Schools, Techniques &amp; -isms</h2>
-          <span class="compendium-chevron">▾</span>
+          <h2 class="section-kicker" style="font-family:var(--font-serif);font-size:18px;color:var(--accent);"><i data-icon="book-open" data-size="17"></i> IV.A · Finals Reference Compendium: Schools, Techniques &amp; -isms</h2>
+          <span class="compendium-chevron"><i data-icon="chevron-down" data-size="16"></i></span>
         </summary>
         <div style="overflow-x:auto;margin-top:8px;">
           <table class="cheat-table">
@@ -270,14 +270,14 @@
       <div class="quiz-stage">
         <div class="control-bar">
           <div>
-            <h2 style="font-family:var(--font-serif);font-size:18px;">§ V · Written &amp; Listening Finals Simulator (25 Theory + 15 Listening)</h2>
+            <h2 class="section-kicker" style="font-family:var(--font-serif);font-size:18px;"><i data-icon="sparkles" data-size="17"></i> V · Written &amp; Listening Finals Simulator (25 Theory + 15 Listening)</h2>
             <p style="font-size:13px;color:var(--text-muted);">Keys <span class="kbd">1</span>–<span class="kbd">4</span> submit an option; <span class="kbd">Enter</span> or <span class="kbd">N</span> advances.</p>
           </div>
           <div class="btn-row">
             <button class="btn btn-primary btn-pill" onclick="window.startExamMode('mock40')">I. 40-Q Mock Final (25+15)</button>
             <button class="btn btn-pill" onclick="window.startExamMode('theory25')">II. 25-Q Theory</button>
             <button class="btn btn-pill" onclick="window.startExamMode('theoryAll')">III. All 60 Theory Qs</button>
-            <button class="btn btn-red btn-pill" onclick="window.startExamMode('theoryMissed')">! Retry Missed</button>
+            <button class="btn btn-red btn-pill" onclick="window.startExamMode('theoryMissed')"><i data-icon="alert-circle" data-size="13"></i> Retry Missed</button>
           </div>
         </div>
 
@@ -290,20 +290,20 @@
   <!-- Floating PiP Video Popover (Always mounted in DOM so YouTube IFrame plays cleanly) -->
   <div id="pip-popover" class="pip-popover">
     <div class="pip-header">
-      <span>♪ Stage Monitor (Video Preview)</span>
-      <button class="btn btn-sm" id="btn-pip-close" style="padding:2px 7px;">✕</button>
+      <span class="section-kicker"><i data-icon="video" data-size="13"></i> Stage Monitor (Video Preview)</span>
+      <button class="btn btn-sm" id="btn-pip-close" style="padding:3px 7px;" aria-label="Close Video Preview"><i data-icon="x" data-size="13"></i></button>
     </div>
     <div class="yt-box">
       <div id="yt-player"></div>
       <div id="local-audio-card" class="local-audio-card hidden">
-        <div class="disc-icon">𝄞</div>
+        <div class="disc-icon"><i data-icon="disc" data-size="26"></i></div>
         <div class="audio-stream-label">Direct Audio Stream Active</div>
         <div id="local-audio-title" class="audio-stream-title">Track Name</div>
         <div id="local-audio-time" class="audio-stream-time">0:00 / 0:00</div>
         <div class="audio-stream-note">Bypassing YouTube embed restriction via cached audio</div>
       </div>
       <div id="blind-curtain" class="blind-curtain">
-        <div class="curtain-icon">𝄽</div>
+        <div class="curtain-icon"><i data-icon="eye-off" data-size="28"></i></div>
         <div class="curtain-title">Blind Examination Screen</div>
         <div class="curtain-sub">Title and video concealed until answer submission</div>
       </div>
@@ -322,7 +322,7 @@
       <!-- Left: Now Playing Info -->
       <div class="dock-left">
         <div class="dock-art-badge" id="dock-art-badge">
-          <span class="dock-clef">𝄞</span>
+          <span class="dock-clef"><i data-icon="music" data-size="18"></i></span>
           <div class="wave-bars"><span></span><span></span><span></span><span></span></div>
         </div>
         <div class="dock-meta">
@@ -334,19 +334,19 @@
 
       <!-- Center: Transport Controls -->
       <div class="dock-center">
-        <button class="btn btn-icon" id="btn-prev-track" title="Previous Track (P or [)">⏮</button>
-        <button class="btn btn-play-circle" id="btn-play-pause" title="Play / Pause (Space)">▸</button>
-        <button class="btn btn-icon" id="btn-next-track" title="Next Track (])">⏭</button>
-        <button class="btn btn-sm btn-pill btn-gold" id="btn-toggle-loop" title="Toggle Auto-Advance & Looping (L)">↻ Loop</button>
-        <button class="btn btn-sm btn-pill" id="btn-plus-15" title="Skip forward 15 seconds">+15s</button>
+        <button class="btn btn-icon" id="btn-prev-track" title="Previous Track (P or [)" aria-label="Previous Track"><i data-icon="skip-back" data-size="15"></i></button>
+        <button class="btn btn-play-circle" id="btn-play-pause" title="Play / Pause (Space)" aria-label="Play or Pause"><i data-icon="play" data-size="17"></i></button>
+        <button class="btn btn-icon" id="btn-next-track" title="Next Track (])" aria-label="Next Track"><i data-icon="skip-forward" data-size="15"></i></button>
+        <button class="btn btn-sm btn-pill btn-gold" id="btn-toggle-loop" title="Toggle Auto-Advance &amp; Looping (L)"><i data-icon="repeat" data-size="13"></i> Loop</button>
+        <button class="btn btn-sm btn-pill" id="btn-plus-15" title="Skip forward 15 seconds"><i data-icon="rotate-cw" data-size="13"></i> 15s</button>
       </div>
 
       <!-- Right: Study Cues, Scope & PiP Video Toggle -->
       <div class="dock-right">
-        <button class="btn btn-sm btn-pill" id="btn-replay-cue" title="Replay from Professor's Cue (R)">↻ Cue</button>
-        <button class="btn btn-sm btn-pill" id="btn-jump-theme" title="Jump to Main Theme">⇥ Theme</button>
-        <button class="btn btn-sm btn-pill" id="btn-random-drop" title="Random Mid-Movement Drop (J)">⤮ Drop</button>
-        <button class="btn btn-sm btn-pill" id="btn-toggle-curtain" title="Toggle Blind Curtain">Blind</button>
+        <button class="btn btn-sm btn-pill" id="btn-replay-cue" title="Replay from Professor's Cue (R)"><i data-icon="rotate-ccw" data-size="13"></i> Cue</button>
+        <button class="btn btn-sm btn-pill" id="btn-jump-theme" title="Jump to Main Theme"><i data-icon="bookmark" data-size="13"></i> Theme</button>
+        <button class="btn btn-sm btn-pill" id="btn-random-drop" title="Random Mid-Movement Drop (J)"><i data-icon="shuffle" data-size="13"></i> Drop</button>
+        <button class="btn btn-sm btn-pill" id="btn-toggle-curtain" title="Toggle Blind Curtain"><i data-icon="eye-off" data-size="13"></i> Blind</button>
         <select id="deck-category-select" class="dock-scope-select" aria-label="Playlist Scope">
           <optgroup label="Complete">
             <option value="all" selected>All 58 Works</option>
@@ -377,14 +377,14 @@
             <option value="genre:Strings">Solo Strings &amp; Guitar (6)</option>
           </optgroup>
           <optgroup label="Study Focus">
-            <option value="traps">§ Trap Works Only</option>
-            <option value="timestamps">† Timestamp-Cued (9)</option>
+            <option value="traps">Trap Works Only</option>
+            <option value="timestamps">Timestamp-Cued (9)</option>
             <option value="unmastered">Unmastered Only</option>
-            <option value="flagged">! Flagged Only</option>
+            <option value="flagged">Flagged Only</option>
           </optgroup>
         </select>
-        <button class="btn btn-sm btn-pill" id="btn-toggle-pip" title="Show/Hide Video Preview">📺 Video</button>
-        <a id="deck-yt-link" class="btn btn-sm btn-pill" href="#" target="_blank" rel="noopener" style="display:none;">↗</a>
+        <button class="btn btn-sm btn-pill" id="btn-toggle-pip" title="Show/Hide Video Preview"><i data-icon="pip" data-size="13"></i> Video</button>
+        <a id="deck-yt-link" class="btn btn-sm btn-pill" href="#" target="_blank" rel="noopener" style="display:none;" aria-label="Open on YouTube"><i data-icon="external-link" data-size="13"></i></a>
       </div>
     </div>
   </footer>
@@ -392,7 +392,7 @@
   <!-- Image Lightbox Modal (Tab IV) -->
   <div id="image-lightbox" class="lightbox-overlay hidden" role="dialog" aria-modal="true">
     <div class="lightbox-inner">
-      <button class="lightbox-close" id="btn-lightbox-close" aria-label="Close">✕</button>
+      <button class="lightbox-close" id="btn-lightbox-close" aria-label="Close"><i data-icon="x" data-size="16"></i></button>
       <img id="lightbox-img" src="" alt="Slide visual enlarged" />
     </div>
   </div>
@@ -400,6 +400,7 @@
   <script src="tracks_data.js"></script>
   <script src="slides_and_quiz_data.js"></script>
   <script src="slides_lecture_full.js"></script>
-  <script src="app.js?v=2"></script>
+  <script src="icons.js?v=3"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

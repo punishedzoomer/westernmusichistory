@@ -1350,6 +1350,55 @@ input[type="text"]:focus {
 }
 
 /* ============================================================================
+   INLINE LUCIDE SVG ICON UTILITIES
+   ============================================================================ */
+.ico {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+.btn .ico {
+  pointer-events: none;
+}
+
+.info-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-right: 4px;
+}
+
+.trap-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
+  color: var(--red);
+  margin-right: 4px;
+}
+
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cue-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.feedback-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ============================================================================
    RESPONSIVE DOCK & MOBILE POLISH
    ============================================================================ */
 @media (max-width: 980px) {
