@@ -411,6 +411,9 @@
     updateBlindCurtain();
     updateDeckLabels(currentDropMode, startSec);
     updatePlaylistCounter();
+    if (!isBlindMode && track.id > 0) {
+      syncInspectorToTrack(track.id, true);
+    }
 
     if (LOCAL_AUDIO_IDS.has(track.ytId)) {
       playViaLocalAudio(track.ytId, startSec);
@@ -440,6 +443,7 @@
     if (!track) return;
 
     if (currentTrack && currentTrack.id === trackId && hasLoadedVideoOnce) {
+      if (!blind) syncInspectorToTrack(trackId, false);
       if (usingLocalAudio) {
         if (localAudio.paused) {
           localAudio.play().catch(function () {});
@@ -678,6 +682,7 @@
     const subEl = document.getElementById("deck-sub");
     const ytLink = document.getElementById("deck-yt-link");
     const stageSub = document.getElementById("quiz-stage-sub");
+    const dockMeta = document.querySelector(".dock-meta");
 
     if (!currentTrack) return;
 
@@ -687,12 +692,25 @@
       titleEl.textContent = `Blind Examination Audio (${formatTime(startSec)})`;
       subEl.textContent = `Needle at ${formatTime(startSec)} · ${modeName} — Identify below`;
       if (stageSub) stageSub.textContent = `Needle at ${formatTime(startSec)} (${modeName}) · Video & title concealed`;
+      if (dockMeta) {
+        dockMeta.classList.remove("clickable");
+        dockMeta.removeAttribute("title");
+      }
       ytLink.style.display = "none";
     } else {
       const idPrefix = currentTrack.id > 0 ? `No. ${currentTrack.id}. ` : "";
       titleEl.textContent = `${idPrefix}${currentTrack.composer} — ${currentTrack.title}`;
       subEl.textContent = `${currentTrack.era} · ${currentTrack.forces || currentTrack.genre}${currentTrack.cueStart > 0 || currentTrack.id === 39 ? ` · Cue: ${currentTrack.cueNote}` : ""}`;
       if (stageSub) stageSub.textContent = `Revealed: No. ${currentTrack.id}. ${currentTrack.composer} — ${currentTrack.title}`;
+      if (dockMeta) {
+        if (currentTrack.id > 0) {
+          dockMeta.classList.add("clickable");
+          dockMeta.setAttribute("title", "Click to open this track's Study Sheet");
+        } else {
+          dockMeta.classList.remove("clickable");
+          dockMeta.removeAttribute("title");
+        }
+      }
       ytLink.href = `https://www.youtube.com/watch?v=${currentTrack.origYtId || currentTrack.ytId}&t=${startSec}s`;
       ytLink.style.display = "inline-flex";
     }
@@ -751,8 +769,21 @@
       isBlindMode = !isBlindMode;
       updateBlindCurtain();
       updateDeckLabels(currentDropMode, currentStartSec);
+      if (!isBlindMode && currentTrack && currentTrack.id > 0) {
+        syncInspectorToTrack(currentTrack.id, false);
+      }
       syncPlayPauseButtons();
     });
+
+    const dockMeta = document.querySelector(".dock-meta");
+    if (dockMeta) {
+      dockMeta.addEventListener("click", () => {
+        if (!isBlindMode && currentTrack && currentTrack.id > 0) {
+          activateTab("view-library");
+          syncInspectorToTrack(currentTrack.id, true);
+        }
+      });
+    }
 
     const pipBtn = document.getElementById("btn-toggle-pip");
     const pipPop = document.getElementById("pip-popover");
@@ -913,6 +944,9 @@
     isBlindMode = false;
     updateBlindCurtain();
     updateDeckLabels(currentDropMode, currentStartSec);
+    if (currentTrack && currentTrack.id > 0) {
+      syncInspectorToTrack(currentTrack.id, false);
+    }
     syncPlayPauseButtons();
 
     const buttons = document.querySelectorAll("#listening-quiz-options .option-btn");
@@ -1037,21 +1071,44 @@
       .filter(Boolean);
   }
 
+  function syncInspectorToTrack(trackId, scrollIntoView = false) {
+    if (!trackId || trackId <= 0) return;
+    if (!TRACKS.some((x) => x.id === trackId)) return;
+    selectedLibraryTrackId = trackId;
+    document.querySelectorAll(".track-row").forEach((row) => {
+      row.classList.toggle("selected", Number(row.dataset.id) === trackId);
+    });
+    renderTrackInspector();
+    if (scrollIntoView) {
+      const libSection = document.getElementById("view-library");
+      if (libSection && libSection.classList.contains("active")) {
+        const rowEl = document.querySelector(`.track-row[data-id="${trackId}"]`);
+        if (rowEl) rowEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+  }
+
   function renderTrackInspector() {
     const panel = document.getElementById("library-inspector");
     if (!panel) return;
-    if (!filteredLibraryTracks.length) {
+    if (!filteredLibraryTracks.length && !(selectedLibraryTrackId && TRACKS.some((x) => x.id === selectedLibraryTrackId))) {
       panel.innerHTML = `<div class="slide-empty-state" style="border:none;box-shadow:none;">No works match your current filter. Try clearing the search box.</div>`;
       return;
     }
 
-    const t = filteredLibraryTracks.find((x) => x.id === selectedLibraryTrackId) || filteredLibraryTracks[0];
+    const t = TRACKS.find((x) => x.id === selectedLibraryTrackId) || filteredLibraryTracks[0];
+    if (!t) {
+      panel.innerHTML = `<div class="slide-empty-state" style="border:none;box-shadow:none;">No works match your current filter. Try clearing the search box.</div>`;
+      return;
+    }
     selectedLibraryTrackId = t.id;
     const idx = filteredLibraryTracks.findIndex((x) => x.id === t.id);
     const st = state.trackStatus[t.id] || "unseen";
     const isCurrent = currentTrack && currentTrack.id === t.id && hasLoadedVideoOnce;
     const hasSpecialCue = t.cueStart > 0 || t.id === 39;
     const siblings = getTrapSiblings(t);
+    const showJumpToPlaying =
+      currentTrack && currentTrack.id > 0 && !isBlindMode && selectedLibraryTrackId !== currentTrack.id;
 
     const siblingsHtml = siblings.length
       ? `<div class="trap-siblings-wrap">
@@ -1074,13 +1131,14 @@
           <span class="cue-badge" data-live-badge="${t.id}" style="${hasSpecialCue || isCurrent ? "display:inline-flex;" : "display:none;"}">
             ${hasSpecialCue ? `${ico("clock", 11)} Cue: ${escHtml(t.cueNote)}` : ""}
           </span>
+          ${showJumpToPlaying ? `<button class="btn btn-sm btn-pill btn-gold" onclick="window.selectLibraryTrack(${currentTrack.id}, false)">${ico("headphones", 12)} Show Playing (#${currentTrack.id})</button>` : ""}
         </div>
         <div class="btn-row">
           <button class="btn btn-sm btn-pill ${st === "mastered" ? "btn-green" : ""}" onclick="window.setTrackMastery(${t.id}, 'mastered')">${ico("check", 12)} Mastered</button>
           <button class="btn btn-sm btn-pill ${st === "confused" ? "btn-red" : ""}" onclick="window.setTrackMastery(${t.id}, 'confused')">${ico("alert-circle", 12)} Confused</button>
           <button class="btn btn-sm btn-pill ${st === "review" ? "btn-gold" : ""}" onclick="window.setTrackMastery(${t.id}, 'review')">${ico("bookmark", 12)} Review</button>
           <button class="btn btn-icon" title="Previous Work (Up Arrow)" aria-label="Previous Work" onclick="window.stepLibraryTrack(-1)" ${idx <= 0 ? "disabled" : ""}>${ico("chevron-left", 15)}</button>
-          <button class="btn btn-icon" title="Next Work (Down Arrow)" aria-label="Next Work" onclick="window.stepLibraryTrack(1)" ${idx >= filteredLibraryTracks.length - 1 ? "disabled" : ""}>${ico("chevron-right", 15)}</button>
+          <button class="btn btn-icon" title="Next Work (Down Arrow)" aria-label="Next Work" onclick="window.stepLibraryTrack(1)" ${idx === -1 || idx >= filteredLibraryTracks.length - 1 ? "disabled" : ""}>${ico("chevron-right", 15)}</button>
         </div>
       </div>
 
@@ -1121,6 +1179,7 @@
         <p class="editorial-prose">${formatRichText(t.history || t.mnemonic)}</p>
       </div>
     `;
+    updateLiveTimers();
   }
 
   window.selectLibraryTrack = function (trackId, clearIfHidden = false) {
@@ -1801,6 +1860,9 @@
       isBlindMode = false;
       updateBlindCurtain();
       updateDeckLabels(currentDropMode, currentStartSec);
+      if (currentTrack && currentTrack.id > 0) {
+        syncInspectorToTrack(currentTrack.id, false);
+      }
       syncPlayPauseButtons();
 
       const t = item.data.target;
@@ -1830,15 +1892,17 @@
     buildExamSession(mode);
   };
 
-  function bindNavigation() {
+  function activateTab(targetId) {
     const tabs = document.querySelectorAll(".nav-tab");
     const sections = document.querySelectorAll(".view-section");
+    tabs.forEach((t) => t.classList.toggle("active", t.dataset.target === targetId));
+    sections.forEach((s) => s.classList.toggle("active", s.id === targetId));
+  }
 
-    tabs.forEach((tab) => {
+  function bindNavigation() {
+    document.querySelectorAll(".nav-tab").forEach((tab) => {
       tab.addEventListener("click", () => {
-        const targetId = tab.dataset.target;
-        tabs.forEach((t) => t.classList.toggle("active", t === tab));
-        sections.forEach((s) => s.classList.toggle("active", s.id === targetId));
+        activateTab(tab.dataset.target);
       });
     });
   }

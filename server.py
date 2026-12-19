@@ -106,6 +106,16 @@ class RevisionAppHandler(SimpleHTTPRequestHandler):
     def log_message(self, format, *args):
         pass
 
+    def end_headers(self):
+        parsed_path = urllib.parse.urlparse(self.path).path.lower()
+        if parsed_path != "/api/audio" and (
+            parsed_path.endswith((".html", ".css", ".js", "/")) or "." not in os.path.basename(parsed_path)
+        ):
+            self.send_header("Cache-Control", "no-store, no-cache, must-revalidate")
+            self.send_header("Pragma", "no-cache")
+            self.send_header("Expires", "0")
+        super().end_headers()
+
     def do_GET(self):
         parsed = urllib.parse.urlparse(self.path)
         if parsed.path == "/api/audio":

@@ -644,50 +644,8 @@ input[type="text"]:focus {
 }
 
 /* ============================================================================
-   TRACK LIBRARY CARDS (TAB III)
+   TRACK BADGES & CALLOUTS (TAB III & SHARED)
    ============================================================================ */
-.tracks-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(365px, 1fr));
-  gap: 16px;
-}
-
-@media (max-width: 500px) {
-  .tracks-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-.track-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 18px;
-  box-shadow: var(--shadow-sm);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
-}
-
-.track-card:hover {
-  box-shadow: var(--shadow-md);
-}
-
-.track-card.playing {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 1px var(--accent), var(--shadow-md);
-}
-
-.track-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--border);
-}
-
 .track-num {
   font-family: var(--font-mono);
   background: var(--bg-elevated);
@@ -722,21 +680,6 @@ input[type="text"]:focus {
 [data-theme="dark"] .era-LateRomantic { background: rgba(245, 158, 11, 0.15); color: #fcd34d; border-color: rgba(245, 158, 11, 0.30); }
 [data-theme="dark"] .era-Impressionism { background: rgba(96, 165, 250, 0.15); color: #93c5fd; border-color: rgba(96, 165, 250, 0.30); }
 [data-theme="dark"] .era-Modern { background: rgba(167, 139, 250, 0.16); color: #c4b5fd; border-color: rgba(167, 139, 250, 0.30); }
-
-.track-composer {
-  font-size: 12.5px;
-  color: var(--text-muted);
-  font-weight: 600;
-}
-
-.track-title {
-  font-family: var(--font-serif);
-  font-size: 17px;
-  font-weight: 700;
-  color: var(--text);
-  margin-top: 2px;
-  line-height: 1.3;
-}
 
 .cue-badge {
   display: inline-block;
@@ -775,17 +718,6 @@ input[type="text"]:focus {
 
 .trap-alert strong {
   color: var(--red);
-}
-
-.track-details {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding-top: 4px;
-}
-
-.track-details.collapsed {
-  display: none;
 }
 
 /* ============================================================================
@@ -1074,6 +1006,16 @@ input[type="text"]:focus {
   flex: 1;
 }
 
+.dock-meta.clickable {
+  cursor: pointer;
+}
+
+.dock-meta.clickable:hover .now-playing-label {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .now-playing-label {
   font-family: var(--font-serif);
   font-size: 14px;
@@ -1127,11 +1069,12 @@ input[type="text"]:focus {
   border-radius: var(--radius-pill);
 }
 
-/* Floating PiP Video Popover (ALWAYS mounted in DOM so YouTube IFrame plays cleanly) */
+/* Floating PiP Video Popover (ALWAYS mounted off-screen when closed so YouTube IFrame plays cleanly without painting over page content) */
 .pip-popover {
   position: fixed;
-  bottom: 124px;
-  right: max(16px, calc((100vw - 1240px) / 2 + 12px));
+  bottom: 0;
+  left: -9999px;
+  right: auto;
   width: 320px;
   background: var(--bg-card);
   border: 1px solid var(--border-strong);
@@ -1146,6 +1089,9 @@ input[type="text"]:focus {
 }
 
 .pip-popover.open {
+  left: auto;
+  right: max(16px, calc((100vw - 1240px) / 2 + 12px));
+  bottom: 124px;
   opacity: 1;
   pointer-events: auto;
   transform: translateY(0) scale(1);
@@ -1830,7 +1776,7 @@ input[type="text"]:focus {
   body {
     padding-bottom: 205px;
   }
-  .pip-popover {
+  .pip-popover.open {
     bottom: 185px;
   }
 }
