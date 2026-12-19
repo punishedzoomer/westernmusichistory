@@ -97,9 +97,9 @@
   let usingLocalAudio = false;
   let isScrubbing = false;
 
-  // Library expandable details state
-  const expandedTrackIds = new Set();
-  let allDetailsExpanded = false;
+  // Library Master-Detail Split View state
+  let selectedLibraryTrackId = TRACKS[0] ? TRACKS[0].id : 1;
+  let filteredLibraryTracks = TRACKS.slice();
 
   // Continuous Category-Scoped Playlist & Looping State
   let activePlaylistCategory = "all";
@@ -236,11 +236,8 @@
       syncPlayPauseButtons();
     }
 
-    if (activeId === "view-library") {
-      const activeCard = document.querySelector(`.track-card[data-id="${nextTrack.id}"]`);
-      if (activeCard) {
-        activeCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      }
+    if (activeId === "view-library" && typeof window.selectLibraryTrack === "function") {
+      window.selectLibraryTrack(nextTrack.id, false);
     }
   }
 
@@ -541,24 +538,32 @@
       }
     }
 
-    document.querySelectorAll(".track-card").forEach((el) => {
+    document.querySelectorAll(".track-row").forEach((el) => {
       const tid = Number(el.dataset.id);
       const isCurrent = currentTrack && currentTrack.id === tid && hasLoadedVideoOnce;
       el.classList.toggle("playing", Boolean(isCurrent));
-      const toggleBtn = el.querySelector(".card-play-toggle");
-      if (toggleBtn) {
-        if (isCurrent && isPlaying) {
-          toggleBtn.innerHTML = `${ico("pause", 12)} Pause`;
-          toggleBtn.classList.add("btn-gold");
-        } else if (isCurrent && !isPlaying) {
-          toggleBtn.innerHTML = `${ico("play", 12)} Resume`;
-          toggleBtn.classList.remove("btn-gold");
-        } else {
-          toggleBtn.innerHTML = `${ico("play", 12)} Play (${formatTime(el.dataset.cue || 0)})`;
-          toggleBtn.classList.remove("btn-gold");
-        }
+      const playBtn = el.querySelector(".track-row-play");
+      if (playBtn) {
+        playBtn.innerHTML = isCurrent && isPlaying ? ico("pause", 12) : ico("play", 12);
       }
     });
+
+    const inspPlayBtn = document.getElementById("inspector-play-toggle");
+    if (inspPlayBtn) {
+      const tid = Number(inspPlayBtn.dataset.id);
+      const tObj = TRACKS.find((x) => x.id === tid);
+      const isCurrent = currentTrack && currentTrack.id === tid && hasLoadedVideoOnce;
+      if (isCurrent && isPlaying) {
+        inspPlayBtn.innerHTML = `${ico("pause", 13)} Pause`;
+        inspPlayBtn.classList.add("btn-gold");
+      } else if (isCurrent && !isPlaying) {
+        inspPlayBtn.innerHTML = `${ico("play", 13)} Resume`;
+        inspPlayBtn.classList.remove("btn-gold");
+      } else {
+        inspPlayBtn.innerHTML = `${ico("play", 13)} Play (${formatTime(tObj ? tObj.cueStart : 0)})`;
+        inspPlayBtn.classList.remove("btn-gold");
+      }
+    }
 
     document.querySelectorAll(".trap-play-toggle").forEach((btn) => {
       const tid = Number(btn.dataset.id);
@@ -1020,50 +1025,143 @@
   };
 
   // =========================================================================
-  // TAB 3: 58-TRACK LISTENING LIBRARY & SCANNABLE EXPANDABLE CARDS
+  // TAB 3: 58-TRACK MASTER-DETAIL SPLIT VIEW & EDITORIAL WORK STUDY SHEET
   // =========================================================================
-  window.toggleCardDetails = function (trackId) {
-    if (expandedTrackIds.has(trackId)) {
-      expandedTrackIds.delete(trackId);
-    } else {
-      expandedTrackIds.add(trackId);
-    }
-    const detailsEl = document.getElementById(`track-details-${trackId}`);
-    const toggleEl = document.getElementById(`track-details-btn-${trackId}`);
-    const isOpen = expandedTrackIds.has(trackId);
-    if (detailsEl) detailsEl.classList.toggle("collapsed", !isOpen);
-    if (toggleEl) {
-      toggleEl.innerHTML = isOpen
-        ? `Details ${ico("chevron-up", 13)}`
-        : `Details ${ico("chevron-down", 13)}`;
-    }
-  };
-
-  function toggleAllCardDetails() {
-    allDetailsExpanded = !allDetailsExpanded;
-    if (allDetailsExpanded) {
-      TRACKS.forEach((t) => expandedTrackIds.add(t.id));
-    } else {
-      expandedTrackIds.clear();
-    }
-    const btn = document.getElementById("btn-toggle-all-details");
-    if (btn) {
-      btn.innerHTML = allDetailsExpanded
-        ? `Compact View ${ico("chevron-up", 13)}`
-        : `Expand All Details ${ico("chevron-down", 13)}`;
-    }
-    renderTrackLibrary();
+  function getTrapSiblings(track) {
+    if (!track || !track.trapGroup) return [];
+    const grp = TRAPS.find((g) => g.id === track.trapGroup);
+    if (!grp) return [];
+    return grp.trackIds
+      .filter((id) => id !== track.id)
+      .map((id) => TRACKS.find((t) => t.id === id))
+      .filter(Boolean);
   }
 
+  function renderTrackInspector() {
+    const panel = document.getElementById("library-inspector");
+    if (!panel) return;
+    if (!filteredLibraryTracks.length) {
+      panel.innerHTML = `<div class="slide-empty-state" style="border:none;box-shadow:none;">No works match your current filter. Try clearing the search box.</div>`;
+      return;
+    }
+
+    const t = filteredLibraryTracks.find((x) => x.id === selectedLibraryTrackId) || filteredLibraryTracks[0];
+    selectedLibraryTrackId = t.id;
+    const idx = filteredLibraryTracks.findIndex((x) => x.id === t.id);
+    const st = state.trackStatus[t.id] || "unseen";
+    const isCurrent = currentTrack && currentTrack.id === t.id && hasLoadedVideoOnce;
+    const hasSpecialCue = t.cueStart > 0 || t.id === 39;
+    const siblings = getTrapSiblings(t);
+
+    const siblingsHtml = siblings.length
+      ? `<div class="trap-siblings-wrap">
+           <div class="trap-siblings-label">Compare confusable siblings</div>
+           <div class="trap-siblings-row">
+             ${siblings
+               .map(
+                 (sib) => `<button class="btn btn-sm btn-pill" onclick="window.selectLibraryTrack(${sib.id}, true)">#${sib.id} ${escHtml(sib.composer.split(" ").pop())} — ${escHtml(sib.title.split("(")[0].trim())}</button>`
+               )
+               .join("")}
+           </div>
+         </div>`
+      : "";
+
+    panel.innerHTML = `
+      <div class="inspector-top">
+        <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap;">
+          <span class="track-num">No. ${t.id}</span>
+          <span class="era-badge era-${t.era}">${escHtml(t.era)}</span>
+          <span class="cue-badge" data-live-badge="${t.id}" style="${hasSpecialCue || isCurrent ? "display:inline-flex;" : "display:none;"}">
+            ${hasSpecialCue ? `${ico("clock", 11)} Cue: ${escHtml(t.cueNote)}` : ""}
+          </span>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-sm btn-pill ${st === "mastered" ? "btn-green" : ""}" onclick="window.setTrackMastery(${t.id}, 'mastered')">${ico("check", 12)} Mastered</button>
+          <button class="btn btn-sm btn-pill ${st === "confused" ? "btn-red" : ""}" onclick="window.setTrackMastery(${t.id}, 'confused')">${ico("alert-circle", 12)} Confused</button>
+          <button class="btn btn-sm btn-pill ${st === "review" ? "btn-gold" : ""}" onclick="window.setTrackMastery(${t.id}, 'review')">${ico("bookmark", 12)} Review</button>
+          <button class="btn btn-icon" title="Previous Work (Up Arrow)" aria-label="Previous Work" onclick="window.stepLibraryTrack(-1)" ${idx <= 0 ? "disabled" : ""}>${ico("chevron-left", 15)}</button>
+          <button class="btn btn-icon" title="Next Work (Down Arrow)" aria-label="Next Work" onclick="window.stepLibraryTrack(1)" ${idx >= filteredLibraryTracks.length - 1 ? "disabled" : ""}>${ico("chevron-right", 15)}</button>
+        </div>
+      </div>
+
+      <div class="inspector-hero">
+        <div class="inspector-composer">${escHtml(t.composer)}</div>
+        <h2 class="inspector-title">${escHtml(t.title)}</h2>
+        <div class="inspector-meta">${escHtml(t.genre)} · ${escHtml(t.forces)}</div>
+        <div class="btn-row">
+          <button class="btn btn-sm btn-pill btn-primary ${isCurrent && isPlaying ? "btn-gold" : ""}" id="inspector-play-toggle" data-id="${t.id}" onclick="window.toggleTrackPlay(${t.id}, 'cue', false)">
+            ${isCurrent && isPlaying ? `${ico("pause", 13)} Pause` : `${ico("play", 13)} Play (${formatTime(t.cueStart)})`}
+          </button>
+          ${t.themeStart !== t.cueStart ? `<button class="btn btn-sm btn-pill" onclick="window.playTrackById(${t.id}, 'theme', false)">${ico("bookmark", 12)} Main Theme (${formatTime(t.themeStart)})</button>` : ""}
+          <button class="btn btn-sm btn-pill" onclick="window.playTrackById(${t.id}, 'random', false)">${ico("shuffle", 12)} Random Drop</button>
+          <button class="btn btn-sm btn-pill" onclick="window.playTrackById(${t.id}, 'cue', false)">${ico("rotate-ccw", 12)} Restart Cue</button>
+          <a class="btn btn-sm btn-pill" href="https://www.youtube.com/watch?v=${t.origYtId || t.ytId}&t=${t.cueStart}s" target="_blank" rel="noopener">YouTube ${ico("external-link", 11)}</a>
+        </div>
+      </div>
+
+      <div class="inspector-callout-sonic">
+        <div class="inspector-callout-label">${ico("headphones", 13)} Sonic Signature</div>
+        <div class="inspector-callout-text">${formatRichText(t.hook)}</div>
+      </div>
+
+      <div class="inspector-callout-trap">
+        <div class="inspector-callout-label">${ico("alert-triangle", 13)} Exam Distinction</div>
+        <div class="inspector-callout-text">${formatRichText(t.trapTip)}</div>
+        ${siblingsHtml}
+      </div>
+
+      ${t.musicalAnalysis ? `
+      <div class="editorial-section">
+        <div class="editorial-heading">${ico("layers", 15)} Musical Form &amp; Texture</div>
+        <p class="editorial-prose">${formatRichText(t.musicalAnalysis)}</p>
+      </div>` : ""}
+
+      <div class="editorial-section">
+        <div class="editorial-heading">${ico("book-open", 15)} Historical Background &amp; Lecture Context</div>
+        <p class="editorial-prose">${formatRichText(t.history || t.mnemonic)}</p>
+      </div>
+    `;
+  }
+
+  window.selectLibraryTrack = function (trackId, clearIfHidden = false) {
+    const existsInFiltered = filteredLibraryTracks.some((x) => x.id === trackId);
+    if (!existsInFiltered && clearIfHidden) {
+      const searchInput = document.getElementById("lib-search");
+      const eraSelect = document.getElementById("lib-era-filter");
+      const statusSelect = document.getElementById("lib-status-filter");
+      if (searchInput) searchInput.value = "";
+      if (eraSelect) eraSelect.value = "all";
+      if (statusSelect) statusSelect.value = "all";
+      selectedLibraryTrackId = trackId;
+      renderTrackLibrary();
+    } else {
+      selectedLibraryTrackId = trackId;
+      document.querySelectorAll(".track-row").forEach((row) => {
+        row.classList.toggle("selected", Number(row.dataset.id) === trackId);
+      });
+      renderTrackInspector();
+    }
+    const rowEl = document.querySelector(`.track-row[data-id="${trackId}"]`);
+    if (rowEl) rowEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  };
+
+  window.stepLibraryTrack = function (delta) {
+    if (!filteredLibraryTracks.length) return;
+    const curIdx = filteredLibraryTracks.findIndex((x) => x.id === selectedLibraryTrackId);
+    const nextIdx = Math.max(0, Math.min(filteredLibraryTracks.length - 1, (curIdx === -1 ? 0 : curIdx) + delta));
+    const next = filteredLibraryTracks[nextIdx];
+    if (next) window.selectLibraryTrack(next.id, false);
+  };
+
   function renderTrackLibrary() {
-    const grid = document.getElementById("library-grid");
-    if (!grid) return;
+    const list = document.getElementById("library-list");
+    if (!list) return;
 
     const searchVal = (document.getElementById("lib-search").value || "").toLowerCase();
     const eraVal = document.getElementById("lib-era-filter").value;
     const statusVal = document.getElementById("lib-status-filter").value;
 
-    const filtered = TRACKS.filter((t) => {
+    filteredLibraryTracks = TRACKS.filter((t) => {
       if (eraVal !== "all" && t.era !== eraVal) return false;
       const st = state.trackStatus[t.id] || "unseen";
       if (statusVal === "mastered" && st !== "mastered") return false;
@@ -1076,64 +1174,46 @@
       return true;
     });
 
-    document.getElementById("lib-count-label").textContent = `Showing ${filtered.length} of ${TRACKS.length} works`;
+    if (filteredLibraryTracks.length && !filteredLibraryTracks.some((x) => x.id === selectedLibraryTrackId)) {
+      selectedLibraryTrackId = filteredLibraryTracks[0].id;
+    }
 
-    grid.innerHTML = filtered
+    document.getElementById("lib-count-label").textContent = `Showing ${filteredLibraryTracks.length} of ${TRACKS.length} works`;
+
+    if (!filteredLibraryTracks.length) {
+      list.innerHTML = `<div style="padding:20px;text-align:center;color:var(--text-muted);font-size:13px;">No matching works.</div>`;
+      renderTrackInspector();
+      return;
+    }
+
+    list.innerHTML = filteredLibraryTracks
       .map((t) => {
         const st = state.trackStatus[t.id] || "unseen";
         const isCurrent = currentTrack && currentTrack.id === t.id && hasLoadedVideoOnce;
+        const isSelected = t.id === selectedLibraryTrackId;
         const hasSpecialCue = t.cueStart > 0 || t.id === 39;
-        const isExpanded = expandedTrackIds.has(t.id);
         return `
-        <div class="track-card ${isCurrent ? "playing" : ""}" data-id="${t.id}" data-cue="${t.cueStart}">
-          <div class="track-top">
-            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-              <span class="track-num">No. ${t.id}</span>
-              <span class="era-badge era-${t.era}">${escHtml(t.era)}</span>
-              <span class="cue-badge" data-live-badge="${t.id}" style="${hasSpecialCue || isCurrent ? "" : "display:none;"}">
-                ${hasSpecialCue ? `${ico("clock", 11)} Cue: ${escHtml(t.cueNote)}` : ""}
-              </span>
-            </div>
-            <div class="btn-row">
-              <button class="btn btn-sm btn-pill ${st === "mastered" ? "btn-green" : ""}" title="Mark Mastered" aria-label="Mark Mastered" onclick="window.setTrackMastery(${t.id}, 'mastered')">${ico("check", 12)}</button>
-              <button class="btn btn-sm btn-pill ${st === "confused" ? "btn-red" : ""}" title="Mark Confused" aria-label="Mark Confused" onclick="window.setTrackMastery(${t.id}, 'confused')">${ico("alert-circle", 12)}</button>
-              <button class="btn btn-sm btn-pill ${st === "review" ? "btn-gold" : ""}" title="Mark Review" aria-label="Mark Review" onclick="window.setTrackMastery(${t.id}, 'review')">${ico("bookmark", 12)}</button>
+        <div class="track-row ${isSelected ? "selected" : ""} ${isCurrent ? "playing" : ""}" data-id="${t.id}" onclick="window.selectLibraryTrack(${t.id}, false)">
+          <button class="track-row-play" title="Play / Pause" aria-label="Play ${escHtml(t.title)}" onclick="event.stopPropagation(); window.toggleTrackPlay(${t.id}, 'cue', false); window.selectLibraryTrack(${t.id}, false);">
+            ${isCurrent && isPlaying ? ico("pause", 12) : ico("play", 12)}
+          </button>
+          <div class="track-row-main">
+            <div class="track-row-title">${t.id}. ${escHtml(t.title)}</div>
+            <div class="track-row-sub">
+              <span>${escHtml(t.composer)}</span>
+              ${hasSpecialCue ? `<span class="track-row-cue">${escHtml(t.cueNote)}</span>` : ""}
             </div>
           </div>
-          <div>
-            <div class="track-composer">${escHtml(t.composer)} · <span style="color:var(--brass)">${escHtml(t.forces)}</span></div>
-            <div class="track-title">${escHtml(t.title)}</div>
-          </div>
-          <div class="info-block">
-            <span class="info-label">${ico("headphones", 13)} Sonic Signature:</span> ${formatRichText(t.hook)}
-          </div>
-          <div class="btn-row" style="padding-top:2px;">
-            <button class="btn btn-sm btn-pill btn-primary card-play-toggle" onclick="window.toggleTrackPlay(${t.id}, 'cue', false)">
-              ${isCurrent && isPlaying ? `${ico("pause", 12)} Pause` : `${ico("play", 12)} Play (${formatTime(t.cueStart)})`}
-            </button>
-            ${t.themeStart !== t.cueStart ? `<button class="btn btn-sm btn-pill" onclick="window.playTrackById(${t.id}, 'theme', false)">${ico("bookmark", 12)} Theme (${formatTime(t.themeStart)})</button>` : ""}
-            <button class="btn btn-sm btn-pill" onclick="window.playTrackById(${t.id}, 'random', false)">${ico("shuffle", 12)} Drop</button>
-            <button class="btn btn-sm btn-pill" id="track-details-btn-${t.id}" onclick="window.toggleCardDetails(${t.id})">${isExpanded ? `Details ${ico("chevron-up", 13)}` : `Details ${ico("chevron-down", 13)}`}</button>
-            <a class="btn btn-sm btn-pill" href="https://www.youtube.com/watch?v=${t.origYtId || t.ytId}&t=${t.cueStart}s" target="_blank" rel="noopener">YT ${ico("external-link", 11)}</a>
-          </div>
-          <div class="track-details ${isExpanded ? "" : "collapsed"}" id="track-details-${t.id}">
-            <div class="info-block">
-              <span class="info-label">${ico("book-open", 13)} Historical Context:</span> ${formatRichText(t.history || t.mnemonic)}
-            </div>
-            ${t.musicalAnalysis ? `<div class="info-block"><span class="info-label">${ico("layers", 13)} Musical Form &amp; Texture:</span> ${formatRichText(t.musicalAnalysis)}</div>` : ""}
-            <div class="trap-alert">
-              <span class="trap-label">${ico("alert-triangle", 13)} Exam Distinction:</span> ${formatRichText(t.trapTip)}
-            </div>
-            <div class="btn-row">
-              <button class="btn btn-sm btn-pill" onclick="window.playTrackById(${t.id}, 'cue', false)">${ico("rotate-ccw", 12)} Restart Cue</button>
-              <button class="btn btn-sm btn-pill" onclick="window.seekRelative(-15)">-15s</button>
-              <button class="btn btn-sm btn-pill" onclick="window.seekRelative(15)">+15s</button>
-            </div>
+          <div class="track-row-right">
+            <span class="era-badge era-${t.era}" style="font-size:9.5px;padding:2px 6px;">${escHtml(t.era === "LateRomantic" ? "Late" : t.era)}</span>
+            <span class="mastery-dot ${st}" title="${escHtml(st)}"></span>
           </div>
         </div>
       `;
       })
       .join("");
+
+    renderTrackInspector();
   }
 
   window.playCustomClip = function (ytId, label, era) {
@@ -1787,6 +1867,12 @@
         document.getElementById("btn-replay-cue").click();
       } else if (e.key === "j" || e.key === "J") {
         document.getElementById("btn-random-drop").click();
+      } else if (e.key === "ArrowUp" && activeId === "view-library") {
+        e.preventDefault();
+        window.stepLibraryTrack(-1);
+      } else if (e.key === "ArrowDown" && activeId === "view-library") {
+        e.preventDefault();
+        window.stepLibraryTrack(1);
       } else if (e.key === "ArrowLeft" && activeId === "view-notes") {
         e.preventDefault();
         window.stepSlide(-1);
@@ -1840,8 +1926,6 @@
     document.getElementById("lib-search").addEventListener("input", renderTrackLibrary);
     document.getElementById("lib-era-filter").addEventListener("change", renderTrackLibrary);
     document.getElementById("lib-status-filter").addEventListener("change", renderTrackLibrary);
-    const toggleAllBtn = document.getElementById("btn-toggle-all-details");
-    if (toggleAllBtn) toggleAllBtn.addEventListener("click", toggleAllCardDetails);
 
     bindSlideNavigator();
     renderSlidesNotes(true);
