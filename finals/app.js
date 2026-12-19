@@ -68,7 +68,8 @@
     theoryTotal: 0,
     missedTheoryIds: [],
     conqueredTheoryIds: [],
-    flashcardStatus: {}
+    flashcardStatus: {},
+    autoFlagMisses: false
   };
 
   function loadState() {
@@ -145,12 +146,29 @@
     },
     "flagged": {
       label: "Flagged",
-      getTracks: () => {
-        const p = TRACKS.filter((t) => state.trackStatus[t.id] === "confused" || state.trackStatus[t.id] === "review");
-        return p.length ? p : TRACKS.slice();
-      }
+      strict: true,
+      getTracks: () => TRACKS.filter((t) => state.trackStatus[t.id] === "confused" || state.trackStatus[t.id] === "review")
+    },
+    "confused": {
+      label: "Confused",
+      strict: true,
+      getTracks: () => TRACKS.filter((t) => state.trackStatus[t.id] === "confused")
+    },
+    "review": {
+      label: "Review",
+      strict: true,
+      getTracks: () => TRACKS.filter((t) => state.trackStatus[t.id] === "review")
     }
   };
+
+  function getFlaggedTracks(scope = "all") {
+    return TRACKS.filter((t) => {
+      const st = state.trackStatus[t.id];
+      if (scope === "confused") return st === "confused";
+      if (scope === "review") return st === "review";
+      return st === "confused" || st === "review";
+    });
+  }
 
   function updatePlaylistCounter() {
     const counterEl = document.getElementById("deck-playlist-counter");
@@ -166,7 +184,7 @@
     activePlaylistCategory = categoryKey;
     const catObj = CATEGORY_MAP[categoryKey] || CATEGORY_MAP["all"];
     activePlaylistQueue = catObj.getTracks();
-    if (!activePlaylistQueue.length) activePlaylistQueue = TRACKS.slice();
+    if (!activePlaylistQueue.length && !catObj.strict) activePlaylistQueue = TRACKS.slice();
 
     const deckCatSelect = document.getElementById("deck-category-select");
     if (deckCatSelect && deckCatSelect.value !== categoryKey) {
@@ -176,6 +194,12 @@
     const quizPoolSelect = document.getElementById("quiz-pool-filter");
     if (quizPoolSelect && Array.from(quizPoolSelect.options).some((o) => o.value === categoryKey)) {
       quizPoolSelect.value = categoryKey;
+    }
+
+    if (!activePlaylistQueue.length) {
+      updatePlaylistCounter();
+      syncPlayPauseButtons();
+      return;
     }
 
     const inCategory = currentTrack && activePlaylistQueue.some((t) => t.id === currentTrack.id);
@@ -839,7 +863,35 @@
     if (barFill) {
       barFill.style.width = `${TRACKS.length ? Math.round((mastered / TRACKS.length) * 100) : 0}%`;
     }
-    document.getElementById("stat-flagged").textContent = `${confused + review} Flagged`;
+    const totalFlagged = confused + review;
+    document.getElementById("stat-flagged").textContent = `${totalFlagged} Flagged`;
+    const flagBtn = document.getElementById("btn-flagged-focus");
+    if (flagBtn) flagBtn.classList.toggle("has-flagged", totalFlagged > 0);
+    const navFlagCount = document.getElementById("nav-flagged-count");
+    if (navFlagCount) navFlagCount.textContent = String(totalFlagged);
+    const navFlagTab = document.getElementById("nav-tab-flagged");
+    if (navFlagTab) navFlagTab.classList.toggle("has-flagged", totalFlagged > 0);
+
+    // Sync live flagged counts inside filter dropdowns & Tab V button
+    const quizPool = document.getElementById("quiz-pool-filter");
+    if (quizPool) {
+      const fOpt = quizPool.querySelector('option[value="flagged"]');
+      const cOpt = quizPool.querySelector('option[value="confused"]');
+      const rOpt = quizPool.querySelector('option[value="review"]');
+      if (fOpt) fOpt.textContent = `Flagged (Confused + Review) (${totalFlagged})`;
+      if (cOpt) cOpt.textContent = `Confused Only (${confused})`;
+      if (rOpt) rOpt.textContent = `Review Only (${review})`;
+    }
+    const examFlagBtn = document.getElementById("btn-exam-flagged-listen");
+    if (examFlagBtn) {
+      examFlagBtn.innerHTML = `${ico("flag", 13)} Flagged Listening Drill (${totalFlagged})`;
+    }
+    const autoFlagBtn = document.getElementById("btn-auto-flag-misses");
+    if (autoFlagBtn) {
+      autoFlagBtn.classList.toggle("btn-gold", Boolean(state.autoFlagMisses));
+      autoFlagBtn.innerHTML = `${ico("flag", 12)} Auto-flag misses${state.autoFlagMisses ? ": ON" : ""}`;
+    }
+
     const lPct = state.listeningTotal ? Math.round((state.listeningCorrect / state.listeningTotal) * 100) : 0;
     document.getElementById("stat-listen-score").textContent = `Listening: ${state.listeningCorrect}/${state.listeningTotal} (${lPct}%)`;
     const tPct = state.theoryTotal ? Math.round((state.theoryCorrect / state.theoryTotal) * 100) : 0;
@@ -847,19 +899,42 @@
   }
 
   // =========================================================================
-  // TAB 1: BLIND DROP-THE-NEEDLE LISTENING QUIZ
+  // TAB 1: BLIND DROP-THE-NEEDLE LISTENING QUIZ (NO-REPEAT QUEUE)
   // =========================================================================
   let currentListeningQ = null;
   let listeningAnswered = false;
+  let tab1QueueIds = [];
+  let tab1QueueKey = "";
 
   function getFilteredQuizPool() {
     const filterVal = document.getElementById("quiz-pool-filter").value;
     if (CATEGORY_MAP[filterVal]) {
-      const pool = CATEGORY_MAP[filterVal].getTracks();
+      const cat = CATEGORY_MAP[filterVal];
+      const pool = cat.getTracks();
+      if (cat.strict) return pool;
       if (filterVal === "unmastered" && pool.length < 4) return TRACKS;
       return pool.length ? pool : TRACKS;
     }
     return TRACKS;
+  }
+
+  function renderTab1EmptyFlaggedState(filterVal) {
+    const container = document.getElementById("listening-quiz-options");
+    const feedback = document.getElementById("listening-quiz-feedback");
+    if (feedback) feedback.classList.remove("visible");
+    if (!container) return;
+    const label = filterVal === "confused" ? "Confused" : filterVal === "review" ? "Review" : "Flagged";
+    container.innerHTML = `
+      <div class="flagged-empty-state" style="grid-column:1/-1;padding:30px 20px;">
+        <div class="flagged-empty-icon">${ico("flag", 28)}</div>
+        <div class="flagged-empty-title">No ${label} songs yet</div>
+        <div class="flagged-empty-sub">Switch scope back to All 58 Works or flag songs as Confused / Review while listening in Tab I or Tab III.</div>
+        <div class="btn-row" style="justify-content:center;">
+          <button type="button" class="btn btn-sm btn-pill btn-primary" onclick="document.getElementById('quiz-pool-filter').value='all'; document.getElementById('quiz-pool-filter').dispatchEvent(new Event('change'));">Switch to All 58 Works</button>
+          <button type="button" class="btn btn-sm btn-pill" onclick="window.openFlaggedStudio()">Open Flagged Focus Studio</button>
+        </div>
+      </div>
+    `;
   }
 
   function pickSmartDistractors(targetTrack, count = 3) {
@@ -910,8 +985,23 @@
   }
 
   function startNextListeningQuestion() {
+    const filterVal = document.getElementById("quiz-pool-filter").value;
     const pool = getFilteredQuizPool();
-    const target = pool[Math.floor(Math.random() * pool.length)];
+    if (!pool.length) {
+      currentListeningQ = null;
+      renderTab1EmptyFlaggedState(filterVal);
+      return;
+    }
+    const poolKey = `${filterVal}:${pool.map((t) => t.id).sort((a, b) => a - b).join(",")}`;
+    if (tab1QueueKey !== poolKey || !tab1QueueIds.length) {
+      tab1QueueKey = poolKey;
+      tab1QueueIds = shuffleArr(pool.map((t) => t.id));
+      if (currentListeningQ && tab1QueueIds.length > 1 && tab1QueueIds[0] === currentListeningQ.target.id) {
+        tab1QueueIds.push(tab1QueueIds.shift());
+      }
+    }
+    const nextId = tab1QueueIds.shift();
+    const target = pool.find((t) => t.id === nextId) || pool[0];
     setupListeningQuestionForTrack(target, true);
   }
 
@@ -945,7 +1035,13 @@
 
     const isCorrect = selectedIdx === currentListeningQ.correctIndex;
     state.listeningTotal++;
-    if (isCorrect) state.listeningCorrect++;
+    if (isCorrect) {
+      state.listeningCorrect++;
+    } else if (state.autoFlagMisses && !state.trackStatus[currentListeningQ.target.id]) {
+      state.trackStatus[currentListeningQ.target.id] = "confused";
+    } else if (state.autoFlagMisses && state.trackStatus[currentListeningQ.target.id] === "review") {
+      state.trackStatus[currentListeningQ.target.id] = "confused";
+    }
     saveState();
 
     isBlindMode = false;
@@ -1000,6 +1096,10 @@
     }
     saveState();
     renderTrackLibrary();
+    if (activePlaylistCategory === "flagged" || activePlaylistCategory === "confused" || activePlaylistCategory === "review") {
+      activePlaylistQueue = CATEGORY_MAP[activePlaylistCategory].getTracks();
+      updatePlaylistCounter();
+    }
     if (listeningAnswered && currentListeningQ && currentListeningQ.target.id === trackId) {
       const t = currentListeningQ.target;
       const curStatus = state.trackStatus[t.id] || "unseen";
@@ -1013,6 +1113,8 @@
         }
       }
     }
+    refreshFlaggedStudioUI(trackId);
+    if (fcStatus === "flagged_tracks") buildFlashcardQueue(false);
   };
 
   // =========================================================================
@@ -1232,6 +1334,8 @@
       const st = state.trackStatus[t.id] || "unseen";
       if (statusVal === "mastered" && st !== "mastered") return false;
       if (statusVal === "flagged" && st !== "confused" && st !== "review") return false;
+      if (statusVal === "confused" && st !== "confused") return false;
+      if (statusVal === "review" && st !== "review") return false;
       if (statusVal === "unmastered" && st === "mastered") return false;
       if (searchVal) {
         const hay = `${t.id} ${t.composer} ${t.title} ${t.genre} ${t.forces} ${t.hook} ${t.history || ""} ${t.musicalAnalysis || ""}`.toLowerCase();
@@ -1788,6 +1892,10 @@
       if (fcStatus === "due" && st === "known") return false;
       if (fcStatus === "review" && st !== "again" && st !== "hard") return false;
       if (fcStatus === "known" && st !== "known") return false;
+      if (fcStatus === "flagged_tracks") {
+        const flaggedIds = new Set(getFlaggedTracks("all").map((t) => t.id));
+        if (!c.trackId || !flaggedIds.has(c.trackId)) return false;
+      }
       return true;
     });
     if (doShuffle) items = shuffleArr(items);
@@ -1863,7 +1971,9 @@
         ? "All cards in this filter are marked Known!"
         : fcStatus === "review"
           ? "No cards currently flagged as Again or Hard in this filter."
-          : "No flashcards match the current filters.";
+          : fcStatus === "flagged_tracks"
+            ? "No flashcards are linked to currently flagged songs."
+            : "No flashcards match the current filters.";
       stage.innerHTML = `
         <div class="quiz-card" style="text-align:center;padding:38px 24px;">
           <div style="color:var(--green);margin-bottom:10px;">${ico("check-circle", 34)}</div>
@@ -2180,6 +2290,45 @@
         score: 0,
         answered: false
       };
+    } else if (mode === "listeningFlagged") {
+      const flagged = getFlaggedTracks("all");
+      if (!flagged.length) {
+        examSession = { mode: "listeningFlagged", questions: [], currentIdx: 0, score: 0, answered: false };
+        const container = document.getElementById("exam-stage");
+        if (container) {
+          container.innerHTML = `
+            <div class="flagged-empty-state">
+              <div class="flagged-empty-icon">${ico("flag", 30)}</div>
+              <div class="flagged-empty-title">No flagged songs to drill yet</div>
+              <div class="flagged-empty-sub">Mark tracks as Confused or Review in Tab I or Tab III first, then return here for a focused blind listening drill.</div>
+              <div class="btn-row" style="justify-content:center;">
+                <button type="button" class="btn btn-primary btn-pill" onclick="window.openFlaggedStudio()">Open Flagged Focus Studio</button>
+              </div>
+            </div>
+          `;
+        }
+        return;
+      }
+      const listenTracks = shuffleArr(flagged);
+      const listenQs = listenTracks.map((target) => {
+        const distractors = pickSmartDistractors(target, 3);
+        const opts = shuffleArr([target, ...distractors]);
+        return {
+          type: "listening",
+          data: {
+            target,
+            options: opts,
+            answer: opts.findIndex((o) => o.id === target.id)
+          }
+        };
+      });
+      examSession = {
+        mode: "listeningFlagged",
+        questions: listenQs,
+        currentIdx: 0,
+        score: 0,
+        answered: false
+      };
     } else if (mode === "mock40") {
       const theory25 = pickSmartTheoryQuestions(25).map((q) => ({ type: "theory", data: q }));
       const listen15Tracks = shuffleArr(TRACKS).slice(0, 15);
@@ -2352,7 +2501,11 @@
       `;
     } else {
       state.listeningTotal++;
-      if (isCorrect) state.listeningCorrect++;
+      if (isCorrect) {
+        state.listeningCorrect++;
+      } else if (state.autoFlagMisses && item.data.target) {
+        state.trackStatus[item.data.target.id] = "confused";
+      }
       saveState();
 
       isBlindMode = false;
@@ -2390,11 +2543,389 @@
     buildExamSession(mode);
   };
 
+  // =========================================================================
+  // VIEW 6: DEDICATED FLAGGED SONGS FOCUS STUDIO (CONFUSED / REVIEW)
+  // =========================================================================
+  let flaggedScope = "all"; // "all" | "confused" | "review"
+  let flaggedMode = "drill"; // "drill" | "compare"
+  let flaggedQueueIds = [];
+  let flaggedCurrentQ = null;
+  let flaggedAnswered = false;
+  let flaggedDrillDoneCount = 0;
+  let flaggedDrillTotalCount = 0;
+
+  function updateFlaggedScopeCounts() {
+    const allN = getFlaggedTracks("all").length;
+    const confN = getFlaggedTracks("confused").length;
+    const revN = getFlaggedTracks("review").length;
+    const allBtn = document.getElementById("flagged-scope-all");
+    const confBtn = document.getElementById("flagged-scope-confused");
+    const revBtn = document.getElementById("flagged-scope-review");
+    if (allBtn) allBtn.textContent = `All Flagged (${allN})`;
+    if (confBtn) confBtn.textContent = `Confused Only (${confN})`;
+    if (revBtn) revBtn.textContent = `Review Only (${revN})`;
+  }
+
+  function pickFlaggedDistractors(target, scopePool) {
+    const othersFlagged = scopePool.filter((t) => t.id !== target.id);
+    const sameTrap = TRACKS.filter((t) => t.id !== target.id && target.trapGroup && t.trapGroup === target.trapGroup && !othersFlagged.some((o) => o.id === t.id));
+    const rest = TRACKS.filter((t) => t.id !== target.id && !othersFlagged.some((o) => o.id === t.id) && !sameTrap.some((o) => o.id === t.id));
+    return [...shuffleArr(othersFlagged), ...shuffleArr(sameTrap), ...shuffleArr(rest)].slice(0, 3);
+  }
+
+  function renderFlaggedEmptyState(targetEl, scopeLabel) {
+    if (!targetEl) return;
+    targetEl.innerHTML = `
+      <div class="flagged-empty-state">
+        <div class="flagged-empty-icon">${ico("flag", 34)}</div>
+        <div class="flagged-empty-title">No songs currently marked ${escHtml(scopeLabel)}</div>
+        <div class="flagged-empty-sub">Flag any song as <strong>Confused</strong> or <strong>Review</strong> in Tab I (Blind Quiz) or Tab III (Repertoire Index) — it will appear right here for laser-focused drilling without unflagged fillers.</div>
+        <div class="btn-row" style="justify-content:center;">
+          <button type="button" class="btn btn-primary btn-pill" onclick="window.jumpToTab('view-library')">${ico("music", 13)} Browse Repertoire (58)</button>
+          <button type="button" class="btn btn-pill" onclick="window.jumpToTab('view-blind-quiz')">${ico("headphones", 13)} Blind Listening Quiz</button>
+        </div>
+      </div>
+    `;
+  }
+
+  window.jumpToTab = function (tabId) {
+    activateTab(tabId);
+  };
+
+  window.openFlaggedStudio = function (scope) {
+    if (scope) flaggedScope = scope;
+    document.querySelectorAll(".flagged-scope-btn").forEach((b) => b.classList.toggle("active", b.dataset.scope === flaggedScope));
+    activateTab("view-flagged");
+    renderFlaggedStudio(true);
+  };
+
+  function rebuildFlaggedQueue() {
+    const pool = getFlaggedTracks(flaggedScope);
+    flaggedQueueIds = shuffleArr(pool.map((t) => t.id));
+    flaggedDrillDoneCount = 0;
+    flaggedDrillTotalCount = pool.length;
+  }
+
+  window.startNextFlaggedQuestion = function (autoPlay = true) {
+    const stage = document.getElementById("flagged-drill-stage");
+    if (!stage) return;
+    const pool = getFlaggedTracks(flaggedScope);
+    const scopeLabel = flaggedScope === "confused" ? "Confused" : flaggedScope === "review" ? "Review" : "Flagged";
+
+    if (!pool.length) {
+      flaggedCurrentQ = null;
+      renderFlaggedEmptyState(stage, scopeLabel);
+      return;
+    }
+
+    // Remove any IDs that are no longer in the active flagged scope
+    const validIds = new Set(pool.map((t) => t.id));
+    flaggedQueueIds = flaggedQueueIds.filter((id) => validIds.has(id));
+    if (!flaggedQueueIds.length) {
+      flaggedQueueIds = shuffleArr(pool.map((t) => t.id));
+      flaggedDrillDoneCount = 0;
+      flaggedDrillTotalCount = pool.length;
+      if (flaggedCurrentQ && flaggedQueueIds.length > 1 && flaggedQueueIds[0] === flaggedCurrentQ.target.id) {
+        flaggedQueueIds.push(flaggedQueueIds.shift());
+      }
+    }
+
+    const nextId = flaggedQueueIds.shift();
+    const target = pool.find((t) => t.id === nextId) || pool[0];
+    const distractors = pickFlaggedDistractors(target, pool);
+    const options = shuffleArr([target, ...distractors]);
+
+    flaggedCurrentQ = {
+      target,
+      options,
+      correctIndex: options.findIndex((o) => o.id === target.id)
+    };
+    flaggedAnswered = false;
+
+    if (autoPlay) {
+      const dropSel = document.getElementById("flagged-drop-mode");
+      playTrack(target, dropSel ? dropSel.value : "cue", true);
+    }
+
+    renderFlaggedDrillCard();
+  };
+
+  function renderFlaggedDrillCard() {
+    const stage = document.getElementById("flagged-drill-stage");
+    if (!stage) return;
+    const pool = getFlaggedTracks(flaggedScope);
+    const scopeLabel = flaggedScope === "confused" ? "Confused" : flaggedScope === "review" ? "Review" : "Flagged";
+    if (!pool.length || !flaggedCurrentQ) {
+      renderFlaggedEmptyState(stage, scopeLabel);
+      return;
+    }
+
+    const remaining = flaggedQueueIds.length + 1;
+    const total = Math.max(pool.length, flaggedDrillTotalCount || pool.length);
+    const pct = total ? Math.round(((total - remaining + 1) / total) * 100) : 0;
+
+    const optsHtml = flaggedCurrentQ.options.map((opt, idx) => `
+      <button type="button" class="option-btn" onclick="window.handleFlaggedAnswer(${idx})">
+        <span class="option-num">${idx + 1}</span>
+        <div>
+          <div style="font-family:var(--font-serif);font-size:15px;font-weight:700;line-height:1.3;">${escHtml(opt.composer)}</div>
+          <div style="font-size:13.5px;color:var(--text-body);margin-top:2px;">${escHtml(opt.title)}</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:4px;font-family:var(--font-mono);">No. ${opt.id} · ${escHtml(opt.era)} · ${escHtml(opt.genre)}</div>
+        </div>
+      </button>
+    `).join("");
+
+    stage.innerHTML = `
+      <div class="quiz-card">
+        <div class="exam-progress-track"><div class="exam-progress-fill" style="width:${pct}%;background:var(--brass);"></div></div>
+        <div class="quiz-header">
+          <span class="track-num section-kicker">${ico("flag", 12)} ${escHtml(scopeLabel)} Blind Drill · Remaining: ${remaining} of ${pool.length}</span>
+          <span class="cue-badge">Strict Queue · Zero Unflagged Fillers</span>
+        </div>
+        <div class="btn-row" style="margin-bottom:14px;">
+          <button type="button" class="btn btn-sm btn-pill btn-primary" onclick="window.replayFlaggedCurrent('cue')">${ico("play", 12)} Play Cue</button>
+          <button type="button" class="btn btn-sm btn-pill" onclick="window.replayFlaggedCurrent('random')">${ico("shuffle", 12)} Random Drop</button>
+          <button type="button" class="btn btn-sm btn-pill" onclick="window.startNextFlaggedQuestion(true)">${ico("skip-forward", 12)} Skip to Next Flagged</button>
+        </div>
+        <div class="quiz-prompt">Identify this flagged work from the excerpt playing:</div>
+        <div class="options-grid" id="flagged-quiz-options">${optsHtml}</div>
+        <div class="feedback-box" id="flagged-quiz-feedback"></div>
+      </div>
+    `;
+  }
+
+  window.replayFlaggedCurrent = function (mode) {
+    if (flaggedCurrentQ && flaggedCurrentQ.target) {
+      playTrack(flaggedCurrentQ.target, mode || "cue", !flaggedAnswered);
+    }
+  };
+
+  window.handleFlaggedAnswer = function (selectedIdx) {
+    if (flaggedAnswered || !flaggedCurrentQ) return;
+    flaggedAnswered = true;
+    flaggedDrillDoneCount++;
+
+    const isCorrect = selectedIdx === flaggedCurrentQ.correctIndex;
+    state.listeningTotal++;
+    if (isCorrect) state.listeningCorrect++;
+    saveState();
+
+    isBlindMode = false;
+    updateBlindCurtain();
+    updateDeckLabels(currentDropMode, currentStartSec);
+    if (currentTrack && currentTrack.id > 0) syncInspectorToTrack(currentTrack.id, false);
+    syncPlayPauseButtons();
+
+    const buttons = document.querySelectorAll("#flagged-quiz-options .option-btn");
+    buttons.forEach((btn, idx) => {
+      btn.disabled = true;
+      if (idx === flaggedCurrentQ.correctIndex) btn.classList.add("correct");
+      else if (idx === selectedIdx && !isCorrect) btn.classList.add("wrong");
+    });
+
+    const t = flaggedCurrentQ.target;
+    const curStatus = state.trackStatus[t.id] || "unseen";
+    const fb = document.getElementById("flagged-quiz-feedback");
+    if (!fb) return;
+
+    fb.innerHTML = `
+      <div class="feedback-title" style="color:${isCorrect ? "var(--green)" : "var(--red)"};display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span>${isCorrect
+          ? `${ico("check-circle", 17)} Correct — No. ${t.id}. ${escHtml(t.composer)} — ${escHtml(t.title)}`
+          : `${ico("x-circle", 17)} Incorrect — No. ${t.id}. ${escHtml(t.composer)} — ${escHtml(t.title)}`}</span>
+        ${curStatus === "confused" || curStatus === "review" ? `<span class="flagged-badge-pill flagged-badge-${curStatus}">${escHtml(curStatus)}</span>` : ""}
+      </div>
+      <div class="info-block" style="margin-bottom:8px;"><span class="info-label">${ico("headphones", 13)} Sonic Signature:</span> ${formatRichText(t.hook)}</div>
+      <div class="trap-alert" style="margin-bottom:12px;"><span class="trap-label">${ico("alert-triangle", 13)} Exam Distinction:</span> ${formatRichText(t.trapTip)}</div>
+      <div class="btn-row" style="justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <div class="btn-row">
+          <button type="button" class="btn btn-sm btn-pill btn-green" onclick="window.promoteFlaggedToMastered(${t.id})">${ico("check", 12)} Promote to Mastered (Remove from Queue)</button>
+          <button type="button" class="btn btn-sm btn-pill ${curStatus === "confused" ? "btn-red" : ""}" onclick="window.setTrackMastery(${t.id}, 'confused')">Keep Confused</button>
+          <button type="button" class="btn btn-sm btn-pill ${curStatus === "review" ? "btn-gold" : ""}" onclick="window.setTrackMastery(${t.id}, 'review')">Keep Review</button>
+        </div>
+        <button type="button" class="btn btn-sm btn-pill btn-primary" onclick="window.startNextFlaggedQuestion(true)">Next Flagged Track ${ico("arrow-right", 13)}</button>
+      </div>
+    `;
+    fb.classList.add("visible");
+  };
+
+  window.promoteFlaggedToMastered = function (trackId) {
+    state.trackStatus[trackId] = "mastered";
+    saveState();
+    renderTrackLibrary();
+    flaggedQueueIds = flaggedQueueIds.filter((id) => id !== trackId);
+    updateFlaggedScopeCounts();
+    if (flaggedMode === "compare") {
+      renderFlaggedCompareSheet();
+    } else {
+      window.startNextFlaggedQuestion(true);
+    }
+    if (fcStatus === "flagged_tracks") buildFlashcardQueue(false);
+  };
+
+  function renderFlaggedCompareSheet() {
+    const stage = document.getElementById("flagged-compare-stage");
+    if (!stage) return;
+    const pool = getFlaggedTracks(flaggedScope);
+    const scopeLabel = flaggedScope === "confused" ? "Confused" : flaggedScope === "review" ? "Review" : "Flagged";
+
+    if (!pool.length) {
+      renderFlaggedEmptyState(stage, scopeLabel);
+      return;
+    }
+
+    const cardsHtml = pool.map((t) => {
+      const st = state.trackStatus[t.id];
+      const hasCue = t.cueStart > 0 || t.id === 39;
+      return `
+        <div class="flagged-compare-card is-${escHtml(st)}">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+              <span class="track-num">No. ${t.id}</span>
+              <span class="era-badge era-${escHtml(t.era)}">${escHtml(t.era)}</span>
+              <span class="flagged-badge-pill flagged-badge-${escHtml(st)}">${escHtml(st)}</span>
+            </div>
+            ${hasCue ? `<span class="cue-badge">${ico("clock", 11)} ${escHtml(t.cueNote)}</span>` : ""}
+          </div>
+          <div>
+            <div style="font-size:11.5px;font-weight:700;color:var(--brass);text-transform:uppercase;letter-spacing:0.03em;">${escHtml(t.composer)}</div>
+            <div style="font-family:var(--font-serif);font-size:16.5px;font-weight:700;color:var(--text);line-height:1.3;">${escHtml(t.title)}</div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-sm btn-pill btn-primary" onclick="window.toggleTrackPlay(${t.id}, 'cue', false)">${ico("play", 12)} Play Cue</button>
+            <button type="button" class="btn btn-sm btn-pill" onclick="window.playTrackById(${t.id}, 'random', false)">${ico("shuffle", 12)} Random Drop</button>
+            <button type="button" class="btn btn-sm btn-pill" onclick="window.jumpToTab('view-library'); window.selectLibraryTrack(${t.id}, true);">${ico("book-open", 12)} Study Sheet</button>
+          </div>
+          <div class="info-block" style="font-size:12.5px;"><strong>Sonic Signature:</strong> ${formatRichText(t.hook)}</div>
+          <div class="trap-alert" style="font-size:12px;"><strong>Exam Distinction:</strong> ${formatRichText(t.trapTip)}</div>
+          <div class="btn-row" style="margin-top:auto;">
+            <button type="button" class="btn btn-sm btn-pill btn-green" onclick="window.promoteFlaggedToMastered(${t.id})">${ico("check", 12)} Mastered</button>
+            <button type="button" class="btn btn-sm btn-pill ${st === "confused" ? "btn-red" : ""}" onclick="window.setTrackMastery(${t.id}, 'confused')">Confused</button>
+            <button type="button" class="btn btn-sm btn-pill ${st === "review" ? "btn-gold" : ""}" onclick="window.setTrackMastery(${t.id}, 'review')">Review</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    stage.innerHTML = `<div class="flagged-compare-grid">${cardsHtml}</div>`;
+  }
+
+  function renderFlaggedStudio(rebuild = false) {
+    updateFlaggedScopeCounts();
+    const drillEl = document.getElementById("flagged-drill-stage");
+    const cmpEl = document.getElementById("flagged-compare-stage");
+    const dropWrap = document.getElementById("flagged-drop-wrap");
+    if (drillEl) drillEl.style.display = flaggedMode === "drill" ? "block" : "none";
+    if (cmpEl) cmpEl.style.display = flaggedMode === "compare" ? "block" : "none";
+    if (dropWrap) dropWrap.style.display = flaggedMode === "drill" ? "flex" : "none";
+
+    if (flaggedMode === "compare") {
+      renderFlaggedCompareSheet();
+    } else {
+      if (rebuild) rebuildFlaggedQueue();
+      window.startNextFlaggedQuestion(false);
+    }
+  }
+
+  function refreshFlaggedStudioUI(changedTrackId) {
+    updateFlaggedScopeCounts();
+    const flaggedView = document.getElementById("view-flagged");
+    if (!flaggedView) return;
+    if (flaggedMode === "compare") {
+      renderFlaggedCompareSheet();
+    } else if (flaggedCurrentQ && flaggedCurrentQ.target.id === changedTrackId && flaggedAnswered) {
+      const fb = document.getElementById("flagged-quiz-feedback");
+      if (fb) {
+        const curStatus = state.trackStatus[changedTrackId] || "unseen";
+        const keepBtns = fb.querySelectorAll(".btn-row .btn-row button");
+        if (keepBtns.length === 3) {
+          keepBtns[1].className = `btn btn-sm btn-pill ${curStatus === "confused" ? "btn-red" : ""}`;
+          keepBtns[2].className = `btn btn-sm btn-pill ${curStatus === "review" ? "btn-gold" : ""}`;
+        }
+      }
+    } else if (flaggedView.classList.contains("active") && !flaggedCurrentQ) {
+      renderFlaggedStudio(true);
+    }
+  }
+
+  function initFlaggedStudio() {
+    const headerFlagBtn = document.getElementById("btn-flagged-focus");
+    if (headerFlagBtn) {
+      headerFlagBtn.addEventListener("click", () => window.openFlaggedStudio());
+    }
+
+    document.querySelectorAll(".flagged-scope-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        flaggedScope = btn.dataset.scope;
+        document.querySelectorAll(".flagged-scope-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        renderFlaggedStudio(true);
+      });
+    });
+
+    document.querySelectorAll(".flagged-mode-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        flaggedMode = btn.dataset.fmode;
+        document.querySelectorAll(".flagged-mode-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        renderFlaggedStudio(false);
+      });
+    });
+
+    const loopBtn = document.getElementById("btn-flagged-loop-playlist");
+    if (loopBtn) {
+      loopBtn.addEventListener("click", () => {
+        const pool = getFlaggedTracks(flaggedScope);
+        if (!pool.length) return;
+        const catKey = flaggedScope === "confused" ? "confused" : flaggedScope === "review" ? "review" : "flagged";
+        if (!isLoopPlaylist) toggleLoopPlaylist();
+        setDeckCategory(catKey, true);
+        playTrack(pool[0], "cue", false);
+      });
+    }
+
+    const fcBtn = document.getElementById("btn-flagged-drill-flashcards");
+    if (fcBtn) {
+      fcBtn.addEventListener("click", () => {
+        activateTab("view-notes");
+        setStudySubMode("flashcards");
+        fcChapter = "all";
+        fcSlide = "all";
+        fcType = "all";
+        fcStatus = "flagged_tracks";
+        const chSel = document.getElementById("fc-chapter-filter");
+        const stSel = document.getElementById("fc-status-filter");
+        const tpSel = document.getElementById("fc-type-filter");
+        if (chSel) chSel.value = "all";
+        if (stSel) stSel.value = "flagged_tracks";
+        if (tpSel) tpSel.value = "all";
+        populateFlashcardSlideOptions();
+        buildFlashcardQueue(false);
+      });
+    }
+
+    const clearBtn = document.getElementById("btn-flagged-clear-all");
+    if (clearBtn) {
+      clearBtn.addEventListener("click", () => {
+        const pool = getFlaggedTracks(flaggedScope);
+        if (!pool.length) return;
+        pool.forEach((t) => { delete state.trackStatus[t.id]; });
+        saveState();
+        renderTrackLibrary();
+        renderFlaggedStudio(true);
+        if (fcStatus === "flagged_tracks") buildFlashcardQueue(false);
+      });
+    }
+
+    renderFlaggedStudio(true);
+  }
+
   function activateTab(targetId) {
     const tabs = document.querySelectorAll(".nav-tab");
     const sections = document.querySelectorAll(".view-section");
     tabs.forEach((t) => t.classList.toggle("active", t.dataset.target === targetId));
     sections.forEach((s) => s.classList.toggle("active", s.id === targetId));
+    if (targetId === "view-flagged") {
+      renderFlaggedStudio(true);
+    }
   }
 
   function bindNavigation() {
@@ -2459,6 +2990,8 @@
           else if (e.key === "3") window.gradeFlashcard("known");
         } else if (activeId === "view-blind-quiz" && !listeningAnswered) {
           handleListeningAnswer(idx);
+        } else if (activeId === "view-flagged" && flaggedMode === "drill" && !flaggedAnswered) {
+          window.handleFlaggedAnswer(idx);
         } else if (activeId === "view-mock-exam" && examSession && !examSession.answered) {
           window.submitExamAnswer(idx);
         }
@@ -2467,6 +3000,8 @@
           window.flipFlashcard();
         } else if (activeId === "view-blind-quiz") {
           startNextListeningQuestion();
+        } else if (activeId === "view-flagged" && flaggedMode === "drill") {
+          window.startNextFlaggedQuestion(true);
         } else if (activeId === "view-mock-exam" && examSession && examSession.answered) {
           window.nextExamQuestion();
         }
@@ -2485,6 +3020,13 @@
     initLightbox();
 
     document.getElementById("btn-next-listen-q").addEventListener("click", startNextListeningQuestion);
+    const autoFlagBtn = document.getElementById("btn-auto-flag-misses");
+    if (autoFlagBtn) {
+      autoFlagBtn.addEventListener("click", () => {
+        state.autoFlagMisses = !state.autoFlagMisses;
+        saveState();
+      });
+    }
     document.getElementById("quiz-pool-filter").addEventListener("change", (e) => {
       const val = e.target.value;
       if (CATEGORY_MAP[val]) {
@@ -2527,6 +3069,7 @@
     }
 
     buildExamSession("theory25");
+    initFlaggedStudio();
 
     const initialTarget = TRACKS[0];
     currentTrack = initialTarget;

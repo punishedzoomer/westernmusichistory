@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>A History of Western Music — Finals Revision Edition</title>
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="styles.css?v=9" />
 </head>
 <body>
 
@@ -26,7 +26,7 @@
             <span id="stat-mastered">0 / 58 Mastered</span>
             <span class="mastery-mini-bar"><span id="mastery-bar-fill" class="mastery-mini-fill"></span></span>
           </div>
-          <div class="stat-pill"><span class="dot" style="background:var(--brass)"></span><span id="stat-flagged">0 Flagged</span></div>
+          <button type="button" class="stat-pill stat-pill-btn" id="btn-flagged-focus" title="Open Flagged Focus Studio (Confused &amp; Review songs only)"><span class="dot" style="background:var(--brass)"></span><span id="stat-flagged">0 Flagged</span></button>
           <div class="stat-pill"><span class="dot" style="background:var(--accent)"></span><span id="stat-listen-score">Listening: 0/0 (0%)</span></div>
           <div class="stat-pill"><span class="dot" style="background:var(--text-muted)"></span><span id="stat-theory-score">Theory: 0/0 (0%)</span></div>
         </div>
@@ -37,11 +37,12 @@
 
     <!-- Segmented Navigation Tabs -->
     <nav class="nav-tabs">
-      <button class="nav-tab active" data-target="view-blind-quiz">I. Blind Listening Quiz</button>
-      <button class="nav-tab" data-target="view-traps">II. Confusable Pairs (10)</button>
-      <button class="nav-tab" data-target="view-library">III. Repertoire Index (58)</button>
-      <button class="nav-tab" data-target="view-notes">IV. Flashcards &amp; Study (172)</button>
-      <button class="nav-tab" data-target="view-mock-exam">V. Mock Exam &amp; Drills (184 Qs)</button>
+      <button class="nav-tab active" data-target="view-blind-quiz">I. Blind Quiz</button>
+      <button class="nav-tab" data-target="view-traps">II. Pairs (10)</button>
+      <button class="nav-tab" data-target="view-library">III. Repertoire (58)</button>
+      <button class="nav-tab" data-target="view-notes">IV. Flashcards (172)</button>
+      <button class="nav-tab" data-target="view-mock-exam">V. Mock Exam (184)</button>
+      <button class="nav-tab nav-tab-focus" data-target="view-flagged" id="nav-tab-flagged"><i data-icon="flag" data-size="13"></i> Focus: Flagged (<span id="nav-flagged-count">0</span>)</button>
     </nav>
   </header>
 
@@ -58,7 +59,9 @@
             <select id="quiz-pool-filter">
               <option value="all">All 58 Finals Works</option>
               <option value="unmastered">Unmastered Works Only</option>
-              <option value="flagged">Flagged Works Only</option>
+              <option value="flagged">Flagged (Confused + Review)</option>
+              <option value="confused">Confused Only</option>
+              <option value="review">Review Only</option>
               <option value="traps">Confusable Trap Works Only</option>
               <option value="timestamps">Timestamp-Cued Only (9 works)</option>
               <option value="era:Romantic">Early &amp; High Romantic (#1–#19)</option>
@@ -83,7 +86,10 @@
             </select>
           </div>
 
-          <button class="btn btn-primary btn-pill" id="btn-next-listen-q"><i data-icon="play" data-size="13"></i> Next Blind Track <span class="kbd">N</span></button>
+          <div class="btn-row">
+            <button type="button" class="btn btn-sm btn-pill" id="btn-auto-flag-misses" title="Automatically flag wrong listening answers as Confused"><i data-icon="flag" data-size="12"></i> Auto-flag misses</button>
+            <button class="btn btn-primary btn-pill" id="btn-next-listen-q"><i data-icon="play" data-size="13"></i> Next Blind Track <span class="kbd">N</span></button>
+          </div>
         </div>
 
         <div class="quiz-card">
@@ -150,7 +156,9 @@
           <select id="lib-status-filter">
             <option value="all">All Works</option>
             <option value="unmastered">Unmastered Only</option>
-            <option value="flagged">Flagged (Confused / Review)</option>
+            <option value="flagged">Flagged (Confused + Review)</option>
+            <option value="confused">Confused Only</option>
+            <option value="review">Review Only</option>
             <option value="mastered">Mastered Only</option>
           </select>
         </div>
@@ -208,6 +216,7 @@
               <option value="review">Need Review (Again / Hard)</option>
               <option value="all">All Cards</option>
               <option value="known">Known Only</option>
+              <option value="flagged_tracks">Flagged Songs Only</option>
             </select>
           </div>
           <div class="btn-row">
@@ -374,10 +383,55 @@
             <button class="btn btn-pill" id="btn-exam-unseen" onclick="window.startExamMode('theoryUnseen')">All Unseen Qs</button>
             <button class="btn btn-pill" onclick="window.startExamMode('theoryAll')">Complete Bank (184 Qs)</button>
             <button class="btn btn-red btn-pill" id="btn-exam-missed" onclick="window.startExamMode('theoryMissed')"><i data-icon="alert-circle" data-size="13"></i> Retry Missed (0)</button>
+            <button class="btn btn-gold btn-pill" id="btn-exam-flagged-listen" onclick="window.startExamMode('listeningFlagged')"><i data-icon="flag" data-size="13"></i> Flagged Listening Drill (0)</button>
           </div>
         </div>
 
         <div id="exam-stage"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 6: DEDICATED FLAGGED SONGS FOCUS STUDIO (CONFUSED / REVIEW)    -->
+    <!-- =================================================================== -->
+    <section id="view-flagged" class="view-section">
+      <div class="quiz-stage" style="max-width:1080px;">
+        <div class="flagged-hero-bar">
+          <div>
+            <h2 class="section-kicker" style="font-family:var(--font-serif);font-size:20px;color:var(--text);"><i data-icon="flag" data-size="18"></i> Flagged Songs Focus Studio</h2>
+            <p style="font-size:13px;color:var(--text-muted);margin-top:3px;">Strictly drills only the works you marked <strong>Confused</strong> or <strong>Review</strong> — zero unflagged fillers.</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-sm btn-pill btn-primary" id="btn-flagged-loop-playlist"><i data-icon="repeat" data-size="13"></i> Loop Flagged Playlist</button>
+            <button type="button" class="btn btn-sm btn-pill" id="btn-flagged-drill-flashcards"><i data-icon="layers" data-size="13"></i> Drill Linked Flashcards</button>
+            <button type="button" class="btn btn-sm btn-pill btn-red" id="btn-flagged-clear-all"><i data-icon="x" data-size="13"></i> Clear Flags</button>
+          </div>
+        </div>
+
+        <div class="control-bar" style="gap:12px;">
+          <div class="flagged-scope-pills" role="group" aria-label="Flagged scope">
+            <button type="button" class="flagged-scope-btn active" data-scope="all" id="flagged-scope-all">All Flagged (0)</button>
+            <button type="button" class="flagged-scope-btn" data-scope="confused" id="flagged-scope-confused">Confused Only (0)</button>
+            <button type="button" class="flagged-scope-btn" data-scope="review" id="flagged-scope-review">Review Only (0)</button>
+          </div>
+
+          <div class="study-mode-bar" role="tablist" aria-label="Flagged focus mode">
+            <button type="button" class="study-mode-btn flagged-mode-btn active" data-fmode="drill"><i data-icon="headphones" data-size="13"></i> Blind Drill</button>
+            <button type="button" class="study-mode-btn flagged-mode-btn" data-fmode="compare"><i data-icon="layers" data-size="13"></i> Compare &amp; Loop</button>
+          </div>
+
+          <div class="filter-group" id="flagged-drop-wrap">
+            <label for="flagged-drop-mode">Needle:</label>
+            <select id="flagged-drop-mode">
+              <option value="cue">Professor's Cue / Opening</option>
+              <option value="random">Random Mid-Movement Drop</option>
+              <option value="theme">Direct Main Theme Entry</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="flagged-drill-stage"></div>
+        <div id="flagged-compare-stage" style="display:none;"></div>
       </div>
     </section>
 
@@ -476,7 +530,9 @@
             <option value="traps">Trap Works Only</option>
             <option value="timestamps">Timestamp-Cued (9)</option>
             <option value="unmastered">Unmastered Only</option>
-            <option value="flagged">Flagged Only</option>
+            <option value="flagged">All Flagged</option>
+            <option value="confused">Confused Only</option>
+            <option value="review">Review Only</option>
           </optgroup>
         </select>
         <button class="btn btn-sm btn-pill" id="btn-toggle-pip" title="Show/Hide Video Preview"><i data-icon="pip" data-size="13"></i> Video</button>
@@ -493,11 +549,11 @@
     </div>
   </div>
 
-  <script src="tracks_data.js?v=8"></script>
-  <script src="slides_and_quiz_data.js?v=8"></script>
-  <script src="slides_lecture_full.js?v=8"></script>
-  <script src="flashcards_data.js?v=8"></script>
-  <script src="icons.js?v=8"></script>
-  <script src="app.js?v=8"></script>
+  <script src="tracks_data.js?v=9"></script>
+  <script src="slides_and_quiz_data.js?v=9"></script>
+  <script src="slides_lecture_full.js?v=9"></script>
+  <script src="flashcards_data.js?v=9"></script>
+  <script src="icons.js?v=9"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>

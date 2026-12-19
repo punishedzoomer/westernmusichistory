@@ -2245,3 +2245,167 @@ input[type="text"]:focus {
     padding: 8px 12px;
   }
 }
+
+/* ============================================================================
+   FLAGGED SONGS FOCUS STUDIO (CONFUSED & REVIEW REMEDIATION)
+   ============================================================================ */
+.stat-pill-btn {
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+}
+
+.stat-pill-btn:hover {
+  border-color: var(--brass);
+  background: var(--gold-soft);
+  transform: translateY(-1px);
+}
+
+.stat-pill-btn.has-flagged {
+  border-color: rgba(180, 131, 44, 0.45);
+  background: var(--gold-soft);
+  color: var(--brass);
+}
+
+.nav-tab-focus {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.nav-tab-focus.has-flagged {
+  color: var(--brass);
+}
+
+.nav-tab-focus.has-flagged.active {
+  color: var(--accent);
+}
+
+.flagged-hero-bar {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--brass);
+  border-radius: var(--radius-lg);
+  padding: 18px 22px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.flagged-scope-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.flagged-scope-btn {
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.flagged-scope-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.flagged-scope-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.flagged-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 520px) {
+  .flagged-compare-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.flagged-compare-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.flagged-compare-card.is-confused {
+  border-left: 4px solid var(--red);
+}
+
+.flagged-compare-card.is-review {
+  border-left: 4px solid var(--brass);
+}
+
+.flagged-badge-pill {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.flagged-badge-confused {
+  background: var(--red-soft);
+  color: var(--red);
+  border: 1px solid rgba(190, 18, 60, 0.25);
+}
+
+.flagged-badge-review {
+  background: var(--gold-soft);
+  color: var(--brass);
+  border: 1px solid rgba(180, 131, 44, 0.32);
+}
+
+.flagged-empty-state {
+  background: var(--bg-card);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 46px 24px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.flagged-empty-icon {
+  color: var(--brass);
+  margin-bottom: 12px;
+}
+
+.flagged-empty-title {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.flagged-empty-sub {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  max-width: 480px;
+  margin: 0 auto 20px;
+  line-height: 1.55;
+}
