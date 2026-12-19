@@ -129,10 +129,10 @@ window.FLASHCARDS = [
   // =========================================================================
   {
     id: "fc_001", chapter: "ch1_foundations", deck: "ppt3", slideNum: "Slide 1", type: "term",
-    front: "What date range defines the Romantic Period in Western music history?",
-    hint: "Overlaps with late Beethoven (d. 1827).",
-    back: "**c. 1800–1910** (the 19th century).",
-    bullets: ["Follows the Classical period (1750–1820).", "Final century of the Common Practice tonal system."]
+    front: "How did Romantic-era music shift aesthetically from the Classical era?",
+    hint: "Enlightenment balance vs. inner passion.",
+    back: "From Classical balance, symmetry, and restraint toward **personal emotion, dramatic extremes, poetic storytelling, and individualism**.",
+    bullets: ["Composers acted as independent artists rather than court servants.", "Expanded harmony, dynamics, and orchestra size to intensify emotional expression."]
   },
   {
     id: "fc_002", chapter: "ch1_foundations", deck: "ppt3", slideNum: "Slide 2", type: "term",
@@ -220,9 +220,9 @@ window.FLASHCARDS = [
   // =========================================================================
   {
     id: "fc_013", chapter: "ch2_early_romantic", deck: "ppt3", slideNum: "Slide 5", type: "composer",
-    front: "**Franz Schubert** — give nationality, dates, and his defining genre count.",
-    hint: "Viennese master who died at age 31.",
-    back: "**Austria (1797–1828)** — composed over **600 Lieder** (German art songs) plus 9 symphonies.",
+    front: "**Franz Schubert** — what is his defining genre and approximate output?",
+    hint: "Viennese master of voice and piano.",
+    back: "Composed over **600 Lieder** (German art songs) plus 9 symphonies, piano sonatas, and chamber music.",
     bullets: ["Also wrote piano sonatas, impromptus, and chamber music.", "Many works were **not written for publication** during his lifetime."]
   },
   {
@@ -270,9 +270,9 @@ window.FLASHCARDS = [
   },
   {
     id: "fc_020", chapter: "ch2_early_romantic", deck: "ppt3", slideNum: "Slide 7", type: "composer",
-    front: "**Felix Mendelssohn-Bartholdy** — nationality, dates, and his 1829 historical revival?",
+    front: "**Felix Mendelssohn-Bartholdy** — which Baroque masterpiece did he famously revive?",
     hint: "Brought a Baroque masterpiece back after 100 years.",
-    back: "**Germany (1809–1847)** — revived J. S. Bach's ***St. Matthew Passion*** in 1829.",
+    back: "Revived J. S. Bach's ***St. Matthew Passion*** (launching the 19th-century Bach Revival).",
     bullets: ["Triggered the modern 19th-century **Bach Revival**.", "Sister **Fanny Mendelssohn** was also a gifted composer/pianist."]
   },
   {
@@ -307,9 +307,9 @@ window.FLASHCARDS = [
   },
   {
     id: "fc_025", chapter: "ch2_early_romantic", deck: "ppt3", slideNum: "Slide 9", type: "composer",
-    front: "**Robert Schumann** — nationality, dates, and his wife/muse's role?",
+    front: "**Robert Schumann** — what role did Clara Schumann play in his music?",
     hint: "Celebrated concert pianist who later championed Brahms too.",
-    back: "**Germany (1810–1856)** — wife **Clara Schumann** was his musical inspiration, muse, and creative companion.",
+    back: "**Clara Schumann** was his wife, musical inspiration, muse, and creative companion.",
     bullets: ["Clara premiered Robert's piano works and was a towering virtuoso in her own right.", "Robert suffered from severe **mental illness** in his later years."]
   },
   {
@@ -351,9 +351,9 @@ window.FLASHCARDS = [
   },
   {
     id: "fc_031", chapter: "ch2_early_romantic", deck: "ppt3", slideNum: "Slide 11", type: "composer",
-    front: "**Niccolò Paganini** — nationality, dates, and his historic impact?",
+    front: "**Niccolò Paganini** — what was his historic musical impact?",
     hint: "The legendary 'devil's violinist.'",
-    back: "**Italy (1782–1840)** — supreme virtuoso who revolutionized **violin technique**.",
+    back: "Supreme virtuoso who revolutionized **violin technique** and inspired a wave of Romantic piano/orchestral variations.",
     bullets: ["Mastered *pizzicato*, double stops, harmonics, and breakneck bowing.", "Direct inspiration for **Liszt** to do the same for the piano."]
   },
   {
@@ -366,9 +366,9 @@ window.FLASHCARDS = [
   },
   {
     id: "fc_033", chapter: "ch2_early_romantic", deck: "ppt3", slideNum: "Slide 12", type: "composer",
-    front: "**Frédéric Chopin** — nationality, dates, nickname, and unique compositional focus?",
+    front: "**Frédéric Chopin** — what is his nickname and unique compositional focus?",
     hint: "He wrote almost nothing for orchestra alone.",
-    back: "**Poland (1810–1849)** — **'Poet of the Piano'**; wrote **exclusively for (or featuring) the piano**.",
+    back: "**'Poet of the Piano'** — wrote **exclusively for (or featuring) the piano**.",
     bullets: ["Fused **Polish** folk rhythms (Polonaise, Mazurka) with **French** Parisian elegance.", "Classified as **conservative** in formal restraint and lyrical melody."]
   },
   {
@@ -428,9 +428,9 @@ window.FLASHCARDS = [
   // =========================================================================
   {
     id: "fc_041", chapter: "ch3_program_french", deck: "ppt3", slideNum: "Slide 15", type: "composer",
-    front: "**Franz Liszt** — nationality, dates, and two concert-culture inventions?",
-    hint: "Born in Hungary; rocked Europe like a modern pop star.",
-    back: "**Hungary (1811–1886)** — **first public piano superstar** and inventor of the **solo recital**.",
+    front: "**Franz Liszt** — which two concert-culture innovations did he pioneer?",
+    hint: "Rocked Europe like a modern pop star.",
+    back: "Became the **first public piano superstar** and invented the **solo recital**.",
     bullets: ["Turned the piano sideways so audiences could watch his hands in profile.", "Pushed the **evolution of the iron-frame grand piano** through extreme demands."]
   },
   {
@@ -473,9 +473,9 @@ window.FLASHCARDS = [
   },
   {
     id: "fc_047", chapter: "ch3_program_french", deck: "ppt3", slideNum: "Slide 17", type: "composer",
-    front: "**Hector Berlioz** — nationality, dates, and Romantic camp?",
+    front: "**Hector Berlioz** — which Romantic camp did he lead, and what is his signature style?",
     hint: "Broke Classical formality with giant orchestras.",
-    back: "**France (1803–1869)** — leader of **Progressive Romanticism** ('true romanticism').",
+    back: "Leader of **Progressive Romanticism** ('true romanticism') — massive orchestras and vivid **Program Music**.",
     bullets: ["Grouped with **Liszt** and **Wagner** ('developing on an enormous scale').", "Master of dramatic orchestration and Program Music."]
   },
   {
@@ -502,9 +502,9 @@ window.FLASHCARDS = [
   },
   {
     id: "fc_051", chapter: "ch3_program_french", deck: "ppt3", slideNum: "Slide 18", type: "composer",
-    front: "**Johannes Brahms** — nationality, dates, and aesthetic camp?",
+    front: "**Johannes Brahms** — which aesthetic camp did he champion?",
     hint: "The opposite pole of Berlioz, Liszt, and Wagner.",
-    back: "**Germany (1833–1897)** — **Conservative Romantic** champion of **Absolute Music**.",
+    back: "**Conservative Romantic** champion of **Absolute Music** and Classical formal structure.",
     bullets: ["Deeply rooted in Classical period forms: symphony, sonata, concerto, variations, *Klavierstücke*.", "Close lifelong friend and champion of **Clara Schumann**."]
   },
   {
@@ -532,9 +532,9 @@ window.FLASHCARDS = [
   },
   {
     id: "fc_055", chapter: "ch3_program_french", deck: "ppt3", slideNum: "Slide 19", type: "composer",
-    front: "**Camille Saint-Saëns** — nationality, dates, and two most famous programmatic works?",
+    front: "**Camille Saint-Saëns** — name his two most famous programmatic works.",
     hint: "A zoo suite and a skeleton violin dance.",
-    back: "**France (1835–1921)** — ***The Carnival of the Animals*** and ***Danse Macabre***.",
+    back: "***The Carnival of the Animals*** and ***Danse Macabre***.",
     bullets: ["*Danse Macabre* features a spooky solo violin tuned to a tritone ('devil's interval').", "*Carnival* humorously portrays animals with witty musical parody."]
   },
   {
@@ -563,23 +563,23 @@ window.FLASHCARDS = [
   },
   {
     id: "fc_059", chapter: "ch3_program_french", deck: "ppt3", slideNum: "Slide 20", type: "composer",
-    front: "**Charles Gounod** — nationality, dates, and two signature works?",
+    front: "**Charles Gounod** — name his two signature works.",
     hint: "Built a melody on top of Bach's C-major Prelude.",
-    back: "**France (1818–1893)** — ***Ave Maria*** (over Bach's WTC Prelude No. 1) and opera ***Roméo et Juliette*** ('Je veux vivre').",
+    back: "***Ave Maria*** (over Bach's WTC Prelude No. 1) and opera ***Roméo et Juliette*** ('Je veux vivre').",
     bullets: ["Also famous for the opera *Faust*."]
   },
   {
     id: "fc_060", chapter: "ch3_program_french", deck: "ppt3", slideNum: "Slide 20", type: "composer",
-    front: "**César Franck** — nationality, dates, and signature chamber masterpiece?",
+    front: "**César Franck** — name his signature chamber masterpiece.",
     hint: "Famous organ-master writing a cyclic duet.",
-    back: "**France (1822–1890)** (Belgian-born) — **Violin Sonata in A Major**.",
+    back: "**Violin Sonata in A Major** (masterpiece of cyclic form).",
     bullets: ["Renowned organist and cyclic-form champion in 19th-century Paris."]
   },
   {
     id: "fc_061", chapter: "ch3_program_french", deck: "ppt3", slideNum: "Slide 20", type: "composer",
-    front: "**Jacques Offenbach** — nationality, dates, genre, and two famous stage works?",
+    front: "**Jacques Offenbach** — what is his signature genre and two famous stage works?",
     hint: "Witty Parisian satire + the Can-Can.",
-    back: "**France (1819–1880)** — master of **French comic operetta**; wrote ***Orpheus in the Underworld*** (`#18`) and ***The Tales of Hoffmann***.",
+    back: "Master of **French comic operetta** — ***Orpheus in the Underworld*** (`#18`) and ***The Tales of Hoffmann***.",
     bullets: ["*Orpheus* overture (`7:00~`) contains the iconic Can-Can *Infernal Galop*."],
     trackId: 18
   },
@@ -626,9 +626,9 @@ window.FLASHCARDS = [
   },
   {
     id: "fc_067", chapter: "ch4_opera", deck: "ppt3", slideNum: "Slide 22", type: "composer",
-    front: "**Georges Bizet** — nationality, dates, and his revolutionary opera?",
+    front: "**Georges Bizet** — which revolutionary opera did he write, and what movement did it trigger?",
     hint: "Gritty Seville cigarette factory + bullfighters.",
-    back: "**France (1838–1875)** — ***Carmen*** (1875), direct bridge to **Verismo (realism) opera**.",
+    back: "***Carmen*** — direct bridge to **Verismo (realism) opera**.",
     bullets: ["Shocked Paris with ordinary working-class characters, jealousy, and murder onstage.", "Marked the turn away from idealized royal or mythological plots."]
   },
   {
@@ -679,9 +679,9 @@ window.FLASHCARDS = [
   },
   {
     id: "fc_074", chapter: "ch4_opera", deck: "ppt3", slideNum: "Slide 24", type: "composer",
-    front: "**Giuseppe Verdi** — nationality, dates, and four cornerstone operas?",
-    hint: "King of Italian dramatic opera and a national hero.",
-    back: "**Italy (1813–1901)** — ***Nabucco***, ***Rigoletto***, ***La Traviata***, and ***Aida***.",
+    front: "**Giuseppe Verdi** — name four of his cornerstone operas.",
+    hint: "King of Italian dramatic opera.",
+    back: "***Nabucco***, ***Rigoletto***, ***La Traviata***, and ***Aida***.",
     bullets: ["Champion of soaring human drama and Italian unification (*Risorgimento*).", "*La Traviata* features *'Sempre libera'* and the *Brindisi* drinking song."]
   },
   {
@@ -709,9 +709,9 @@ window.FLASHCARDS = [
   },
   {
     id: "fc_078", chapter: "ch4_opera", deck: "ppt3", slideNum: "Slide 25", type: "composer",
-    front: "**Giacomo Puccini** — nationality, dates, and four landmark operas?",
+    front: "**Giacomo Puccini** — name four of his landmark operas.",
     hint: "Successor to Verdi; master of soaring emotional melody.",
-    back: "**Italy (1858–1924)** — ***La Bohème***, ***Madama Butterfly***, ***Turandot***, and ***Gianni Schicchi***.",
+    back: "***La Bohème***, ***Madama Butterfly***, ***Turandot***, and ***Gianni Schicchi***.",
     bullets: ["*La Bohème* features *'Che gelida manina'* and *'Sì, mi chiamano Mimì'*.", "Known for lush orchestral coloring and tear-jerking vocal climaxes."]
   },
   {
@@ -764,9 +764,9 @@ window.FLASHCARDS = [
   // =========================================================================
   {
     id: "fc_085", chapter: "ch5_nationalism", deck: "ppt3", slideNum: "Slide 26", type: "composer",
-    front: "Name the two **Czech Nationalist** composers paired together, with dates.",
+    front: "Name the two **Czech Nationalist** composers and one signature work for each.",
     hint: "One wrote the 'New World,' one wrote a famous river.",
-    back: "**Antonín Dvořák (1841–1904)** and **Bedřich Smetana (1824–1884)**.",
+    back: "**Antonín Dvořák** (*New World* Sym. No. 9, `#28`) and **Bedřich Smetana** (***The Moldau***).",
     bullets: ["Dvořák: Symphony No. 9 *'From the New World'* (`#28`), Cello Concerto.", "Smetana: symphonic poem ***The Moldau*** (*Vltava*, from *Má vlast*)."]
   },
   {
@@ -786,9 +786,9 @@ window.FLASHCARDS = [
   },
   {
     id: "fc_088", chapter: "ch5_nationalism", deck: "ppt3", slideNum: "Slide 27", type: "composer",
-    front: "Match the two **Nordic Nationalist** composers to their exact countries and dates.",
-    hint: "Norway vs. Finland.",
-    back: "**Edvard Grieg (1843–1907) — Norway**. **Jean Sibelius (1865–1957) — Finland**.",
+    front: "Match the two **Nordic Nationalist** composers (**Grieg** & **Sibelius**) to their signature works.",
+    hint: "Peer Gynt vs. Finlandia.",
+    back: "**Edvard Grieg** — *Peer Gynt* (`#30`) & Piano Concerto in A minor (`#29`). **Jean Sibelius** — *Finlandia* & Violin Concerto in D minor (`#31`).",
     bullets: ["Grieg = *Peer Gynt* (`#30`), Piano Concerto in A minor (`#29`).", "Sibelius = *Finlandia*, Violin Concerto in D minor (`#31`)."]
   },
   {
@@ -818,8 +818,8 @@ window.FLASHCARDS = [
   {
     id: "fc_092", chapter: "ch5_nationalism", deck: "ppt3", slideNum: "Slide 28", type: "composer",
     front: "Who is honored as the **'Founder of the Russian School'**?",
-    hint: "Predecessor to The Five (1804–1857).",
-    back: "**Mikhail Glinka (1804–1857, Russia)**.",
+    hint: "Predecessor to The Five.",
+    back: "**Mikhail Glinka**.",
     bullets: ["First Russian composer to build major operas and orchestral music around native Russian folk melodies."]
   },
   {
@@ -839,9 +839,9 @@ window.FLASHCARDS = [
   },
   {
     id: "fc_095", chapter: "ch5_nationalism", deck: "ppt3", slideNum: "Slide 29", type: "composer",
-    front: "**Modest Mussorgsky** — nationality, dates, group, and signature cycle?",
+    front: "**Modest Mussorgsky** — which nationalist group was he part of, and what is his signature cycle?",
     hint: "Walked through a friend's art gallery.",
-    back: "**Russia (1839–1881)** (*The Five*) — ***Pictures at an Exhibition***.",
+    back: "Member of ***The Five*** — composed ***Pictures at an Exhibition***.",
     bullets: ["Written originally for **solo piano** (1874) in memory of artist friend Viktor Hartmann.", "Most famous orchestral arrangement was created by **Maurice Ravel** (1922)."]
   },
   {
@@ -854,9 +854,9 @@ window.FLASHCARDS = [
   },
   {
     id: "fc_097", chapter: "ch5_nationalism", deck: "ppt3", slideNum: "Slide 30", type: "composer",
-    front: "**Pyotr Ilyich Tchaikovsky** — nationality, dates, and his **3 immortal ballets**?",
+    front: "**Pyotr Ilyich Tchaikovsky** — name his **3 immortal ballets**.",
     hint: "Swan, Sleeping Beauty, Holiday toy.",
-    back: "**Russia (1840–1893)** — ***Swan Lake***, ***The Sleeping Beauty***, and ***The Nutcracker***.",
+    back: "***Swan Lake***, ***The Sleeping Beauty***, and ***The Nutcracker***.",
     bullets: ["Blended Russian emotion with Western cosmopolitan symphonic craft.", "Also wrote Violin Concerto, Piano Concerto No. 1 (`#34`), and *1812 Overture* (cannons!)."]
   },
   {
@@ -885,9 +885,9 @@ window.FLASHCARDS = [
   },
   {
     id: "fc_101", chapter: "ch5_nationalism", deck: "ppt3", slideNum: "Slide 31", type: "composer",
-    front: "**Sergei Rachmaninoff** — nationality, dates, and historical label?",
-    hint: "Massive hands, lush nostalgia, lived into the 1940s.",
-    back: "**Russia (1873–1943)** — **'Last Romantic Titan'** (kept lush tonal Romanticism alive into the 20th century).",
+    front: "**Sergei Rachmaninoff** — what is his historical label and signature style?",
+    hint: "Massive hands, lush nostalgia, soaring tonal melodies.",
+    back: "**'Last Romantic Titan'** — kept lush, sweeping tonal Romanticism alive into the 20th century.",
     bullets: ["Legendary concert pianist and conductor; emigrated to the USA after 1917."]
   },
   {
@@ -962,9 +962,9 @@ window.FLASHCARDS = [
   // =========================================================================
   {
     id: "fc_111", chapter: "ch6_late_romantic", deck: "ppt3", slideNum: "Slide 32", type: "composer",
-    front: "**Richard Wagner** — nationality, dates, and his **3 revolutionary operatic concepts**?",
+    front: "**Richard Wagner** — name his **3 revolutionary operatic concepts**.",
     hint: "He refused to call his works simple 'operas.'",
-    back: "**Germany (1813–1883)** — **Music Drama**, ***Gesamtkunstwerk*** (total artwork), and ***Leitmotif***.",
+    back: "**Music Drama**, ***Gesamtkunstwerk*** (total artwork), and ***Leitmotif***.",
     bullets: ["*Gesamtkunstwerk*: fusing music, poetry, staging, drama, and lighting into one total art.", "*Leitmotif*: short musical motive tagged to a character, object, or idea."]
   },
   {
@@ -994,14 +994,14 @@ window.FLASHCARDS = [
     id: "fc_115", chapter: "ch6_late_romantic", deck: "ppt3", slideNum: "Slide 32", type: "composer",
     front: "Which Austrian Late-Romantic symphonist is paired with Wagner (famous for monumental *Symphony No. 7*)?",
     hint: "Cathedral-like organ textures; devoted Wagner admirer.",
-    back: "**Anton Bruckner (1824–1896, Austria)**.",
+    back: "**Anton Bruckner**.",
     bullets: ["Known for vast, spiritual, brass-heavy symphonies."]
   },
   {
     id: "fc_116", chapter: "ch6_late_romantic", deck: "ppt3", slideNum: "Slide 33", type: "composer",
-    front: "**Gustav Mahler** — nationality, dates, and famous quote about symphonies?",
+    front: "**Gustav Mahler** — what is his famous quote describing what a symphony should be?",
     hint: "Giant Late-Romantic orchestral + vocal universes.",
-    back: "**Austria (1860–1911)** — famously said a symphony must **'be like the world; it must embrace everything.'**",
+    back: "A symphony must **'be like the world; it must embrace everything.'**",
     bullets: ["Bridge between Late Romanticism and the 20th-century Second Viennese School."]
   },
   {
@@ -1021,10 +1021,10 @@ window.FLASHCARDS = [
   },
   {
     id: "fc_119", chapter: "ch6_late_romantic", deck: "ppt3", slideNum: "Slide 34", type: "contrast",
-    front: "Distinguish **all THREE 'Strausses'** — nationality, family relation, and main genre!",
+    front: "Distinguish **all THREE 'Strausses'** by family relation and main genre!",
     hint: "One is NOT related to the other two!",
-    back: "**Richard Strauss (Germany, 1864–1949)** = tone poems & operas (**NOT related!**). **Johann Strauss Sr. (Austria)** = marches (*Radetzky*). **Johann Strauss Jr. (Austria, 1825–1899)** = 'Waltz King' (*Blue Danube*).",
-    bullets: ["Guaranteed exam trap: Richard (German) ≠ Johann Sr./Jr. (Viennese father & son)."]
+    back: "**Richard Strauss** = tone poems & operas (**NOT related!**). **Johann Strauss Sr.** = marches (*Radetzky*). **Johann Strauss Jr.** = 'Waltz King' (*Blue Danube*).",
+    bullets: ["Classic exam trap: Richard Strauss is unrelated to father & son Johann Sr. and Johann Jr."]
   },
   {
     id: "fc_120", chapter: "ch6_late_romantic", deck: "ppt3", slideNum: "Slide 34", type: "work",
@@ -1052,9 +1052,9 @@ window.FLASHCARDS = [
   },
   {
     id: "fc_123", chapter: "ch6_late_romantic", deck: "ppt3", slideNum: "Slide 35", type: "composer",
-    front: "Name the two **British Late-Romantic** masters (both died in 1934) and their flagship works.",
+    front: "Name the two **British Late-Romantic** masters and their flagship works.",
     hint: "Outer space vs. noble British ceremony.",
-    back: "**Gustav Holst (1874–1934, UK)** — ***The Planets*** (*Mars*, *Jupiter*). **Edward Elgar (1857–1934, UK)** — ***Salut d'amour*** (`#46`), *Nimrod*, Cello Concerto, *Pomp and Circumstance*.",
+    back: "**Gustav Holst** — ***The Planets*** (*Mars*, *Jupiter*). **Edward Elgar** — ***Salut d'amour*** (`#46`), *Nimrod*, Cello Concerto, *Pomp and Circumstance*.",
     bullets: ["Holst's *Jupiter* hymn became *'I Vow to Thee, My Country'*.", "Elgar's *Pomp and Circumstance* March No. 1 is the universal graduation march."]
   },
   {
@@ -1121,9 +1121,9 @@ window.FLASHCARDS = [
   },
   {
     id: "fc_132", chapter: "ch7_impressionism", deck: "ppt4", slideNum: "Slide 2", type: "composer",
-    front: "**Claude Debussy** — nationality, dates, and what he reacted **against**?",
+    front: "**Claude Debussy** — which movement did he found, and what did he react **against**?",
     hint: "French pastel light vs. colossal German drama.",
-    back: "**France (1862–1918)** — founder of musical **Impressionism**, reacting **against Wagner's heavy Late Romanticism**.",
+    back: "Founder of musical **Impressionism**, reacting **against Wagner's heavy Late Romanticism**.",
     bullets: ["Preferred suggestion, subtlety, shimmer, and atmosphere over thunderous climax."]
   },
   {
@@ -1165,9 +1165,9 @@ window.FLASHCARDS = [
   },
   {
     id: "fc_138", chapter: "ch7_impressionism", deck: "ppt4", slideNum: "Slide 3", type: "composer",
-    front: "**Maurice Ravel** — nationality, dates, and **4 signature works**?",
+    front: "**Maurice Ravel** — name his **4 signature works**.",
     hint: "Snare drum, fountains, dead princess, night demon.",
-    back: "**France (1875–1937)** — ***Boléro*** (`#50`), ***Jeux d'eau*** (`#51`), ***Pavane pour une infante défunte***, and ***Gaspard de la nuit***.",
+    back: "***Boléro*** (`#50`), ***Jeux d'eau*** (`#51`), ***Pavane pour une infante défunte***, and ***Gaspard de la nuit***.",
     bullets: ["Also famous for masterfully orchestrating Mussorgsky's *Pictures at an Exhibition* (`#33`)."]
   },
   {
@@ -1195,9 +1195,9 @@ window.FLASHCARDS = [
   },
   {
     id: "fc_142", chapter: "ch7_impressionism", deck: "ppt4", slideNum: "Slide 4", type: "composer",
-    front: "**Erik Satie** — nationality, dates, and **3 famous piano/vocal pieces**?",
+    front: "**Erik Satie** — name his **3 famous piano/vocal pieces**.",
     hint: "Quirky minimalist forerunner before minimalism existed.",
-    back: "**France (1866–1925)** — ***Gymnopédie No. 1***, ***Gnossienne No. 1***, and ***Je te veux***.",
+    back: "***Gymnopédie No. 1***, ***Gnossienne No. 1***, and ***Je te veux***.",
     bullets: ["Rejected lush Wagnerian drama with sparse, serene, floating **anti-Romantic simplicity**."]
   },
   {
@@ -1243,7 +1243,7 @@ window.FLASHCARDS = [
     id: "fc_148", chapter: "ch8_modern", deck: "ppt4", slideNum: "Slide 6", type: "composer",
     front: "Categorize **Igor Stravinsky** and **Sergei Prokofiev** by 20th-century **-isms**.",
     hint: "One bridged two big styles; one focused on clean classical forms.",
-    back: "**Stravinsky (Russia, 1882–1971)** = **Primitivism** *and* **Neo-classicism**. **Prokofiev (Russia, 1891–1953)** = **Neo-classicism**.",
+    back: "**Stravinsky** = **Primitivism** *and* **Neo-classicism**. **Prokofiev** = **Neo-classicism**.",
     bullets: ["Neo-classicism = returning to crisp Classical forms/balance with modern dissonant wit."]
   },
   {
@@ -1264,9 +1264,9 @@ window.FLASHCARDS = [
   },
   {
     id: "fc_151", chapter: "ch8_modern", deck: "ppt4", slideNum: "Slide 7", type: "composer",
-    front: "**Béla Bartók** — nationality, dates, and his **2 combined -isms**?",
+    front: "**Béla Bartók** — which **2 combined -isms** define his style?",
     hint: "Traveled villages with a wax-cylinder recorder!",
-    back: "**Hungary (1881–1945)** — **Primitivism + Nationalism** (pioneering **ethnomusicologist**).",
+    back: "**Primitivism + Nationalism** (pioneering **ethnomusicologist**).",
     bullets: ["Recorded authentic Eastern European peasant folk songs before they vanished."]
   },
   {
@@ -1279,9 +1279,9 @@ window.FLASHCARDS = [
   },
   {
     id: "fc_153", chapter: "ch8_modern", deck: "ppt4", slideNum: "Slide 8", type: "composer",
-    front: "**George Gershwin** — nationality, dates, and his signature fusion?",
+    front: "**George Gershwin** — what is his signature stylistic fusion?",
     hint: "Tin Pan Alley meets Carnegie Hall.",
-    back: "**United States (1898–1937)** — fused **Jazz + Classical music**.",
+    back: "Fused **Jazz + Classical music** across concert halls and opera.",
     bullets: ["Brought blues notes, syncopation, and jazz orchestration into concert halls and opera."]
   },
   {
@@ -1302,9 +1302,9 @@ window.FLASHCARDS = [
   },
   {
     id: "fc_156", chapter: "ch8_modern", deck: "ppt4", slideNum: "Slide 9", type: "composer",
-    front: "**John Cage** — nationality, dates, style label, and most radical piece?",
+    front: "**John Cage** — what is his style label and most radical piece?",
     hint: "4 minutes and 33 seconds of…?",
-    back: "**United States (1912–1992)** — **Aleatoric music (chance music)** — ***4'33''*** (1952).",
+    back: "**Aleatoric music (chance music)** — ***4'33''*** (zero written notes).",
     bullets: ["Performer plays **zero written notes**; ambient room sounds *become* the music."]
   },
   {
@@ -1316,16 +1316,16 @@ window.FLASHCARDS = [
   },
   {
     id: "fc_158", chapter: "ch8_modern", deck: "ppt4", slideNum: "Slide 9", type: "composer",
-    front: "**György Ligeti** — nationality, dates, style labels, and **2 landmark works**?",
+    front: "**György Ligeti** — what are his style labels and **2 landmark works**?",
     hint: "Dense sound clouds in *2001: A Space Odyssey*.",
-    back: "**Hungary (1923–2006)** — **Acoustic / Minimalism** — ***Atmosphères*** and ***Musica Ricercata***.",
+    back: "**Acoustic / Minimalism** — ***Atmosphères*** and ***Musica Ricercata***.",
     bullets: ["*Atmosphères* dissolves melody/beat into shimmering orchestral tone-cluster clouds."]
   },
   {
     id: "fc_159", chapter: "ch8_modern", deck: "ppt4", slideNum: "Slide 10", type: "composer",
-    front: "**Dmitri Shostakovich** — nationality, dates, and **2 featured works**?",
-    hint: "Composed under Stalin's Soviet regime.",
-    back: "**USSR (1906–1975)** — ***Waltz No. 2*** (`#57`, from *Suite for Variety Orchestra No. 1*) and **Symphony No. 10**.",
+    front: "**Dmitri Shostakovich** — name his **2 featured works**.",
+    hint: "Minor-key cabaret waltz + dark postwar symphony.",
+    back: "***Waltz No. 2*** (`#57`, from *Suite for Variety Orchestra No. 1*) and **Symphony No. 10**.",
     bullets: ["Balanced official Soviet pressure with dark, biting irony and tragic intensity."]
   },
   {
@@ -1338,53 +1338,53 @@ window.FLASHCARDS = [
   },
   {
     id: "fc_161", chapter: "ch8_modern", deck: "ppt4", slideNum: "Slide 10", type: "composer",
-    front: "**Heitor Villa-Lobos** — nationality, dates, and signature work?",
+    front: "**Heitor Villa-Lobos** — what is his signature work and musical fusion?",
     hint: "Bach meets Brazilian folk song.",
-    back: "**Brazil (1887–1959)** — ***Bachianas Brasileiras No. 5*** (soaring wordless soprano + cello ensemble).",
+    back: "***Bachianas Brasileiras No. 5*** (soaring wordless soprano + cello ensemble).",
     bullets: ["Fused J. S. Bach's contrapuntal elegance with lush Brazilian folk melody."]
   },
   {
     id: "fc_162", chapter: "ch8_modern", deck: "ppt4", slideNum: "Slide 10", type: "composer",
-    front: "**Samuel Barber** — nationality, dates, signature work, and famous film link?",
+    front: "**Samuel Barber** — name his signature slow work and famous film link.",
     hint: "Vietnam war film.",
-    back: "**United States (1910–1981)** — ***Adagio for Strings*** (featured in Oliver Stone's ***Platoon***).",
+    back: "***Adagio for Strings*** (featured in Oliver Stone's ***Platoon***).",
     bullets: ["Lush Neo-Romantic slow string lament built on one soaring ascending arc."]
   },
   {
     id: "fc_163", chapter: "ch8_modern", deck: "ppt4", slideNum: "Slide 11", type: "composer",
-    front: "**Astor Piazzolla** — nationality, dates, invented style, and signature piece (`#58`)?",
+    front: "**Astor Piazzolla** — what style did he invent, and what is his signature piece (`#58`)?",
     hint: "Bandoneón accordion + jazz + classical.",
-    back: "**Argentina (1921–1992)** — ***Nuevo Tango*** ('New Tango') — ***Libertango*** (`#58`).",
+    back: "***Nuevo Tango*** ('New Tango') — ***Libertango*** (`#58`).",
     bullets: ["Fused traditional Argentine tango with jazz improvisation and Classical counterpoint.", "Signature instrument: the **bandoneón**."],
     trackId: 58
   },
   {
     id: "fc_164", chapter: "ch8_modern", deck: "ppt4", slideNum: "Slide 11", type: "composer",
-    front: "**Tan Dun** — nationality, birth year, and featured work blending East and West?",
-    hint: "Modern Chinese composer; plucked zither + strings.",
-    back: "**China (b. 1957)** — ***Concerto for String Orchestra and Zheng*** (Chinese *guzheng*).",
+    front: "**Tan Dun** — which featured work blends traditional East Asian timbre with Western strings?",
+    hint: "Plucked zither + string orchestra.",
+    back: "***Concerto for String Orchestra and Zheng*** (Chinese *guzheng*).",
     bullets: ["Known for bridging traditional Chinese timbres with Western symphonic writing."]
   },
   {
     id: "fc_165", chapter: "ch8_modern", deck: "ppt4", slideNum: "Slide 11", type: "composer",
-    front: "**Takemitsu Tōru** — nationality, dates, and featured atmospheric work?",
-    hint: "Japanese master influenced by Debussy and silence.",
-    back: "**Japan (1930–1996)** — ***Rain Spell***.",
+    front: "**Takemitsu Tōru** — what is his featured atmospheric work?",
+    hint: "Influenced by Debussy and expressive silence.",
+    back: "***Rain Spell***.",
     bullets: ["Blended delicate Japanese aesthetics (*ma* — expressive silence) with Impressionist color."]
   },
   {
     id: "fc_166", chapter: "ch8_modern", deck: "ppt4", slideNum: "Slide 11", type: "composer",
-    front: "**Yun Isang** — nationality, dates, and featured orchestral work?",
-    hint: "Bridged Korean court music with European serialism.",
-    back: "**Korea (1917–1995)** — ***Réak*** (1966).",
+    front: "**Yun Isang** — what is his featured orchestral work?",
+    hint: "Bridged traditional Korean court music with European avant-garde.",
+    back: "***Réak*** (synthesizes Korean court *aak* gestures with Western orchestra).",
     bullets: ["Synthesized Korean traditional *aak* court gestures with Western avant-garde orchestra."]
   },
   {
     id: "fc_167", chapter: "ch8_modern", deck: "ppt4", slideNum: "Slide 11", type: "contrast",
-    front: "Rapid Match: **Piazzolla · Tan Dun · Takemitsu Tōru · Yun Isang** → nationalities!",
-    hint: "4 continents / countries on the very last slide.",
-    back: "**Piazzolla** = Argentina · **Tan Dun** = China · **Takemitsu** = Japan · **Yun Isang** = Korea.",
-    bullets: ["High-frequency final-exam matching question."]
+    front: "Rapid Match: **Piazzolla · Tan Dun · Takemitsu Tōru · Yun Isang** → flagship works!",
+    hint: "Tango, Zheng, Rain, Court music.",
+    back: "**Piazzolla** = *Libertango* (`#58`) · **Tan Dun** = *Zheng Concerto* · **Takemitsu** = *Rain Spell* · **Yun Isang** = *Réak*.",
+    bullets: ["Each fuses distinct cultural/timbral roots with Western concert orchestration."]
   },
   {
     id: "fc_168", chapter: "ch8_modern", deck: "ppt4", slideNum: "Slide 6", type: "contrast",
@@ -1402,10 +1402,10 @@ window.FLASHCARDS = [
   },
   {
     id: "fc_170", chapter: "ch8_modern", deck: "ppt4", slideNum: "Slide 10", type: "contrast",
-    front: "Rapid Match: **Shostakovich · Villa-Lobos · Barber** → countries & works!",
-    hint: "USSR, Brazil, USA.",
-    back: "**Shostakovich** (USSR) = *Waltz No. 2* (`#57`), Sym. 10 · **Villa-Lobos** (Brazil) = *Bachianas Brasileiras No. 5* · **Barber** (USA) = *Adagio for Strings* (*Platoon*).",
-    bullets: ["Three mid-20th-century composers grouped together on one slide."]
+    front: "Rapid Match: **Shostakovich · Villa-Lobos · Barber** → flagship works!",
+    hint: "Cabaret waltz, Bach + folk soprano, Platoon strings.",
+    back: "**Shostakovich** = *Waltz No. 2* (`#57`), Sym. 10 · **Villa-Lobos** = *Bachianas Brasileiras No. 5* · **Barber** = *Adagio for Strings* (*Platoon*).",
+    bullets: ["Three distinct mid-20th-century voices balancing tradition and modern expression."]
   },
   {
     id: "fc_171", chapter: "ch8_modern", deck: "ppt4", slideNum: "Slide 8", type: "contrast",

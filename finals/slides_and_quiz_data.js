@@ -141,15 +141,15 @@ window.THEORY_QUESTIONS = [
     "era": "Romantic",
     "chapter": "ch1_foundations",
     "slideRef": "PPT 3 · Slide 1",
-    "q": "Which approximate date range defines the Romantic period in Western music history?",
+    "q": "How did Romantic-era music shift aesthetically from the Classical period?",
     "options": [
-      "c. 1800–1910",
-      "c. 1450–1600",
-      "c. 1600–1750",
-      "c. 1750–1820"
+      "From Enlightenment balance and symmetry toward personal emotion, dramatic extremes, and poetic storytelling",
+      "From orchestral symphonies back to strictly unaccompanied Gregorian chant",
+      "From personal expression toward strict mathematical anonymity",
+      "From concert-hall listening toward court-only harpsichord dances"
     ],
     "answer": 0,
-    "exp": "The Romantic period spans roughly 1800–1910, overlapping late Beethoven and closing the Common Practice tonal era."
+    "exp": "Romanticism broke away from Classical restraint to embrace intense emotional expression, individualism, and vivid narrative."
   },
   {
     "id": 2,
@@ -351,15 +351,15 @@ window.THEORY_QUESTIONS = [
     "era": "Romantic",
     "chapter": "ch2_early_romantic",
     "slideRef": "PPT 3 · Slide 5",
-    "q": "What is Franz Schubert's nationality, lifespan, and approximate Lied output?",
+    "q": "What is Franz Schubert's defining genre and approximate compositional output?",
     "options": [
-      "France (1803–1869); about 40 Lieder",
-      "Poland (1810–1849); zero Lieder",
-      "Austria (1797–1828); over 600 Lieder",
-      "Germany (1810–1856); about 120 Lieder"
+      "Strictly 12-tone serialist string quartets",
+      "Twenty-four violin caprices and zero vocal works",
+      "Over 600 German Lieder (art songs) plus 9 symphonies, piano sonatas, and chamber music",
+      "Four grand Italian Verismo operas only"
     ],
     "answer": 2,
-    "exp": "Living only 31 years in Vienna, Schubert composed over 600 German art songs (Lieder) alongside 9 symphonies and vast chamber works."
+    "exp": "Schubert elevated the German art song (Lied) into a major expressive genre while also mastering symphonic and chamber forms."
   },
   {
     "id": 16,
@@ -696,15 +696,15 @@ window.THEORY_QUESTIONS = [
     "era": "Romantic",
     "chapter": "ch2_early_romantic",
     "slideRef": "PPT 3 · Slide 11",
-    "q": "What is Niccolò Paganini's nationality, lifespan, and primary legacy?",
+    "q": "What was Niccolò Paganini's revolutionary legacy in 19th-century music?",
     "options": [
-      "Hungary (1811–1886); inventor of the solo piano recital",
-      "Italy (1782–1840); supreme virtuoso who revolutionized violin technique",
-      "Poland (1810–1849); Poet of the Piano",
-      "Russia (1839–1881); composer of Pictures at an Exhibition"
+      "He invented the solo piano recital and the symphonic poem",
+      "He pushed violin virtuosity (pizzicato, harmonics, double stops) to extremes that inspired Romantic composers across Europe",
+      "He founded the Second Viennese School of atonality",
+      "He wrote four-part Renaissance madrigals for church choirs"
     ],
     "answer": 1,
-    "exp": "Paganini pushed violin performance to dazzling extremes (left-hand pizzicato, harmonics, double stops) that inspired generations of Romantic composers."
+    "exp": "Paganini's dazzling solo technique inspired Liszt, Chopin, Schumann, Berlioz, Brahms, and Rachmaninoff."
   },
   {
     "id": 39,
@@ -726,7 +726,7 @@ window.THEORY_QUESTIONS = [
     "era": "Romantic",
     "chapter": "ch2_early_romantic",
     "slideRef": "PPT 3 · Slide 12",
-    "q": "Which nickname and compositional constraint uniquely define Frédéric Chopin (1810–1849, Poland)?",
+    "q": "Which nickname and compositional constraint uniquely define Frédéric Chopin?",
     "options": [
       "'Master of the Symphony' — wrote 41 symphonies",
       "'Waltz King' — led Viennese ballroom orchestras",
@@ -801,7 +801,7 @@ window.THEORY_QUESTIONS = [
     "era": "Romantic",
     "chapter": "ch3_program_french",
     "slideRef": "PPT 3 · Slide 15",
-    "q": "Which Hungarian virtuoso (1811–1886) became Europe's first public piano superstar and invented the solo recital?",
+    "q": "Which piano virtuoso became Europe's first public keyboard superstar and invented the solo recital?",
     "options": [
       "Franz Liszt",
       "Felix Mendelssohn",
@@ -906,7 +906,7 @@ window.THEORY_QUESTIONS = [
     "era": "Romantic",
     "chapter": "ch3_program_french",
     "slideRef": "PPT 3 · Slide 17",
-    "q": "Which French composer (1803–1869) led Progressive Romanticism alongside Liszt and Wagner by breaking Classical symphonic formality?",
+    "q": "Which composer led Progressive Romanticism alongside Liszt and Wagner by breaking Classical symphonic formality?",
     "options": [
       "Johannes Brahms",
       "Charles Gounod",
@@ -996,7 +996,7 @@ window.THEORY_QUESTIONS = [
     "era": "Romantic",
     "chapter": "ch3_program_french",
     "slideRef": "PPT 3 · Slide 18",
-    "q": "How is Johannes Brahms (1833–1897, Germany) classified in the 19th-century aesthetic debate?",
+    "q": "How is Johannes Brahms classified in the 19th-century aesthetic debate?",
     "options": [
       "20th-century Neo-classicist living in America",
       "Conservative Romantic champion of Absolute Music and Classical forms",
@@ -1056,7 +1056,7 @@ window.THEORY_QUESTIONS = [
     "era": "Romantic",
     "chapter": "ch3_program_french",
     "slideRef": "PPT 3 · Slide 19",
-    "q": "Which two colorful programmatic works are Camille Saint-Saëns's (1835–1921, France) best-known masterpieces?",
+    "q": "Which two colorful programmatic works are Camille Saint-Saëns's best-known masterpieces?",
     "options": [
       "Symphonie fantastique and Harold in Italy",
       "The Carnival of the Animals and Danse Macabre",
@@ -1116,7 +1116,7 @@ window.THEORY_QUESTIONS = [
     "era": "Romantic",
     "chapter": "ch3_program_french",
     "slideRef": "PPT 3 · Slide 20",
-    "q": "Which French composer (1818–1893) layered his famous 'Ave Maria' melody over J. S. Bach's Prelude in C Major and wrote the opera Roméo et Juliette?",
+    "q": "Which composer layered his famous 'Ave Maria' melody over J. S. Bach's Prelude in C Major and wrote the opera Roméo et Juliette?",
     "options": [
       "Georges Bizet",
       "Charles Gounod",
@@ -1131,7 +1131,7 @@ window.THEORY_QUESTIONS = [
     "era": "Romantic",
     "chapter": "ch3_program_french",
     "slideRef": "PPT 3 · Slide 20",
-    "q": "Which Belgian-born French composer and organist (1822–1890) composed the beloved cyclic Violin Sonata in A Major?",
+    "q": "Which celebrated organist and cyclic-form champion composed the beloved Violin Sonata in A Major?",
     "options": [
       "Charles Gounod",
       "Erik Satie",
@@ -1146,7 +1146,7 @@ window.THEORY_QUESTIONS = [
     "era": "Romantic",
     "chapter": "ch3_program_french",
     "slideRef": "PPT 3 · Slide 20",
-    "q": "Which satirical French composer (1819–1880) wrote The Tales of Hoffmann and the famous Can-Can in Orpheus in the Underworld?",
+    "q": "Which satirical operetta composer wrote The Tales of Hoffmann and the famous Can-Can in Orpheus in the Underworld?",
     "options": [
       "Hector Berlioz",
       "Camille Saint-Saëns",
@@ -1326,7 +1326,7 @@ window.THEORY_QUESTIONS = [
     "era": "Opera",
     "chapter": "ch4_opera",
     "slideRef": "PPT 3 · Slide 24",
-    "q": "Which four landmark operas represent Giuseppe Verdi (1813–1901), the titan of Italian dramatic opera?",
+    "q": "Which four landmark operas represent Giuseppe Verdi, the titan of Italian dramatic opera?",
     "options": [
       "Carmen, Faust, Roméo et Juliette, and Orpheus",
       "La Bohème, Madama Butterfly, Turandot, and Gianni Schicchi",
@@ -1491,11 +1491,11 @@ window.THEORY_QUESTIONS = [
     "era": "Nationalism",
     "chapter": "ch5_nationalism",
     "slideRef": "PPT 3 · Slide 26",
-    "q": "Which two composers represent 19th-century Czech Nationalism?",
+    "q": "Which two composers are paired as pillars of Czech Nationalism?",
     "options": [
       "Edvard Grieg and Jean Sibelius",
       "Mikhail Glinka and Modest Mussorgsky",
-      "Antonín Dvořák (1841–1904) and Bedřich Smetana (1824–1884)",
+      "Antonín Dvořák and Bedřich Smetana",
       "Edward Elgar and Gustav Holst"
     ],
     "answer": 2,
@@ -1551,15 +1551,15 @@ window.THEORY_QUESTIONS = [
     "era": "Nationalism",
     "chapter": "ch5_nationalism",
     "slideRef": "PPT 3 · Slide 27",
-    "q": "Which pairing correctly matches the two Nordic Nationalist composers to their homelands?",
+    "q": "Which pairing correctly matches the two Nordic Nationalist masters to their signature works?",
     "options": [
-      "Edvard Grieg = Finland; Jean Sibelius = Sweden",
-      "Edvard Grieg = Poland; Jean Sibelius = Norway",
-      "Edvard Grieg = Norway; Jean Sibelius = Finland",
-      "Edvard Grieg = Czechia; Jean Sibelius = Russia"
+      "Edvard Grieg = Finlandia; Jean Sibelius = Peer Gynt",
+      "Edvard Grieg = Pictures at an Exhibition; Jean Sibelius = The Moldau",
+      "Edvard Grieg = Peer Gynt & Piano Concerto in A minor; Jean Sibelius = Finlandia & Violin Concerto in D minor",
+      "Edvard Grieg = Boléro; Jean Sibelius = Romeo and Juliet"
     ],
     "answer": 2,
-    "exp": "Grieg drew on Norwegian folk life (Peer Gynt), while Sibelius championed Finnish national identity (Finlandia)."
+    "exp": "Grieg drew on Norwegian folklore (Peer Gynt), while Sibelius voiced Finnish national pride (Finlandia) and brooding symphonic power."
   },
   {
     "id": 96,
@@ -1628,10 +1628,10 @@ window.THEORY_QUESTIONS = [
     "slideRef": "PPT 3 · Slide 28",
     "q": "Who is honored as the 'Founder of the Russian School' of classical music?",
     "options": [
-      "Dmitri Shostakovich (1906–1975)",
-      "Pyotr Ilyich Tchaikovsky (1840–1893)",
-      "Sergei Rachmaninoff (1873–1943)",
-      "Mikhail Glinka (1804–1857)"
+      "Dmitri Shostakovich",
+      "Pyotr Ilyich Tchaikovsky",
+      "Sergei Rachmaninoff",
+      "Mikhail Glinka"
     ],
     "answer": 3,
     "exp": "Glinka preceded 'The Five' by grounding Russian opera and orchestral works in authentic native folk melody."
@@ -1836,7 +1836,7 @@ window.THEORY_QUESTIONS = [
     "era": "Nationalism",
     "chapter": "ch5_nationalism",
     "slideRef": "PPT 3 · Slide 31",
-    "q": "Why is Sergei Rachmaninoff (1873–1943, Russia) often called the 'Last Romantic Titan'?",
+    "q": "Why is Sergei Rachmaninoff often called the 'Last Romantic Titan'?",
     "options": [
       "He abandoned tonality in 1908 for 12-tone serialism",
       "He carried lush, sweeping tonal Romanticism and grand piano virtuosity deep into the 20th century",
@@ -1911,7 +1911,7 @@ window.THEORY_QUESTIONS = [
     "era": "LateRomantic",
     "chapter": "ch6_late_romantic",
     "slideRef": "PPT 3 · Slide 32",
-    "q": "Which three core concepts define Richard Wagner's (1813–1883, Germany) revolutionary stage aesthetic?",
+    "q": "Which three core concepts define Richard Wagner's revolutionary stage aesthetic?",
     "options": [
       "Bel Canto, opera buffa, and da capo aria",
       "Absolute music, strict sonata form, and salon intimacy",
@@ -1986,12 +1986,12 @@ window.THEORY_QUESTIONS = [
     "era": "LateRomantic",
     "chapter": "ch6_late_romantic",
     "slideRef": "PPT 3 · Slide 32",
-    "q": "Which Austrian Late-Romantic symphonist—famed for monumental cathedral-like symphonies including No. 7—is paired with Wagner?",
+    "q": "Which Late-Romantic symphonist—famed for monumental cathedral-like symphonies including No. 7—is paired with Wagner?",
     "options": [
-      "Antonín Dvořák (1841–1904)",
-      "Franz Schubert (1797–1828)",
-      "Johann Strauss Jr. (1825–1899)",
-      "Anton Bruckner (1824–1896)"
+      "Antonín Dvořák",
+      "Franz Schubert",
+      "Johann Strauss Jr.",
+      "Anton Bruckner"
     ],
     "answer": 3,
     "exp": "Bruckner was a devout organist and Wagner admirer whose vast symphonies feature glowing brass chorales."
@@ -2001,7 +2001,7 @@ window.THEORY_QUESTIONS = [
     "era": "LateRomantic",
     "chapter": "ch6_late_romantic",
     "slideRef": "PPT 3 · Slide 33",
-    "q": "Which Austrian Late-Romantic master (1860–1911) declared that a symphony must 'be like the world; it must embrace everything'?",
+    "q": "Which Late-Romantic master declared that a symphony must 'be like the world; it must embrace everything'?",
     "options": [
       "Gustav Mahler",
       "Johannes Brahms",
@@ -2061,15 +2061,15 @@ window.THEORY_QUESTIONS = [
     "era": "LateRomantic",
     "chapter": "ch6_late_romantic",
     "slideRef": "PPT 3 · Slide 34",
-    "q": "Which statement accurately distinguishes the three composers named 'Strauss'?",
+    "q": "Which statement accurately distinguishes the three composers named 'Strauss' by family relation and main genre?",
     "options": [
-      "Richard Strauss (Germany) wrote tone poems/operas and was NOT related to Johann Strauss Sr. & Jr. (Austria, father & son waltz/march masters)",
-      "Johann Strauss Sr. wrote Also Sprach Zarathustra in Berlin",
-      "All three were Austrian brothers writing Italian operas",
+      "Richard Strauss wrote tone poems/operas and was NOT related to Johann Strauss Sr. & Jr. (father & son waltz/march masters)",
+      "Johann Strauss Sr. wrote Also Sprach Zarathustra",
+      "All three were brothers who wrote Italian Verismo operas",
       "Richard Strauss was Johann Jr.'s son and wrote the Radetzky March"
     ],
     "answer": 0,
-    "exp": "A classic exam trap: German Richard Strauss is unrelated to Vienna's famous Strauss dynasty."
+    "exp": "A classic exam trap: Richard Strauss is unrelated to the famous waltz-and-march Strauss father and son."
   },
   {
     "id": 130,
@@ -2346,7 +2346,7 @@ window.THEORY_QUESTIONS = [
     "era": "Impressionism",
     "chapter": "ch7_impressionism",
     "slideRef": "PPT 4 · Slide 3",
-    "q": "Which four works represent Maurice Ravel (1875–1937, France)?",
+    "q": "Which four works represent Maurice Ravel?",
     "options": [
       "Pierrot Lunaire, Atmosphères, and 4'33''",
       "Clair de lune, La Mer, Arabesque No. 1, and Faun",
@@ -2421,7 +2421,7 @@ window.THEORY_QUESTIONS = [
     "era": "Impressionism",
     "chapter": "ch7_impressionism",
     "slideRef": "PPT 4 · Slide 4",
-    "q": "Which eccentric French composer (1866–1925) wrote Gymnopédie No. 1, Gnossienne No. 1, and Je te veux?",
+    "q": "Which eccentric composer wrote Gymnopédie No. 1, Gnossienne No. 1, and Je te veux?",
     "options": [
       "Erik Satie",
       "Maurice Ravel",
@@ -2511,15 +2511,15 @@ window.THEORY_QUESTIONS = [
     "era": "Modern",
     "chapter": "ch8_modern",
     "slideRef": "PPT 4 · Slide 5",
-    "q": "Where did Arnold Schoenberg live across his life (1874–1951)?",
+    "q": "How does the Second Viennese School contrast with the First Viennese School?",
     "options": [
-      "Japan and Germany",
-      "Russia and Argentina",
-      "Austria and the United States",
-      "Poland and France"
+      "Both rejected harmony and used silent chance scores",
+      "1st focused on opera buffa; 2nd focused on Viennese waltzes",
+      "1st (Haydn, Mozart, Beethoven) perfected tonal Classical forms; 2nd (Schoenberg, Berg, Webern) pioneered atonality and 12-tone serialism",
+      "1st wrote only electronic music; 2nd wrote only Gregorian chant"
     ],
     "answer": 2,
-    "exp": "After fleeing Nazi Europe, Schoenberg emigrated to the USA and taught in Los Angeles."
+    "exp": "Roughly a century apart, both schools reshaped Western musical structure from Vienna."
   },
   {
     "id": 160,
@@ -2601,7 +2601,7 @@ window.THEORY_QUESTIONS = [
     "era": "Modern",
     "chapter": "ch8_modern",
     "slideRef": "PPT 4 · Slide 7",
-    "q": "Which Hungarian composer (1881–1945) fused Primitivism and Nationalism through pioneering ethnomusicology?",
+    "q": "Which composer fused Primitivism and Nationalism through pioneering ethnomusicology and folk-song collection?",
     "options": [
       "Béla Bartók",
       "Igor Stravinsky",
@@ -2646,7 +2646,7 @@ window.THEORY_QUESTIONS = [
     "era": "Modern",
     "chapter": "ch8_modern",
     "slideRef": "PPT 4 · Slide 8",
-    "q": "Which American composer (1898–1937) fused Jazz and Classical music across both concert halls and opera?",
+    "q": "Which composer fused Jazz and Classical music across both concert halls and opera?",
     "options": [
       "Astor Piazzolla",
       "John Cage",
@@ -2736,7 +2736,7 @@ window.THEORY_QUESTIONS = [
     "era": "Modern",
     "chapter": "ch8_modern",
     "slideRef": "PPT 4 · Slide 9",
-    "q": "Which Hungarian avant-garde composer (1923–2006) is linked to 'Acoustic' sound-clouds and Minimalism via Atmosphères and Musica Ricercata?",
+    "q": "Which avant-garde composer is linked to 'Acoustic' sound-clouds and Minimalism via Atmosphères and Musica Ricercata?",
     "options": [
       "Béla Bartók",
       "György Ligeti",
@@ -2766,15 +2766,15 @@ window.THEORY_QUESTIONS = [
     "era": "Modern",
     "chapter": "ch8_modern",
     "slideRef": "PPT 4 · Slide 10",
-    "q": "Which trio correctly matches three mid-20th-century composers to their countries and flagship works?",
+    "q": "Which trio correctly matches Shostakovich, Villa-Lobos, and Barber to their flagship works?",
     "options": [
-      "Shostakovich (Germany); Villa-Lobos (Japan); Barber (Argentina)",
-      "Shostakovich (Brazil); Villa-Lobos (USA); Barber (USSR)",
-      "Shostakovich (Poland); Villa-Lobos (Korea); Barber (China)",
-      "Shostakovich (USSR) — Waltz No. 2; Villa-Lobos (Brazil) — Bachianas Brasileiras No. 5; Barber (USA) — Adagio for Strings"
+      "Shostakovich = Libertango; Villa-Lobos = Rain Spell; Barber = Réak",
+      "Shostakovich = Adagio for Strings; Villa-Lobos = Waltz No. 2; Barber = Bachianas Brasileiras No. 5",
+      "Shostakovich = Rhapsody in Blue; Villa-Lobos = 4'33''; Barber = Atmosphères",
+      "Shostakovich = Waltz No. 2; Villa-Lobos = Bachianas Brasileiras No. 5; Barber = Adagio for Strings"
     ],
     "answer": 3,
-    "exp": "Memorizing these three nationalities alongside their signature works covers the entire mid-20th-century survey."
+    "exp": "Memorizing each composer alongside his signature work covers the core mid-20th-century repertoire."
   },
   {
     "id": 177,
@@ -2841,7 +2841,7 @@ window.THEORY_QUESTIONS = [
     "era": "Modern",
     "chapter": "ch8_modern",
     "slideRef": "PPT 4 · Slide 11",
-    "q": "Which Argentine composer (1921–1992) created 'Nuevo Tango'—heard in Libertango—featuring the bandoneón?",
+    "q": "Which composer created 'Nuevo Tango'—heard in Libertango—featuring the bandoneón?",
     "options": [
       "Astor Piazzolla",
       "Manuel de Falla",
@@ -2856,15 +2856,15 @@ window.THEORY_QUESTIONS = [
     "era": "Modern",
     "chapter": "ch8_modern",
     "slideRef": "PPT 4 · Slide 11",
-    "q": "Which pairing correctly matches all three East Asian contemporary masters to their exact nationalities?",
+    "q": "What shared artistic goal unites Tan Dun, Takemitsu Tōru, and Yun Isang in contemporary concert music?",
     "options": [
-      "Tan Dun = Korea; Takemitsu Tōru = China; Yun Isang = Japan",
-      "Tan Dun = China; Takemitsu Tōru = Japan; Yun Isang = Korea",
-      "Tan Dun = Japan; Takemitsu Tōru = Korea; Yun Isang = China",
-      "All three emigrated from Hungary"
+      "Writing exclusively comic Viennese operettas",
+      "Bridging traditional East Asian timbres and aesthetics with Western orchestral techniques",
+      "Reviving strict 17th-century harpsichord dance suites without modernization",
+      "Replacing all orchestral instruments with solo electric guitar"
     ],
     "answer": 1,
-    "exp": "Their works bridge ancient East Asian timbres and aesthetics with Western orchestral techniques."
+    "exp": "Each master fuses distinct East Asian timbral traditions (zheng, expressive silence, court aak gestures) with Western symphonic writing."
   },
   {
     "id": 183,
