@@ -4,6 +4,8 @@
   const TRAPS = window.TRAP_GROUPS || [];
   const SLIDES = window.FULL_SLIDE_DECKS || { ppt3: [], ppt4: [] };
   const THEORY_QS = window.THEORY_QUESTIONS || [];
+  const CHAPTERS = window.STUDY_CHAPTERS || [];
+  const FLASHCARDS = window.FLASHCARDS || [];
   const ico = (name, size, cls) => (window.icon ? window.icon(name, size, cls) : "");
 
   const LOCAL_AUDIO_IDS = new Set([]);
@@ -64,7 +66,9 @@
     listeningTotal: 0,
     theoryCorrect: 0,
     theoryTotal: 0,
-    missedTheoryIds: []
+    missedTheoryIds: [],
+    conqueredTheoryIds: [],
+    flashcardStatus: {}
   };
 
   function loadState() {
@@ -73,6 +77,9 @@
       if (saved) {
         const parsed = JSON.parse(saved);
         state = Object.assign(state, parsed);
+        if (!Array.isArray(state.missedTheoryIds)) state.missedTheoryIds = [];
+        if (!Array.isArray(state.conqueredTheoryIds)) state.conqueredTheoryIds = [];
+        if (!state.flashcardStatus || typeof state.flashcardStatus !== "object") state.flashcardStatus = {};
       }
     } catch (e) {}
   }
@@ -1662,26 +1669,510 @@
   }
 
   // =========================================================================
-  // TAB 5: 40-QUESTION MOCK FINAL EXAM & THEORY DRILL
+  // TAB 4: ACTIVE-RECALL FLASHCARD STUDIO & QUICK FACTS
+  // =========================================================================
+  let studySubMode = "flashcards"; // "flashcards" | "quickfacts" | "visuals"
+  let fcChapter = "all";
+  let fcSlide = "all";
+  let fcType = "all";
+  let fcStatus = "due";
+  let fcQueue = [];
+  let fcIdx = 0;
+  let fcFlipped = false;
+  let fcHintShown = false;
+
+  function shuffleArr(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function chapterLabel(key) {
+    const ch = CHAPTERS.find((c) => c.key === key);
+    return ch ? ch.label : key;
+  }
+
+  function chapterShortName(key) {
+    const ch = CHAPTERS.find((c) => c.key === key);
+    return ch ? ch.shortName : key;
+  }
+
+  function setStudySubMode(mode) {
+    studySubMode = mode;
+    document.querySelectorAll(".study-mode-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.submode === mode);
+    });
+    const fcPane = document.getElementById("study-flashcards-pane");
+    const qfPane = document.getElementById("study-quickfacts-pane");
+    const visPane = document.getElementById("study-visuals-pane");
+    if (fcPane) fcPane.classList.toggle("active", mode === "flashcards");
+    if (qfPane) qfPane.classList.toggle("active", mode === "quickfacts");
+    if (visPane) visPane.classList.toggle("active", mode === "visuals");
+    if (mode === "quickfacts") renderQuickFacts();
+  }
+
+  function updateFlashcardOverallProgress() {
+    const el = document.getElementById("fc-overall-progress");
+    if (!el) return;
+    const known = FLASHCARDS.filter((c) => state.flashcardStatus[c.id] === "known").length;
+    el.textContent = `${known} / ${FLASHCARDS.length} Known`;
+  }
+
+  function renderFlashcardChapterGrid() {
+    const grid = document.getElementById("fc-chapter-grid");
+    if (!grid) return;
+    updateFlashcardOverallProgress();
+
+    const totalKnown = FLASHCARDS.filter((c) => state.flashcardStatus[c.id] === "known").length;
+    const totalPct = FLASHCARDS.length ? Math.round((totalKnown / FLASHCARDS.length) * 100) : 0;
+
+    const allCard = `
+      <button type="button" class="chapter-card ${fcChapter === "all" ? "active" : ""}" onclick="window.selectFlashcardChapter('all')">
+        <div class="chapter-card-top">
+          <span class="chapter-card-name">All Chapters</span>
+          <span class="chapter-card-stat">${totalKnown}/${FLASHCARDS.length}</span>
+        </div>
+        <div class="chapter-card-range">PPT 3 &amp; PPT 4 · 47 Slides</div>
+        <div class="chapter-mini-bar"><div class="chapter-mini-fill" style="width:${totalPct}%;"></div></div>
+      </button>
+    `;
+
+    const chapterCards = CHAPTERS.map((ch) => {
+      const chCards = FLASHCARDS.filter((c) => c.chapter === ch.key);
+      const known = chCards.filter((c) => state.flashcardStatus[c.id] === "known").length;
+      const pct = chCards.length ? Math.round((known / chCards.length) * 100) : 0;
+      return `
+        <button type="button" class="chapter-card ${fcChapter === ch.key ? "active" : ""}" onclick="window.selectFlashcardChapter('${ch.key}')">
+          <div class="chapter-card-top">
+            <span class="chapter-card-name">${escHtml(ch.shortName)}</span>
+            <span class="chapter-card-stat">${known}/${chCards.length}</span>
+          </div>
+          <div class="chapter-card-range">${escHtml(ch.range)}</div>
+          <div class="chapter-mini-bar"><div class="chapter-mini-fill" style="width:${pct}%;"></div></div>
+        </button>
+      `;
+    }).join("");
+
+    grid.innerHTML = allCard + chapterCards;
+  }
+
+  function populateFlashcardSlideOptions() {
+    const sel = document.getElementById("fc-slide-filter");
+    if (!sel) return;
+    const scoped = fcChapter === "all" ? FLASHCARDS : FLASHCARDS.filter((c) => c.chapter === fcChapter);
+    const seen = new Set();
+    const slideOpts = [];
+    scoped.forEach((c) => {
+      const key = `${c.deck}|${c.slideNum}`;
+      if (!seen.has(key)) {
+        seen.add(key);
+        const deckLabel = c.deck === "ppt4" ? "PPT 4" : "PPT 3";
+        slideOpts.push({ key, label: `${deckLabel} · ${c.slideNum}` });
+      }
+    });
+    sel.innerHTML = `<option value="all">All Slides (${slideOpts.length})</option>` +
+      slideOpts.map((o) => `<option value="${escHtml(o.key)}">${escHtml(o.label)}</option>`).join("");
+    if (fcSlide !== "all" && !seen.has(fcSlide)) fcSlide = "all";
+    sel.value = fcSlide;
+  }
+
+  function buildFlashcardQueue(doShuffle = false) {
+    let items = FLASHCARDS.filter((c) => {
+      if (fcChapter !== "all" && c.chapter !== fcChapter) return false;
+      if (fcSlide !== "all" && `${c.deck}|${c.slideNum}` !== fcSlide) return false;
+      if (fcType !== "all" && c.type !== fcType) return false;
+      const st = state.flashcardStatus[c.id] || "unseen";
+      if (fcStatus === "due" && st === "known") return false;
+      if (fcStatus === "review" && st !== "again" && st !== "hard") return false;
+      if (fcStatus === "known" && st !== "known") return false;
+      return true;
+    });
+    if (doShuffle) items = shuffleArr(items);
+    fcQueue = items;
+    fcIdx = 0;
+    fcFlipped = false;
+    fcHintShown = false;
+    renderFlashcardChapterGrid();
+    renderFlashcardStage();
+  }
+
+  window.selectFlashcardChapter = function (key) {
+    fcChapter = key;
+    fcSlide = "all";
+    const chSel = document.getElementById("fc-chapter-filter");
+    if (chSel) chSel.value = key;
+    populateFlashcardSlideOptions();
+    buildFlashcardQueue(false);
+  };
+
+  window.flipFlashcard = function () {
+    if (!fcQueue.length) return;
+    fcFlipped = !fcFlipped;
+    renderFlashcardStage();
+  };
+
+  window.toggleFlashcardHint = function (ev) {
+    if (ev) ev.stopPropagation();
+    fcHintShown = !fcHintShown;
+    renderFlashcardStage();
+  };
+
+  window.stepFlashcard = function (delta) {
+    if (!fcQueue.length) return;
+    fcIdx = Math.max(0, Math.min(fcQueue.length - 1, fcIdx + delta));
+    fcFlipped = false;
+    fcHintShown = false;
+    renderFlashcardStage();
+  };
+
+  window.gradeFlashcard = function (grade) {
+    const card = fcQueue[fcIdx];
+    if (!card) return;
+    state.flashcardStatus[card.id] = grade;
+    saveState();
+
+    if (grade === "again") {
+      // Remove from current slot and re-insert 3 cards ahead so user retries it in this session
+      fcQueue.splice(fcIdx, 1);
+      const insertAt = Math.min(fcQueue.length, fcIdx + 3);
+      fcQueue.splice(insertAt, 0, card);
+    } else if (fcStatus === "due" && grade === "known") {
+      fcQueue.splice(fcIdx, 1);
+    } else if (fcStatus === "review" && grade === "known") {
+      fcQueue.splice(fcIdx, 1);
+    } else {
+      fcIdx++;
+    }
+
+    if (fcIdx >= fcQueue.length) fcIdx = Math.max(0, fcQueue.length - 1);
+    fcFlipped = false;
+    fcHintShown = false;
+    renderFlashcardChapterGrid();
+    renderFlashcardStage();
+  };
+
+  function renderFlashcardStage() {
+    const stage = document.getElementById("fc-stage");
+    if (!stage) return;
+
+    if (!fcQueue.length) {
+      const msg = fcStatus === "due"
+        ? "All cards in this filter are marked Known!"
+        : fcStatus === "review"
+          ? "No cards currently flagged as Again or Hard in this filter."
+          : "No flashcards match the current filters.";
+      stage.innerHTML = `
+        <div class="quiz-card" style="text-align:center;padding:38px 24px;">
+          <div style="color:var(--green);margin-bottom:10px;">${ico("check-circle", 34)}</div>
+          <h3 style="font-family:var(--font-serif);font-size:20px;margin-bottom:8px;">${escHtml(msg)}</h3>
+          <p style="font-size:13px;color:var(--text-muted);margin-bottom:18px;">Switch the queue to "All Cards" to review again or pick another chapter above.</p>
+          <div class="btn-row" style="justify-content:center;">
+            <button class="btn btn-primary btn-pill" onclick="document.getElementById('fc-status-filter').value='all'; document.getElementById('fc-status-filter').dispatchEvent(new Event('change'));">Show All Cards in Filter</button>
+            <button class="btn btn-pill" onclick="window.selectFlashcardChapter('all')">All Chapters</button>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    const card = fcQueue[fcIdx];
+    const st = state.flashcardStatus[card.id] || "unseen";
+    const deckLabel = card.deck === "ppt4" ? "PPT 4" : "PPT 3";
+    const typeLabel = card.type === "composer" ? "Composer"
+      : card.type === "term" ? "Term / -ism"
+      : card.type === "work" ? "Work / Cue"
+      : "Contrast / Trap";
+    const statusBadge = st === "known"
+      ? `<span class="fc-status-pill fc-status-known">Known</span>`
+      : st === "hard"
+        ? `<span class="fc-status-pill fc-status-hard">Hard</span>`
+        : st === "again"
+          ? `<span class="fc-status-pill fc-status-again">Again</span>`
+          : "";
+    const pct = fcQueue.length ? Math.round(((fcIdx + 1) / fcQueue.length) * 100) : 0;
+
+    const audioBtnHtml = card.trackId
+      ? `<button type="button" class="btn btn-sm btn-pill btn-primary" onclick="event.stopPropagation(); window.toggleTrackPlay(${card.trackId}, 'cue', false);">${ico("play", 12)} Play Track #${card.trackId}</button>`
+      : "";
+
+    const hintBtnHtml = card.hint && !fcFlipped
+      ? `<button type="button" class="btn btn-sm btn-pill" onclick="window.toggleFlashcardHint(event)">${ico("lightbulb", 13)} ${fcHintShown ? "Hide Hint" : "Hint (H)"}</button>`
+      : "";
+
+    const hintBoxHtml = card.hint && fcHintShown && !fcFlipped
+      ? `<div class="flashcard-hint-box">${ico("lightbulb", 14)} <span>${formatRichText(card.hint)}</span></div>`
+      : "";
+
+    const bulletsHtml = (card.bullets && card.bullets.length)
+      ? `<ul class="flashcard-bullets">${card.bullets.map((b) => `<li>${formatRichText(b)}</li>`).join("")}</ul>`
+      : "";
+
+    const answerHtml = fcFlipped
+      ? `<div class="flashcard-answer" onclick="event.stopPropagation();">
+           <div class="flashcard-answer-label">Answer</div>
+           <div class="flashcard-answer-main">${formatRichText(card.back)}</div>
+           ${bulletsHtml}
+         </div>`
+      : `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+           <span class="fc-flip-hint">Click card or press <span class="kbd">Space</span> to reveal answer</span>
+         </div>`;
+
+    const bottomActions = fcFlipped
+      ? `<div class="flashcard-grade-bar">
+           <button type="button" class="btn btn-red btn-pill fc-grade-btn" onclick="window.gradeFlashcard('again')">${ico("rotate-ccw", 13)} Again <span class="kbd">1</span></button>
+           <button type="button" class="btn btn-gold btn-pill fc-grade-btn" onclick="window.gradeFlashcard('hard')">${ico("alert-circle", 13)} Hard <span class="kbd">2</span></button>
+           <button type="button" class="btn btn-green btn-pill fc-grade-btn" onclick="window.gradeFlashcard('known')">${ico("check", 13)} Got It <span class="kbd">3</span></button>
+         </div>`
+      : `<div class="flashcard-grade-bar">
+           <button type="button" class="btn btn-primary btn-pill fc-grade-btn" onclick="window.flipFlashcard()">${ico("eye", 14)} Show Answer <span class="kbd">Space</span></button>
+         </div>`;
+
+    stage.innerHTML = `
+      <div class="exam-progress-track" style="margin-bottom:10px;"><div class="exam-progress-fill" style="width:${pct}%;"></div></div>
+      <div class="flashcard-topbar">
+        <span class="track-num">Card ${fcIdx + 1} of ${fcQueue.length} · ${escHtml(chapterShortName(card.chapter))}</span>
+        <span class="fc-flip-hint">Keys: <span class="kbd">Space</span> flip · <span class="kbd">H</span> hint · <span class="kbd">1</span>–<span class="kbd">3</span> grade · <span class="kbd">←</span>/<span class="kbd">→</span> nav</span>
+      </div>
+
+      <div class="flashcard-card ${fcFlipped ? "is-flipped" : ""}" onclick="if (!${fcFlipped}) window.flipFlashcard();" role="button" tabindex="0">
+        <div>
+          <div class="flashcard-badges" style="margin-bottom:14px;">
+            <span class="track-num">${escHtml(deckLabel)} · ${escHtml(card.slideNum)}</span>
+            <span class="fc-type-badge fc-type-${escHtml(card.type)}">${escHtml(typeLabel)}</span>
+            ${statusBadge}
+          </div>
+          <div class="flashcard-front-text">${formatRichText(card.front)}</div>
+          <div class="btn-row" style="margin-top:12px;">
+            ${audioBtnHtml}
+            ${hintBtnHtml}
+          </div>
+        </div>
+        ${hintBoxHtml}
+        ${answerHtml}
+      </div>
+
+      <div class="flashcard-footer-actions">
+        <button type="button" class="btn btn-sm btn-pill" onclick="window.stepFlashcard(-1)" ${fcIdx <= 0 ? "disabled" : ""}>${ico("chevron-left", 14)} Prev</button>
+        ${bottomActions}
+        <button type="button" class="btn btn-sm btn-pill" onclick="window.stepFlashcard(1)" ${fcIdx >= fcQueue.length - 1 ? "disabled" : ""}>Next ${ico("chevron-right", 14)}</button>
+      </div>
+    `;
+  }
+
+  function renderQuickFacts() {
+    const container = document.getElementById("quickfacts-container");
+    const countLabel = document.getElementById("qf-count-label");
+    if (!container) return;
+
+    const chVal = (document.getElementById("qf-chapter-filter") || {}).value || "all";
+    const searchVal = ((document.getElementById("qf-search") || {}).value || "").toLowerCase();
+
+    let rows = [];
+    CHAPTERS.forEach((ch) => {
+      if (chVal !== "all" && ch.key !== chVal) return;
+      ch.slideMatches.forEach((sm) => {
+        const deckArr = SLIDES[sm.deck] || [];
+        const slideObj = deckArr.find((s) => s.slideNum === sm.slideNum);
+        if (!slideObj) return;
+        const deckLabel = sm.deck === "ppt4" ? "PPT 4" : "PPT 3";
+        const facts = (slideObj.concepts || []).map((c) => `**${c.term}**: ${c.detail}`);
+        const takes = (slideObj.examTakeaways || []);
+        const hay = `${ch.label} ${slideObj.title} ${facts.join(" ")} ${takes.join(" ")} ${slideObj.rawCues || ""}`.toLowerCase();
+        if (searchVal && !hay.includes(searchVal)) return;
+        rows.push({ ch, deckLabel, slideObj, facts, takes });
+      });
+    });
+
+    if (countLabel) countLabel.textContent = `${rows.length} fact sheet${rows.length === 1 ? "" : "s"}`;
+    if (!rows.length) {
+      container.innerHTML = `<div class="slide-empty-state" style="grid-column:1/-1;">No quick facts match your filter.</div>`;
+      return;
+    }
+
+    container.innerHTML = rows.map(({ ch, deckLabel, slideObj, facts, takes }) => {
+      const listItems = facts.map((f) => `<li>${formatRichText(f)}</li>`).join("");
+      const takeHtml = takes.length
+        ? `<div class="slide-trivia" style="margin-top:auto;padding:9px 11px;font-size:12px;"><strong>Exam Focus:</strong> ${formatRichText(takes[0])}</div>`
+        : "";
+      return `
+        <div class="quickfact-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+            <span class="track-num">${escHtml(deckLabel)} · ${escHtml(slideObj.slideNum)}</span>
+            <span class="era-badge era-${ch.era}" style="font-size:9.5px;padding:2px 7px;">${escHtml(ch.shortName)}</span>
+          </div>
+          <div class="quickfact-title">${escHtml(slideObj.title.replace(/^Course Cover — /, ""))}</div>
+          ${listItems ? `<ul class="quickfact-list">${listItems}</ul>` : ""}
+          ${takeHtml}
+        </div>
+      `;
+    }).join("");
+  }
+
+  function initFlashcardStudio() {
+    document.querySelectorAll(".study-mode-btn").forEach((btn) => {
+      btn.addEventListener("click", () => setStudySubMode(btn.dataset.submode));
+    });
+
+    const fcChSel = document.getElementById("fc-chapter-filter");
+    const qfChSel = document.getElementById("qf-chapter-filter");
+    const optsHtml = `<option value="all">All Chapters (8)</option>` +
+      CHAPTERS.map((ch) => `<option value="${ch.key}">${escHtml(ch.label)}</option>`).join("");
+    if (fcChSel) {
+      fcChSel.innerHTML = optsHtml;
+      fcChSel.addEventListener("change", () => {
+        fcChapter = fcChSel.value;
+        fcSlide = "all";
+        populateFlashcardSlideOptions();
+        buildFlashcardQueue(false);
+      });
+    }
+    if (qfChSel) {
+      qfChSel.innerHTML = optsHtml;
+      qfChSel.addEventListener("change", renderQuickFacts);
+    }
+    const qfSearch = document.getElementById("qf-search");
+    if (qfSearch) qfSearch.addEventListener("input", renderQuickFacts);
+
+    const slideSel = document.getElementById("fc-slide-filter");
+    if (slideSel) {
+      slideSel.addEventListener("change", () => {
+        fcSlide = slideSel.value;
+        buildFlashcardQueue(false);
+      });
+    }
+    const typeSel = document.getElementById("fc-type-filter");
+    if (typeSel) {
+      typeSel.addEventListener("change", () => {
+        fcType = typeSel.value;
+        buildFlashcardQueue(false);
+      });
+    }
+    const statusSel = document.getElementById("fc-status-filter");
+    if (statusSel) {
+      statusSel.addEventListener("change", () => {
+        fcStatus = statusSel.value;
+        buildFlashcardQueue(false);
+      });
+    }
+
+    const shufBtn = document.getElementById("btn-fc-shuffle");
+    if (shufBtn) shufBtn.addEventListener("click", () => buildFlashcardQueue(true));
+
+    const resetBtn = document.getElementById("btn-fc-reset");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        const scoped = fcChapter === "all" ? FLASHCARDS : FLASHCARDS.filter((c) => c.chapter === fcChapter);
+        scoped.forEach((c) => { delete state.flashcardStatus[c.id]; });
+        saveState();
+        buildFlashcardQueue(false);
+      });
+    }
+
+    populateFlashcardSlideOptions();
+    buildFlashcardQueue(false);
+  }
+
+  // =========================================================================
+  // TAB 5: 184-QUESTION COMPREHENSIVE MOCK FINAL EXAM & CHAPTER DRILLS
   // =========================================================================
   let examSession = null;
 
-  function buildExamSession(mode) {
-    function shuffle(arr) {
-      const a = arr.slice();
-      for (let i = a.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [a[i], a[j]] = [a[j], a[i]];
-      }
-      return a;
+  function pickSmartTheoryQuestions(count, chapterFilter = null) {
+    const pool = chapterFilter
+      ? THEORY_QS.filter((q) => q.chapter === chapterFilter)
+      : THEORY_QS.slice();
+    const missedSet = new Set(state.missedTheoryIds);
+    const conqueredSet = new Set(state.conqueredTheoryIds);
+
+    // Prioritize: 1) missed, 2) unseen, 3) already conquered
+    const missed = shuffleArr(pool.filter((q) => missedSet.has(q.id)));
+    const unseen = shuffleArr(pool.filter((q) => !missedSet.has(q.id) && !conqueredSet.has(q.id)));
+    const conquered = shuffleArr(pool.filter((q) => !missedSet.has(q.id) && conqueredSet.has(q.id)));
+
+    if (!chapterFilter && count === 25 && CHAPTERS.length) {
+      // Stratified sampling across all 8 chapters so mock exams cover the full syllabus
+      const picked = [];
+      const used = new Set();
+      CHAPTERS.forEach((ch) => {
+        const chPool = [...missed, ...unseen, ...conquered].filter((q) => q.chapter === ch.key && !used.has(q.id));
+        const quota = Math.min(2, chPool.length);
+        chPool.slice(0, quota).forEach((q) => { picked.push(q); used.add(q.id); });
+      });
+      const rest = [...missed, ...unseen, ...conquered].filter((q) => !used.has(q.id));
+      picked.push(...rest.slice(0, Math.max(0, count - picked.length)));
+      return shuffleArr(picked.slice(0, count));
     }
 
-    if (mode === "theory25" || mode === "theoryAll" || mode === "theoryMissed") {
-      let pool = THEORY_QS.slice();
-      if (mode === "theoryMissed" && state.missedTheoryIds.length > 0) {
-        pool = THEORY_QS.filter((q) => state.missedTheoryIds.includes(q.id));
+    return shuffleArr([...missed, ...unseen, ...conquered].slice(0, count));
+  }
+
+  function renderExamCoveragePanel() {
+    const panel = document.getElementById("exam-coverage-panel");
+    const missedBtn = document.getElementById("btn-exam-missed");
+    const unseenBtn = document.getElementById("btn-exam-unseen");
+    const conqueredSet = new Set(state.conqueredTheoryIds);
+    const total = THEORY_QS.length;
+    const conquered = THEORY_QS.filter((q) => conqueredSet.has(q.id)).length;
+    const unseenCount = total - conquered;
+    const pct = total ? Math.round((conquered / total) * 100) : 0;
+
+    if (missedBtn) missedBtn.innerHTML = `${ico("alert-circle", 13)} Retry Missed (${state.missedTheoryIds.length})`;
+    if (unseenBtn) unseenBtn.textContent = `All Unseen Qs (${unseenCount})`;
+
+    if (!panel) return;
+    const chipsHtml = CHAPTERS.map((ch) => {
+      const chQs = THEORY_QS.filter((q) => q.chapter === ch.key);
+      const chDone = chQs.filter((q) => conqueredSet.has(q.id)).length;
+      const doneAll = chQs.length > 0 && chDone === chQs.length;
+      return `
+        <button type="button" class="exam-chip ${doneAll ? "complete" : ""}" onclick="window.startExamMode('chapter:${ch.key}')" title="Drill all ${chQs.length} questions in ${escHtml(ch.label)}">
+          <span>${escHtml(ch.shortName)}</span>
+          <span class="exam-chip-count">${chDone}/${chQs.length}</span>
+        </button>
+      `;
+    }).join("");
+
+    panel.innerHTML = `
+      <div class="exam-coverage-top">
+        <span class="exam-coverage-title">Syllabus Question Coverage (Click any chapter to drill)</span>
+        <span class="exam-coverage-count">${conquered} / ${total} Conquered (${pct}%)</span>
+      </div>
+      <div class="exam-progress-track" style="margin-bottom:4px;"><div class="exam-progress-fill" style="width:${pct}%;background:var(--green);"></div></div>
+      <div class="exam-chapter-chips">${chipsHtml}</div>
+    `;
+  }
+
+  function buildExamSession(mode) {
+    renderExamCoveragePanel();
+
+    if (mode.startsWith("chapter:")) {
+      const chKey = mode.slice("chapter:".length);
+      const pool = shuffleArr(THEORY_QS.filter((q) => q.chapter === chKey));
+      examSession = {
+        mode,
+        label: chapterLabel(chKey),
+        questions: pool.map((q) => ({ type: "theory", data: q })),
+        currentIdx: 0,
+        score: 0,
+        answered: false
+      };
+    } else if (mode === "theory25" || mode === "theoryUnseen" || mode === "theoryAll" || mode === "theoryMissed") {
+      let selected = [];
+      if (mode === "theory25") {
+        selected = pickSmartTheoryQuestions(25);
+      } else if (mode === "theoryUnseen") {
+        const conqueredSet = new Set(state.conqueredTheoryIds);
+        const unseen = THEORY_QS.filter((q) => !conqueredSet.has(q.id));
+        selected = shuffleArr(unseen.length ? unseen : THEORY_QS);
+      } else if (mode === "theoryMissed") {
+        const missed = THEORY_QS.filter((q) => state.missedTheoryIds.includes(q.id));
+        selected = shuffleArr(missed.length ? missed : THEORY_QS.slice(0, 25));
+      } else {
+        selected = shuffleArr(THEORY_QS);
       }
-      const selected = mode === "theory25" ? shuffle(pool).slice(0, 25) : shuffle(pool);
       examSession = {
         mode,
         questions: selected.map((q) => ({ type: "theory", data: q })),
@@ -1690,13 +2181,11 @@
         answered: false
       };
     } else if (mode === "mock40") {
-      const theory25 = shuffle(THEORY_QS)
-        .slice(0, 25)
-        .map((q) => ({ type: "theory", data: q }));
-      const listen15Tracks = shuffle(TRACKS).slice(0, 15);
+      const theory25 = pickSmartTheoryQuestions(25).map((q) => ({ type: "theory", data: q }));
+      const listen15Tracks = shuffleArr(TRACKS).slice(0, 15);
       const listen15 = listen15Tracks.map((target) => {
         const distractors = pickSmartDistractors(target, 3);
-        const opts = shuffle([target, ...distractors]);
+        const opts = shuffleArr([target, ...distractors]);
         return {
           type: "listening",
           data: {
@@ -1724,19 +2213,20 @@
 
     if (examSession.currentIdx >= examSession.questions.length) {
       const pct = Math.round((examSession.score / examSession.questions.length) * 100);
+      renderExamCoveragePanel();
       container.innerHTML = `
         <div class="quiz-card" style="text-align:center;padding:36px;">
-          <h2 style="font-family:var(--font-serif);font-size:24px;margin-bottom:8px;">Examination Complete</h2>
+          <h2 style="font-family:var(--font-serif);font-size:24px;margin-bottom:8px;">Drill Complete</h2>
           <p style="font-family:var(--font-mono);font-size:18px;color:var(--accent);font-weight:700;margin-bottom:16px;">
             Final Score: ${examSession.score} / ${examSession.questions.length} (${pct}%)
           </p>
           <p style="color:var(--text-muted);max-width:520px;margin:0 auto 20px;">
-            ${pct >= 90 ? "Excellent mastery across both written theory and listening identification." : "Review any missed items below or use Section II to drill confusable repertoire pairs."}
+            ${pct >= 90 ? "Excellent mastery! Move on to the next chapter or run a fresh unseen-first 40-Q Mock Final." : "Check your Syllabus Coverage chips above to hit weak chapters or retry missed questions."}
           </p>
           <div class="btn-row" style="justify-content:center;">
-            <button class="btn btn-primary btn-pill" onclick="window.startExamMode('mock40')">I. New 40-Q Mock Final (25 + 15)</button>
-            <button class="btn btn-pill" onclick="window.startExamMode('theory25')">II. New 25-Q Theory Examination</button>
-            ${state.missedTheoryIds.length > 0 ? `<button class="btn btn-red btn-pill" onclick="window.startExamMode('theoryMissed')">Retry Missed Questions (${state.missedTheoryIds.length})</button>` : ""}
+            <button class="btn btn-primary btn-pill" onclick="window.startExamMode('mock40')">New 40-Q Mock Final (25 + 15)</button>
+            <button class="btn btn-pill" onclick="window.startExamMode('theory25')">New 25-Q Unseen Sprint</button>
+            ${state.missedTheoryIds.length > 0 ? `<button class="btn btn-red btn-pill" onclick="window.startExamMode('theoryMissed')">Retry Missed (${state.missedTheoryIds.length})</button>` : ""}
           </div>
         </div>
       `;
@@ -1749,6 +2239,7 @@
 
     if (item.type === "theory") {
       const q = item.data;
+      const chBadge = q.chapter ? chapterShortName(q.chapter) : q.era;
       const optsHtml = q.options
         .map(
           (opt, idx) => `
@@ -1764,7 +2255,7 @@
         <div class="quiz-card">
           <div class="exam-progress-track"><div class="exam-progress-fill" style="width:${progressPct}%;"></div></div>
           <div class="quiz-header">
-            <span class="track-num">Question ${examSession.currentIdx + 1} of ${examSession.questions.length} · Written Theory (${escHtml(q.era)})</span>
+            <span class="track-num">Q${examSession.currentIdx + 1} / ${examSession.questions.length} · ${escHtml(chBadge)}</span>
             <span class="cue-badge">Score: ${examSession.score} / ${examSession.currentIdx}</span>
           </div>
           <div class="quiz-prompt">${escHtml(q.q)}</div>
@@ -1798,13 +2289,13 @@
         <div class="quiz-card">
           <div class="exam-progress-track"><div class="exam-progress-fill" style="width:${progressPct}%;"></div></div>
           <div class="quiz-header">
-            <span class="track-num section-kicker">${ico("headphones", 12)} Question ${examSession.currentIdx + 1} of ${examSession.questions.length} · Blind Listening</span>
+            <span class="track-num section-kicker">${ico("headphones", 12)} Q${examSession.currentIdx + 1} / ${examSession.questions.length} · Blind Listening</span>
             <span class="cue-badge">Score: ${examSession.score} / ${examSession.currentIdx}</span>
           </div>
           <div class="quiz-prompt">Listen to the excerpt currently playing. Identify the composer and work:</div>
           <div class="btn-row" style="margin-bottom:14px;">
-            <button class="btn btn-sm btn-pill btn-primary" onclick="window.playTrackById(${lq.target.id}, 'cue', true)">${ico("rotate-ccw", 12)} Replay from Professor's Cue</button>
-            <button class="btn btn-sm btn-pill" onclick="window.playTrackById(${lq.target.id}, 'random', true)">${ico("shuffle", 12)} Drop Needle Mid-Movement</button>
+            <button class="btn btn-sm btn-pill btn-primary" onclick="window.playTrackById(${lq.target.id}, 'cue', true)">${ico("rotate-ccw", 12)} Replay from Cue</button>
+            <button class="btn btn-sm btn-pill" onclick="window.playTrackById(${lq.target.id}, 'random', true)">${ico("shuffle", 12)} Random Mid-Track Drop</button>
           </div>
           <div class="options-grid" id="exam-options-grid">${optsHtml}</div>
           <div class="feedback-box" id="exam-feedback-box"></div>
@@ -1839,16 +2330,23 @@
       if (isCorrect) {
         state.theoryCorrect++;
         state.missedTheoryIds = state.missedTheoryIds.filter((id) => id !== item.data.id);
+        if (!state.conqueredTheoryIds.includes(item.data.id)) state.conqueredTheoryIds.push(item.data.id);
       } else {
         if (!state.missedTheoryIds.includes(item.data.id)) state.missedTheoryIds.push(item.data.id);
       }
       saveState();
+      renderExamCoveragePanel();
+
+      const srcBadge = item.data.slideRef
+        ? `<span class="track-num" style="margin-left:8px;font-size:10.5px;">${escHtml(item.data.slideRef)}</span>`
+        : "";
 
       fb.innerHTML = `
-        <div class="feedback-title" style="color:${isCorrect ? "var(--green)" : "var(--red)"}">
-          ${isCorrect
+        <div class="feedback-title" style="color:${isCorrect ? "var(--green)" : "var(--red)"};display:flex;align-items:center;flex-wrap:wrap;gap:6px;">
+          <span>${isCorrect
             ? `${ico("check-circle", 17)} Correct`
-            : `${ico("x-circle", 17)} Incorrect — Correct Answer: (${correctIdx + 1}) ${escHtml(item.data.options[correctIdx])}`}
+            : `${ico("x-circle", 17)} Incorrect — Correct Answer: (${correctIdx + 1}) ${escHtml(item.data.options[correctIdx])}`}</span>
+          ${srcBadge}
         </div>
         <div style="font-size:13.5px;color:var(--text-body);">${formatRichText(item.data.exp)}</div>
       `;
@@ -1920,7 +2418,15 @@
 
       if (e.code === "Space" && !e.shiftKey) {
         e.preventDefault();
-        toggleDeckPlayPause();
+        if (activeId === "view-notes" && studySubMode === "flashcards") {
+          window.flipFlashcard();
+        } else {
+          toggleDeckPlayPause();
+        }
+      } else if ((e.key === "f" || e.key === "F") && activeId === "view-notes" && studySubMode === "flashcards") {
+        window.flipFlashcard();
+      } else if ((e.key === "h" || e.key === "H") && activeId === "view-notes" && studySubMode === "flashcards" && !fcFlipped) {
+        window.toggleFlashcardHint();
       } else if (e.key === "p" || e.key === "P" || e.key === "[") {
         advanceToNextTrack({ delta: -1, autoPlay: true, manual: true });
       } else if (e.key === "]" || (e.shiftKey && e.code === "Space")) {
@@ -1939,19 +2445,27 @@
         window.stepLibraryTrack(1);
       } else if (e.key === "ArrowLeft" && activeId === "view-notes") {
         e.preventDefault();
-        window.stepSlide(-1);
+        if (studySubMode === "flashcards") window.stepFlashcard(-1);
+        else if (studySubMode === "visuals") window.stepSlide(-1);
       } else if (e.key === "ArrowRight" && activeId === "view-notes") {
         e.preventDefault();
-        window.stepSlide(1);
+        if (studySubMode === "flashcards") window.stepFlashcard(1);
+        else if (studySubMode === "visuals") window.stepSlide(1);
       } else if (["1", "2", "3", "4"].includes(e.key)) {
         const idx = Number(e.key) - 1;
-        if (activeId === "view-blind-quiz" && !listeningAnswered) {
+        if (activeId === "view-notes" && studySubMode === "flashcards" && fcFlipped) {
+          if (e.key === "1") window.gradeFlashcard("again");
+          else if (e.key === "2") window.gradeFlashcard("hard");
+          else if (e.key === "3") window.gradeFlashcard("known");
+        } else if (activeId === "view-blind-quiz" && !listeningAnswered) {
           handleListeningAnswer(idx);
         } else if (activeId === "view-mock-exam" && examSession && !examSession.answered) {
           window.submitExamAnswer(idx);
         }
       } else if (e.key === "n" || e.key === "N" || e.key === "Enter") {
-        if (activeId === "view-blind-quiz") {
+        if (activeId === "view-notes" && studySubMode === "flashcards" && e.key === "Enter") {
+          window.flipFlashcard();
+        } else if (activeId === "view-blind-quiz") {
           startNextListeningQuestion();
         } else if (activeId === "view-mock-exam" && examSession && examSession.answered) {
           window.nextExamQuestion();
@@ -1997,6 +2511,20 @@
     const eraFilterEl = document.getElementById("notes-era-filter");
     if (eraFilterEl) eraFilterEl.addEventListener("change", () => renderSlidesNotes(true));
     document.getElementById("notes-search").addEventListener("input", () => renderSlidesNotes(true));
+
+    initFlashcardStudio();
+
+    const examChSel = document.getElementById("exam-chapter-select");
+    if (examChSel) {
+      examChSel.innerHTML = CHAPTERS.map((ch) => {
+        const cnt = THEORY_QS.filter((q) => q.chapter === ch.key).length;
+        return `<option value="${ch.key}">${escHtml(ch.label)} (${cnt} Qs)</option>`;
+      }).join("");
+    }
+    const startChBtn = document.getElementById("btn-start-chapter-drill");
+    if (startChBtn && examChSel) {
+      startChBtn.addEventListener("click", () => window.startExamMode(`chapter:${examChSel.value}`));
+    }
 
     buildExamSession("theory25");
 

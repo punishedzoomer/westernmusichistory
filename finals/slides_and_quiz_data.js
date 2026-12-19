@@ -1,4 +1,4 @@
-// Sound-Alike Trap Groups (10 Groups) & 60 High-Yield Finals Theory Exam MCQs (PPT 3 & PPT 4)
+// Sound-Alike Trap Groups (10 Groups) & 184 Comprehensive Finals Theory Exam MCQs (8 Chapters, PPT 3 & PPT 4)
 
 window.TRAP_GROUPS = [
   {
@@ -137,783 +137,2763 @@ window.TRAP_GROUPS = [
 
 window.THEORY_QUESTIONS = [
   {
-    id: 1,
-    era: "Romantic",
-    q: "Which pair of literary figures is cited by Prof. Chae as foundational inspirations for 19th-century Romanticism, alongside expression of emotions, individualism, and the rise of the middle class? (PPT 3, Slide 2)",
-    options: [
-      "E. T. A. Hoffmann and Jean Paul",
+    "id": 1,
+    "era": "Romantic",
+    "chapter": "ch1_foundations",
+    "slideRef": "PPT 3 · Slide 1",
+    "q": "Which approximate date range defines the Romantic period in Western music history?",
+    "options": [
+      "c. 1800–1910",
+      "c. 1450–1600",
+      "c. 1600–1750",
+      "c. 1750–1820"
+    ],
+    "answer": 0,
+    "exp": "The Romantic period spans roughly 1800–1910, overlapping late Beethoven and closing the Common Practice tonal era."
+  },
+  {
+    "id": 2,
+    "era": "Romantic",
+    "chapter": "ch1_foundations",
+    "slideRef": "PPT 3 · Slide 2",
+    "q": "Which pair of German literary figures inspired 19th-century musical Romanticism?",
+    "options": [
       "Plato and Aristotle",
+      "E. T. A. Hoffmann and Jean Paul",
       "Martin Luther and Petrarch",
       "Denis Diderot and Jean-Philippe Rameau"
     ],
-    answer: 0,
-    exp: "PPT 3, Slide 2 opens 19th-century Romanticism with 'E. T. A. Hoffman, Jean Paul; expression of emotions; individualism; the industrial revolution, middle-class; nationalism; program music.'"
+    "answer": 1,
+    "exp": "E. T. A. Hoffmann and Jean Paul championed emotional yearning, imagination, and pure instrumental music as the highest art."
   },
   {
-    id: 2,
-    era: "Romantic",
-    q: "How did Romantic performance venues and genres split compared to the Classical era according to PPT 3, Slide 2?",
-    options: [
-      "Churches banned all instruments and returned exclusively to unaccompanied chant",
-      "Large concert-hall ensembles (orchestra size expansion) contrasted with intimate salon music (small ensembles) and the rise of the solo recital",
-      "All public concerts were outlawed in favor of private aristocratic court chapels",
-      "Only harpsichord trio sonatas and church cantatas were composed"
+    "id": 3,
+    "era": "Romantic",
+    "chapter": "ch1_foundations",
+    "slideRef": "PPT 3 · Slide 2",
+    "q": "Which two social and economic forces shifted music patronage from aristocratic courts to public concert halls in the 19th century?",
+    "options": [
+      "The Counter-Reformation and papal decrees",
+      "The Protestant Reformation and feudal guilds",
+      "The Industrial Revolution and the rise of the middle class",
+      "Cold War censorship and state radio"
     ],
-    answer: 1,
-    exp: "PPT 3, Slide 2 contrasts 'orchestra size (large ensemble, concert hall) vs. small ensemble (salon music) vs. solo recital,' spawning new Romantic genres like character pieces, song cycles, concert etudes, and symphonic poems."
+    "answer": 2,
+    "exp": "The Industrial Revolution created a ticket-buying urban middle class who filled large concert halls and bought domestic pianos."
   },
   {
-    id: 3,
-    era: "Romantic",
-    q: "What is the fundamental difference between 'Absolute Music' and 'Program Music' in the 19th century? (PPT 3, Slides 3–4)",
-    options: [
-      "Absolute music uses spoken narration, while program music is always unaccompanied vocal chant",
-      "Absolute music is instrumental music with no extra-musical story/text (e.g., Brahms), whereas Program music depicts an explicit story, poem, or scene (e.g., Berlioz's Symphonie fantastique, Sibelius's Finlandia)",
-      "Absolute music was written only in France, while program music existed only in Italy",
-      "Absolute music is strictly religious, while program music is strictly comic opera"
+    "id": 4,
+    "era": "Romantic",
+    "chapter": "ch1_foundations",
+    "slideRef": "PPT 3 · Slide 2",
+    "q": "Which aesthetic values sat at the heart of 19th-century Romanticism?",
+    "options": [
+      "Mathematical polyphony and Latin liturgical anonymity",
+      "Strict Enlightenment symmetry and courtly restraint",
+      "Aleatoric randomness and total silence",
+      "Expression of emotions, individualism, and nationalism"
     ],
-    answer: 1,
-    exp: "PPT 3, Slides 3–4 & 17–18 contrast Absolute music (Brahms's chamber music, symphonies) with Program music (Berlioz's Symphonie fantastique, Sibelius's symphonic poem Finlandia, Liszt)."
+    "answer": 3,
+    "exp": "Romantic composers prized personal emotion, the artist as an individual genius, national identity, and extra-musical storytelling."
   },
   {
-    id: 4,
-    era: "Romantic",
-    q: "Which four quintessential Romantic genres are highlighted on PPT 3, Slide 4?",
-    options: [
+    "id": 5,
+    "era": "Romantic",
+    "chapter": "ch1_foundations",
+    "slideRef": "PPT 3 · Slide 2",
+    "q": "How did Romantic performance spaces divide compared to the Classical era?",
+    "options": [
+      "Large concert-hall orchestras, intimate salon ensembles, and solo recitals",
+      "Radio broadcast studios and jazz clubs",
+      "Unaccompanied monastic choir lofts only",
+      "Exclusively outdoor royal hunting pavilions"
+    ],
+    "answer": 0,
+    "exp": "Romanticism expanded into massive orchestras, intimate parlor salons for Lieder/character pieces, and the brand-new solo recital."
+  },
+  {
+    "id": 6,
+    "era": "Romantic",
+    "chapter": "ch1_foundations",
+    "slideRef": "PPT 3 · Slide 2",
+    "q": "Which four genres are considered quintessential inventions or signatures of the Romantic era?",
+    "options": [
+      "12-tone row, prepared piano, tape loop, and Nuevo Tango",
+      "Character piece, song cycle, concert etude, and symphonic poem",
       "Gregorian chant, organum, motet, and madrigal",
-      "Variations (e.g., Rachmaninoff Rhapsody), Symphonic Poem (Sibelius Finlandia), Lieder / Song Cycle (Schubert Der Lindenbaum), and Character Piece (Chopin Nocturne)",
-      "Concerto grosso, baroque dance suite, recitativo secco, and fugue",
-      "12-tone serialism, aleatoric music, minimalism, and Nuevo Tango"
+      "Concerto grosso, dance suite, fugue, and recitativo secco"
     ],
-    answer: 1,
-    exp: "PPT 3, Slide 4 explicitly illustrates four key Romantic genres: variations, symphonic poem, lieder (song cycle), and character piece."
+    "answer": 1,
+    "exp": "These four genres capture both intimate salon emotion (character piece, song cycle) and dramatic public virtuosity/storytelling (concert etude, symphonic poem)."
   },
   {
-    id: 5,
-    era: "Romantic",
-    q: "How many Lieder (art songs) did Franz Schubert compose, what are his three major song cycles/collections, and what is his catalogue symbol? (PPT 3, Slide 5)",
-    options: [
-      "About 600 Lieder (Die Winterreise, Die Schöne Müllerin, Schwanengesang); Deutsch number (D.)",
-      "About 50 Lieder (Myrthen, Dichterliebe); Köchel number (K.)",
-      "106 Lieder (The Seasons); Hoboken number (Hob.)",
-      "48 Lieder (Songs without Words); BWV number"
+    "id": 7,
+    "era": "Romantic",
+    "chapter": "ch1_foundations",
+    "slideRef": "PPT 3 · Slide 2",
+    "q": "How did the Industrial Revolution physically change 19th-century musical instruments?",
+    "options": [
+      "Strings were replaced by electronic synthesizers",
+      "Wooden harpsichords replaced all keyboards",
+      "Iron-framed grand pianos and valved brass allowed louder, bigger concert-hall sound",
+      "Orchestras shrank to match the Baroque trio sonata"
     ],
-    answer: 0,
-    exp: "PPT 3, Slide 5 lists Franz Schubert (1797–1828, Austria): '600 lieder (art songs, Die Winterreise, Die Schöne Müllerin, Schwanengesang); 9 symphonies, sonatas, chamber music; melodic (vs. Beethoven); Deutsch number (D.); not for publication.'"
+    "answer": 2,
+    "exp": "Mass-produced iron frames strengthened piano tension for louder projection, and brass valves enabled full chromatic playing."
   },
   {
-    id: 6,
-    era: "Romantic",
-    q: "In Schubert's famous Lied «Erlkönig» (#1), how are the dramatic roles distributed? (PPT 3, Slide 6)",
-    options: [
-      "Four separate opera singers perform with a full symphony orchestra",
-      "A single solo vocalist portrays four characters (Narrator, Father, Son, and Erlking) accompanied only by piano",
-      "An unaccompanied 4-part male monastic choir sings in Latin",
-      "A violin soloist imitates the Erlking while a flute plays the horse's hooves"
+    "id": 8,
+    "era": "Romantic",
+    "chapter": "ch1_foundations",
+    "slideRef": "PPT 3 · Slide 3",
+    "q": "What is the defining difference between Absolute Music and Program Music?",
+    "options": [
+      "Absolute music was written only in France; Program music only in Italy",
+      "Absolute music always uses Latin text; Program music is strictly unaccompanied chant",
+      "Absolute music is comic opera; Program music is church liturgy",
+      "Absolute music is pure instrumental music without an external story; Program music depicts an explicit story, poem, or scene"
     ],
-    answer: 1,
-    exp: "In Schubert's through-composed Lied «Erlkönig» (D. 328), one singer shifts vocal register and tone between Narrator, Father, panicked Son, and seductive Erlking over galloping piano triplets."
+    "answer": 3,
+    "exp": "Absolute music (e.g., Brahms) values pure musical structure, whereas Program music (e.g., Berlioz's Symphonie fantastique) translates extra-musical narratives into sound."
   },
   {
-    id: 7,
-    era: "Romantic",
-    q: "Which famous historical revival is Felix Mendelssohn-Bartholdy (1809–1847) credited with leading in 1829, and how does PPT 3, Slide 7 characterize his musical style?",
-    options: [
-      "He revived J. S. Bach's «St. Matthew Passion»; he was conservative, 'rather classical,' and a child prodigy (wunderkind) alongside Fanny Mendelssohn",
-      "He revived medieval Gregorian chant and rejected all Classical forms",
-      "He invented 12-tone serialism and atonal music drama",
-      "He abandoned instrumental music entirely to write Verismo Italian operas"
+    "id": 9,
+    "era": "Romantic",
+    "chapter": "ch1_foundations",
+    "slideRef": "PPT 3 · Slide 3",
+    "q": "Which chamber work exemplifies Romantic Absolute Music written for six string players?",
+    "options": [
+      "Brahms's String Sextet",
+      "Bizet's Carmen",
+      "Berlioz's Symphonie fantastique",
+      "Sibelius's Finlandia"
     ],
-    answer: 0,
-    exp: "PPT 3, Slide 7: 'Felix Mendelssohn-Bartholdy (1809–1847, Germany): revival of J. S. Bach (St. Matthew Passion); conservative; Fanny Mendelssohn, wunderkind (child prodigy); rather classical; character pieces (songs without words).'"
+    "answer": 0,
+    "exp": "Brahms's String Sextet showcases pure structural instrumental writing without an extra-musical narrative."
   },
   {
-    id: 8,
-    era: "Romantic",
-    q: "What are the two contrasting fictional alter egos that Robert Schumann used in his music criticism («Die Neue Zeitschrift für Musik») and piano cycles? (PPT 3, Slides 9–10)",
-    options: [
-      "Papageno and Tamino",
-      "Eusebius (gentle, dreamy, poetic) and Florestan (fiery, passionate, impulsive)",
-      "Apollo and Dionysus",
-      "Baba Yaga and Boris Godunov"
+    "id": 10,
+    "era": "Romantic",
+    "chapter": "ch1_foundations",
+    "slideRef": "PPT 3 · Slide 3",
+    "q": "How did Romantic opera—exemplified by Bizet's Carmen ('Habanera')—change its dramatic focus?",
+    "options": [
+      "It banned female vocalists from the stage",
+      "It shifted toward gritty, realistic 'human affairs' instead of distant mythological gods",
+      "It eliminated orchestras entirely",
+      "It returned to Latin biblical mystery plays"
     ],
-    answer: 1,
-    exp: "PPT 3, Slides 9–10 highlight Robert Schumann's twin alter egos Eusebius vs. Florestan, his League of David (Davidsbündler), his journal Die Neue Zeitschrift für Musik, and his wife/muse Clara Schumann."
+    "answer": 1,
+    "exp": "Bizet's Carmen brought raw everyday passion, jealousy, and human conflict to center stage, paving the way for Verismo opera."
   },
   {
-    id: 9,
-    era: "Romantic",
-    q: "Which Robert Schumann piece on PPT 3, Slide 10 demonstrates 'thematic coding' (spelling a name in musical pitches), and which piece comes from «Kinderszenen» (Scenes from Childhood) No. 7?",
-    options: [
-      "Widmung (thematic coding); Erlkönig (Kinderszenen No. 7)",
-      "Abegg Variations (thematic coding A–B♭–E–G–G); Träumerei (Kinderszenen No. 7)",
-      "Songs without Words (thematic coding); Nocturne Op. 9 No. 2 (Kinderszenen No. 7)",
-      "La Campanella (thematic coding); Mazeppa (Kinderszenen No. 7)"
+    "id": 11,
+    "era": "Romantic",
+    "chapter": "ch1_foundations",
+    "slideRef": "PPT 3 · Slide 3",
+    "q": "Which monumental work by Franz Liszt exemplifies the expanded Romantic single-movement piano sonata?",
+    "options": [
+      "Gymnopédie No. 1",
+      "Träumerei, Op. 15 No. 7",
+      "Piano Sonata in B Minor",
+      "Nocturne in E-flat Major, Op. 9 No. 2"
     ],
-    answer: 1,
-    exp: "PPT 3, Slide 10: 'Abegg: thematic coding' and 'Träumerei, \"Kinderszenen (Scenes from Childhood)\" No. 7' (#3)."
+    "answer": 2,
+    "exp": "Liszt fused multiple traditional sonata movements into one continuous, dramatically unified Piano Sonata in B Minor."
   },
   {
-    id: 10,
-    era: "Romantic",
-    q: "Which Italian violin virtuoso (1782–1840) revolutionized violin technique and directly inspired works by Schumann, Chopin, Liszt, Berlioz, Brahms, Rachmaninoff, and Lutosławski? (PPT 3, Slide 11)",
-    options: [
-      "Antonio Vivaldi",
-      "Niccolò Paganini (Caprice No. 24)",
-      "Arcangelo Corelli",
-      "Gioachino Rossini"
+    "id": 12,
+    "era": "Romantic",
+    "chapter": "ch1_foundations",
+    "slideRef": "PPT 3 · Slide 4",
+    "q": "Which piece illustrates Romantic Theme and Variations on a grand piano-and-orchestra scale?",
+    "options": [
+      "Schubert's 'Der Lindenbaum'",
+      "Chopin's Nocturne Op. 9 No. 2",
+      "Sibelius's Finlandia",
+      "Rachmaninoff's Rhapsody on a Theme of Paganini"
     ],
-    answer: 1,
-    exp: "PPT 3, Slide 11: 'Niccolò Paganini (1782–1840, Italy): violin technique; inspiration (Schumann, Chopin, Liszt, Berlioz, Brahms, Rachmaninoff, Lutoslawski); Caprice No. 24' (#6)."
+    "answer": 3,
+    "exp": "Rachmaninoff builds 24 sweeping Romantic variations around Paganini's A-minor Caprice No. 24."
   },
   {
-    id: 11,
-    era: "Romantic",
-    q: "Which combination of traits accurately describes Frédéric Chopin (1810–1849) on PPT 3, Slide 12?",
-    options: [
-      "Composed 9 colossal symphonies and German music dramas; progressive follower of Wagner",
-      "Composed almost exclusively ('only') for the piano; prized melody; Polish + French heritage; character pieces; revered J. S. Bach, Mozart, and Bellini; conservative",
-      "Wrote only sacred Latin masses and Italian Verismo operas",
-      "Pioneered 12-tone serialism in Vienna"
+    "id": 13,
+    "era": "Romantic",
+    "chapter": "ch1_foundations",
+    "slideRef": "PPT 3 · Slide 4",
+    "q": "Which single-movement orchestral genre uses patriotic or literary storytelling, exemplified by Sibelius's Finlandia?",
+    "options": [
+      "Symphonic poem (tone poem)",
+      "Baroque fugue",
+      "Madrigal",
+      "String quartet"
     ],
-    answer: 1,
-    exp: "PPT 3, Slide 12: 'Frederic Chopin (1810–1849, Poland): only for the piano; melody; Polish + French; character pieces; J. S. Bach, Mozart, Bellini; conservative.'"
+    "answer": 0,
+    "exp": "The symphonic poem condenses programmatic drama into one continuous orchestral movement."
   },
   {
-    id: 12,
-    era: "Romantic",
-    q: "Which of Chopin's piano pieces on PPT 3, Slide 13 is titled 'Heroic', and which Nocturne was featured in the film «The Pianist» (Slide 14)?",
-    options: [
-      "Polonaise Op. 53 'Heroic' (#9); Nocturne in C-sharp minor ('The Pianist')",
-      "Etude Op. 10 No. 5 'Black Key'; Nocturne Op. 9 No. 2",
-      "Sonata No. 2 in B-flat minor; Fantaisie-Impromptu",
-      "Etude Op. 25 No. 9 'Butterfly'; Polonaise Op. 53"
+    "id": 14,
+    "era": "Romantic",
+    "chapter": "ch1_foundations",
+    "slideRef": "PPT 3 · Slide 4",
+    "q": "Which pair correctly matches an intimate Romantic salon genre with its classic example?",
+    "options": [
+      "Character Piece = Verdi's Requiem; Variations = Bizet's Carmen",
+      "Lieder/Song Cycle = Schubert's 'Der Lindenbaum'; Character Piece = Chopin's Nocturne Op. 9 No. 2",
+      "Song Cycle = Liszt's Piano Sonata; Symphonic Poem = Schubert's Erlkönig",
+      "Lieder = Sibelius's Finlandia; Character Piece = Berlioz's Symphonie fantastique"
     ],
-    answer: 0,
-    exp: "PPT 3, Slide 13 lists Polonaise Op. 53 'Heroic' (#9), and Slide 14 links '(\"The Pianist\" nocturne in C# minor)'."
+    "answer": 1,
+    "exp": "Both Lieder (voice + piano) and Character Pieces (solo piano miniatures) thrived in intimate 19th-century salons."
   },
   {
-    id: 13,
-    era: "Romantic",
-    q: "How did Franz Liszt (1811–1886, Hungary) transform 19th-century concert culture and Romantic composition? (PPT 3, Slide 15)",
-    options: [
-      "He refused to perform in public and wrote only strict Baroque fugues",
-      "He was the first public superstar pianist, invented the solo piano recital, drove piano evolution, and pioneered thematic transformation (cyclic themes) and the symphonic poem",
-      "He invented Italian Bel Canto comic opera and retired wealthy at age 37",
-      "He banned program music in favor of Classical string quartets"
+    "id": 15,
+    "era": "Romantic",
+    "chapter": "ch2_early_romantic",
+    "slideRef": "PPT 3 · Slide 5",
+    "q": "What is Franz Schubert's nationality, lifespan, and approximate Lied output?",
+    "options": [
+      "France (1803–1869); about 40 Lieder",
+      "Poland (1810–1849); zero Lieder",
+      "Austria (1797–1828); over 600 Lieder",
+      "Germany (1810–1856); about 120 Lieder"
     ],
-    answer: 1,
-    exp: "PPT 3, Slide 15: 'Franz Liszt (1811–1886, Hungary): piano virtuoso, first public superstar as a pianist, piano solo recital, piano evolution; thematic transformation (cyclic themes); symphonic poem; program music, true romanticism.'"
+    "answer": 2,
+    "exp": "Living only 31 years in Vienna, Schubert composed over 600 German art songs (Lieder) alongside 9 symphonies and vast chamber works."
   },
   {
-    id: 14,
-    era: "Romantic",
-    q: "Which two composers represent 'Progressive Romanticists' ('true romanticism, developing on an enormous scale'), and what recurring-theme lineage connects Liszt, Berlioz, and Wagner? (PPT 3, Slide 17)",
-    options: [
-      "Mendelssohn and Brahms; sonata-allegro form",
-      "Liszt and Wagner (alongside Berlioz); Berlioz's 'idée fixe' and Liszt's 'thematic transformation' evolved into Wagner's 'leitmotif' (leading motive)",
-      "Rossini and Donizetti; castrato aria da capo",
-      "Schubert and Chopin; strophic song form"
+    "id": 16,
+    "era": "Romantic",
+    "chapter": "ch2_early_romantic",
+    "slideRef": "PPT 3 · Slide 5",
+    "q": "Which three collections are Franz Schubert's most celebrated song cycles/Lieder sets?",
+    "options": [
+      "Kinderszenen, Carnaval, and Davidsbündlertänze",
+      "Rückert-Lieder, Kindertotenlieder, and Das Lied von der Erde",
+      "Myrthen, Dichterliebe, and Frauenliebe und -leben",
+      "Die schöne Müllerin, Die Winterreise, and Schwanengesang"
     ],
-    answer: 1,
-    exp: "PPT 3, Slide 17: 'Liszt and Wagner, developing on an enormous scale... representative romantic program music; idée fixe | thematic transformation of Liszt -> leitmotif (leading motive) of Wagner.'"
+    "answer": 3,
+    "exp": "Die schöne Müllerin, Die Winterreise, and the posthumous Schwanengesang form the cornerstone of the German Lied repertoire."
   },
   {
-    id: 15,
-    era: "Romantic",
-    q: "What are the five programmatic movements of Hector Berlioz's «Symphonie fantastique», and which ancient chant is quoted in the 5th movement? (PPT 3, Slide 17)",
-    options: [
-      "4 movements ending with 'Ode to Joy'",
-      "1. Rêveries–Passions, 2. Un bal (A Ball), 3. Scène aux champs, 4. Marche au supplice (March to the Scaffold, #13), 5. Songe d'une nuit de sabbat — quoting Gregorian 'Dies irae'",
-      "1. Baba Yaga, 2. Great Gate of Kiev, 3. Morning Mood — quoting 'Ave Maria'",
-      "3 movements ending with 'The Ride of the Valkyries'"
+    "id": 17,
+    "era": "Romantic",
+    "chapter": "ch2_early_romantic",
+    "slideRef": "PPT 3 · Slide 5",
+    "q": "How is Schubert's musical imagination commonly contrasted with Beethoven's?",
+    "options": [
+      "Schubert is innately melodic; Beethoven emphasizes motivic development",
+      "Schubert was strictly atonal; Beethoven was Impressionist",
+      "Schubert wrote only sacred Masses; Beethoven wrote only waltzes",
+      "Schubert avoided melody completely; Beethoven wrote only operas"
     ],
-    answer: 1,
-    exp: "PPT 3, Slide 17 explicitly timestamps all 5 movements of Berlioz's Symphonie fantastique, noting 'Dies irae (48')' in the 5th movement (Dream of a Witches' Sabbath)."
+    "answer": 0,
+    "exp": "Schubert spun effortless, lyrical melodies, whereas Beethoven forged tight rhythmic motives into sweeping architectural drama."
   },
   {
-    id: 16,
-    era: "Romantic",
-    q: "Why is Johannes Brahms (1833–1897, Germany) classified as a 'conservative' Romantic on PPT 3, Slide 18?",
-    options: [
-      "He rejected Beethoven and wrote only programmatic symphonic poems",
-      "He championed Classical-period forms and Absolute Music (symphony, sonata, concerto, variations, Klavierstücke) rather than program music or Wagnerian music drama",
-      "He wrote exclusively Italian Bel Canto operas",
-      "He composed only electronic and aleatoric music"
+    "id": 18,
+    "era": "Romantic",
+    "chapter": "ch2_early_romantic",
+    "slideRef": "PPT 3 · Slide 5",
+    "q": "Why are Franz Schubert's works indexed with the letter 'D.' (e.g., D. 328)?",
+    "options": [
+      "It marks works composed in Dresden",
+      "Otto Erich Deutsch compiled a chronological catalogue because many works were unpublished in Schubert's lifetime",
+      "It stands for 'Duet,' as he only wrote pieces for two players",
+      "It identifies pieces dictated exclusively to Clara Schumann"
     ],
-    answer: 1,
-    exp: "PPT 3, Slide 18: 'Johannes Brahms (1833–1897, Germany): classical period music, absolute music; conservative; Clara Schumann; symphony, sonata, concerto, variations, Klavierstücke.'"
+    "answer": 1,
+    "exp": "Much of Schubert's output was written for private gatherings (Schubertiades) rather than immediate publication, requiring the Deutsch (D.) catalogue."
   },
   {
-    id: 17,
-    era: "Romantic",
-    q: "In Camille Saint-Saëns's «The Carnival of the Animals», which movement parodies Jacques Offenbach's frantic Can-Can from «Orpheus in the Underworld» (#18) by playing it in comical slow motion? (PPT 3, Slide 19)",
-    options: [
-      "‘The Swan’ (#16)",
-      "‘Tortoises’ (#17)",
-      "‘The Aquarium’ (#19)",
-      "‘Danse Macabre’"
+    "id": 19,
+    "era": "Romantic",
+    "chapter": "ch2_early_romantic",
+    "slideRef": "PPT 3 · Slide 6",
+    "q": "In Schubert's Lied 'Erlkönig' (D. 328), how are the four dramatic characters performed?",
+    "options": [
+      "A solo violin acts as the Erlking against brass fanfares",
+      "A male Latin choir sings a cappella",
+      "One solo vocalist portrays Narrator, Father, Son, and Erlking accompanied only by piano",
+      "Four separate opera singers appear with full symphony orchestra"
     ],
-    answer: 1,
-    exp: "PPT 3, Slide 19 links 'Tortoise' (#17) directly alongside Offenbach's 'Orpheus in the Underworld (7')' (#18), because Saint-Saëns slowed Offenbach's fast Can-Can down to tortoise speed."
+    "answer": 2,
+    "exp": "The lone singer shifts pitch register and vocal color across all four roles over relentless galloping piano triplets."
   },
   {
-    id: 18,
-    era: "Romantic",
-    q: "Which French Romantic composer wrote «The Tales of Hoffmann» and «Orpheus in the Underworld», and which composer wrote «Panis Angelicus»? (PPT 3, Slide 20)",
-    options: [
-      "Jacques Offenbach wrote «Orpheus in the Underworld» & «The Tales of Hoffmann»; César Franck wrote «Panis Angelicus»",
-      "Charles Gounod wrote «Orpheus in the Underworld»; Georges Bizet wrote «Panis Angelicus»",
-      "Camille Saint-Saëns wrote «The Tales of Hoffmann»; Hector Berlioz wrote «Panis Angelicus»",
-      "Claude Debussy wrote «Orpheus in the Underworld»; Maurice Ravel wrote «Panis Angelicus»"
+    "id": 20,
+    "era": "Romantic",
+    "chapter": "ch2_early_romantic",
+    "slideRef": "PPT 3 · Slide 6",
+    "q": "Which Schubert symphony is featured in the sci-fi film Minority Report and is famous for having only two completed movements?",
+    "options": [
+      "Symphony No. 9 in C Major, 'Great'",
+      "Symphony No. 3 in D Major",
+      "Symphony No. 5 in B-flat Major",
+      "Symphony No. 8 in B Minor, 'Unfinished'"
     ],
-    answer: 0,
-    exp: "PPT 3, Slide 20 groups Charles Gounod (Romeo and Juliet, Bach-Gounod Ave Maria), César Franck (Panis Angelicus), and Jacques Offenbach (The Tales of Hoffmann)."
+    "answer": 3,
+    "exp": "Schubert's 'Unfinished' Symphony (No. 8) contains only two completed movements instead of the standard four."
   },
   {
-    id: 19,
-    era: "Opera",
-    q: "What vocal style characterizes early 19th-century Italian opera by Gioachino Rossini, Vincenzo Bellini, and Gaetano Donizetti? (PPT 3, Slide 21)",
-    options: [
-      "Verismo (raw gritty realism)",
-      "‘Bel canto’ singing ('beautiful singing' — lyrical elegance and agile vocal virtuosity)",
-      "Sprechstimme (atonal speech-singing)",
-      "German Singspiel with spoken dialogue"
+    "id": 21,
+    "era": "Romantic",
+    "chapter": "ch2_early_romantic",
+    "slideRef": "PPT 3 · Slide 6",
+    "q": "Which 1814 Schubert Lied uses a restless piano pattern mimicking a spinning wheel?",
+    "options": [
+      "Gretchen am Spinnrade",
+      "Military March",
+      "Ave Maria",
+      "Impromptu D. 899 No. 2"
     ],
-    answer: 1,
-    exp: "PPT 3, Slide 21: 'Italian opera: \"Bel canto\" singing — Vincenzo Bellini (Norma), Gaetano Donizetti (The Elixir of Love, Lucia di Lammermoor), Gioachino Rossini (opera buffa, most popular composer, rich, epicure; William Tell, Barber of Seville).'"
+    "answer": 0,
+    "exp": "Gretchen am Spinnrade—set to Goethe's Faust—captures psychological obsession through its ceaseless spinning-wheel piano figure."
   },
   {
-    id: 20,
-    era: "Opera",
-    q: "Which French opera by Georges Bizet (1838–1875) bridged Romantic opera toward 'Verismo' (realism) opera by centering on ordinary factory workers, smugglers, and raw human passion? (PPT 3, Slide 22)",
-    options: [
-      "«Orpheus in the Underworld»",
-      "«Carmen» (featuring 'Toreador' #20 and 'Gypsy' #21)",
-      "«Lohengrin»",
-      "«Porgy and Bess»"
+    "id": 22,
+    "era": "Romantic",
+    "chapter": "ch2_early_romantic",
+    "slideRef": "PPT 3 · Slide 6",
+    "q": "Which famous Schubert chamber work shares its subtitle with one of his own dark Lieder about a young woman facing Death?",
+    "options": [
+      "'The Lark' Quartet",
+      "'Death and the Maiden' (String Quartet in D Minor)",
+      "'Trout' Quintet",
+      "'Pathétique' Sonata"
     ],
-    answer: 1,
-    exp: "PPT 3, Slide 22 explicitly writes: 'Carmen -> Verismo (realism) opera | Georges Bizet (1835–1875 [1838–1875], France).'"
+    "answer": 1,
+    "exp": "The second movement builds haunting variations on the melody of Schubert's Lied 'Der Tod und das Mädchen' (Death and the Maiden)."
   },
   {
-    id: 21,
-    era: "Opera",
-    q: "Which two Italian composers are featured as the quintessential masters of 'Verismo Opera' on PPT 3, Slide 23?",
-    options: [
-      "Ruggero Leoncavallo («Pagliacci» — 'Vesti la giubba', #22) and Pietro Mascagni («Cavalleria Rusticana» — Intermezzo, #23)",
-      "Gioachino Rossini («William Tell») and Vincenzo Bellini («Norma»)",
-      "Wolfgang Amadeus Mozart and Christoph Willibald Gluck",
-      "Richard Wagner and Richard Strauss"
+    "id": 23,
+    "era": "Romantic",
+    "chapter": "ch2_early_romantic",
+    "slideRef": "PPT 3 · Slide 6",
+    "q": "What does the relentless triplet rhythm in the pianist's right hand represent in Schubert's 'Erlkönig'?",
+    "options": [
+      "Church bells ringing in Vienna",
+      "Soldiers marching into Paris",
+      "A horse galloping frantically through the night forest",
+      "Raindrops falling gently on a garden"
     ],
-    answer: 0,
-    exp: "PPT 3, Slide 23 highlights Verismo Opera with Ruggero Leoncavallo (Pagliacci — 'Vesti la giubba') and Pietro Mascagni (Cavalleria rusticana — Intermezzo), plus Giordano's Andrea Chénier."
+    "answer": 2,
+    "exp": "The hammering repeated right-hand octaves create breathless suspense depicting the father's midnight ride."
   },
   {
-    id: 22,
-    era: "Opera",
-    q: "Which of Giuseppe Verdi's masterpieces on PPT 3, Slide 24 is a sacred Latin Mass for the Dead rather than a staged opera, yet uses explosive operatic drama in its 'Dies Irae' (#24)?",
-    options: [
-      "«La Traviata»",
-      "«Rigoletto»",
-      "«Messa da Requiem» (Requiem)",
-      "«Aida»"
+    "id": 24,
+    "era": "Romantic",
+    "chapter": "ch2_early_romantic",
+    "slideRef": "PPT 3 · Slide 7",
+    "q": "Which historical masterpiece did Felix Mendelssohn revive in 1829, launching the modern Bach Revival?",
+    "options": [
+      "Handel's Messiah",
+      "Monteverdi's Orfeo",
+      "Palestrina's Pope Marcellus Mass",
+      "J. S. Bach's St. Matthew Passion"
     ],
-    answer: 2,
-    exp: "PPT 3, Slide 24 lists Verdi's operas (La Traviata, Aida, Nabucco, Rigoletto) alongside his dramatic sacred work 'Requiem – Dies irae' (#24)."
+    "answer": 3,
+    "exp": "At age 20, Mendelssohn conducted the first major revival of Bach's St. Matthew Passion in a century."
   },
   {
-    id: 23,
-    era: "Opera",
-    q: "Match Giacomo Puccini's famous arias on PPT 3, Slide 25 to their correct operas:",
-    options: [
-      "‘Nessun dorma’ = Turandot (#26); ‘O mio babbino caro’ = Gianni Schicchi (#27); ‘Un bel dì vedremo’ = Madama Butterfly",
-      "‘Nessun dorma’ = Rigoletto; ‘O mio babbino caro’ = Carmen; ‘La donna è mobile’ = Turandot",
-      "‘Vesti la giubba’ = Turandot; ‘Nessun dorma’ = Pagliacci; ‘Toreador’ = Gianni Schicchi",
-      "‘O mio babbino caro’ = La Bohème; ‘Nessun dorma’ = Madama Butterfly"
+    "id": 25,
+    "era": "Romantic",
+    "chapter": "ch2_early_romantic",
+    "slideRef": "PPT 3 · Slide 7",
+    "q": "How is Felix Mendelssohn-Bartholdy's style best described within the Romantic era?",
+    "options": [
+      "Conservative and 'rather classical,' written by a celebrated child prodigy (wunderkind)",
+      "Jazz-infused American modernism",
+      "Ultra-progressive, atonal, and anti-form",
+      "Gritty Italian Verismo operatic realism"
     ],
-    answer: 0,
-    exp: "PPT 3, Slide 25 covers Giacomo Puccini (1858–1924, Italy): La Bohème (Che gelida manina / Sì, mi chiamano Mimì), Turandot (Nessun dorma #26), Madama Butterfly (Un bel dì vedremo), and Gianni Schicchi (O mio babbino caro #27)."
+    "answer": 0,
+    "exp": "Mendelssohn preserved Classical clarity, balance, and polished structure while infusing works with Romantic warmth."
   },
   {
-    id: 24,
-    era: "Nationalism",
-    q: "Which two 19th-century Czech Nationalist composers are paired on PPT 3, Slide 26, and which film score motif did Prof. Chae compare to the opening of Dvořák's Symphony No. 9, 4th Mvt. (#28)?",
-    options: [
-      "Antonín Dvořák and Bedřich Smetana («The Moldau»); Dvořák's 4th Mvt. opening resembles John Williams's «Jaws»",
-      "Edvard Grieg and Jean Sibelius; resembles «Star Wars»",
-      "Mikhail Glinka and Modest Mussorgsky; resembles «The Godfather»",
-      "Béla Bartók and Zoltán Kodály; resembles «2001: A Space Odyssey»"
+    "id": 26,
+    "era": "Romantic",
+    "chapter": "ch2_early_romantic",
+    "slideRef": "PPT 3 · Slide 7",
+    "q": "Who was Felix Mendelssohn's gifted older sister, also an accomplished pianist and composer?",
+    "options": [
+      "George Sand",
+      "Fanny Mendelssohn",
+      "Alma Mahler",
+      "Clara Schumann"
     ],
-    answer: 0,
-    exp: "PPT 3, Slide 26 pairs Czech Nationalists Antonín Dvořák (Cello Concerto, Sym. No. 9) and Bedřich Smetana (My Fatherland — The Moldau), and explicitly links Dvořák's 4th Mvt. directly next to 'Jaws'."
+    "answer": 1,
+    "exp": "Fanny Mendelssohn was a remarkable prodigy and composer who deeply shaped Felix's artistic circle."
   },
   {
-    id: 25,
-    era: "Nationalism",
-    q: "Which pair correctly matches the Nordic Nationalist composers and their homelands on PPT 3, Slide 27?",
-    options: [
-      "Edvard Grieg (Sweden) and Jean Sibelius (Denmark)",
-      "Edvard Grieg (Norway — «Peer Gynt», Piano Concerto in A Minor) and Jean Sibelius (Finland — «Finlandia», Violin Concerto in D Minor)",
-      "Edvard Grieg (Czech) and Jean Sibelius (Russia)",
-      "Edvard Grieg (Poland) and Jean Sibelius (Hungary)"
+    "id": 27,
+    "era": "Romantic",
+    "chapter": "ch2_early_romantic",
+    "slideRef": "PPT 3 · Slide 8",
+    "q": "What structural innovation marks the opening of Mendelssohn's Violin Concerto in E Minor, Op. 64?",
+    "options": [
+      "It requires two pianos and a solo cello",
+      "It ends with a 15-minute spoken narration",
+      "The solo violin enters almost immediately (bar 2) instead of waiting for a long orchestral exposition",
+      "It has no solo instrument at all"
     ],
-    answer: 1,
-    exp: "PPT 3, Slide 27 pairs Edvard Grieg (1843–1907, Norway) and Jean Sibelius (1865–1957, Finland)."
+    "answer": 2,
+    "exp": "Mendelssohn broke Classical concerto convention by launching the soloist immediately, connecting movements seamlessly, and placing the cadenza before the recapitulation."
   },
   {
-    id: 26,
-    era: "Nationalism",
-    q: "On PPT 3, Slide 28, who is honored as the 'Founder of the Russian school,' and what group did Rimsky-Korsakov and Mussorgsky belong to?",
-    options: [
-      "Pyotr Ilyich Tchaikovsky; The Second Viennese School",
-      "Mikhail Glinka («Ruslan and Ludmilla»); 'The Five' (= 'The Mighty Handful')",
-      "Sergei Rachmaninoff; Les Six",
-      "Igor Stravinsky; The League of David"
+    "id": 28,
+    "era": "Romantic",
+    "chapter": "ch2_early_romantic",
+    "slideRef": "PPT 3 · Slide 8",
+    "q": "To which Romantic genre does Mendelssohn's 'Songs without Words' (including 'Spring Song') belong?",
+    "options": [
+      "Symphonic tone poem",
+      "Grand four-act opera",
+      "Sacred Latin Requiem",
+      "Solo piano character piece"
     ],
-    answer: 1,
-    exp: "PPT 3, Slide 28 lists Mikhail Glinka (1804–1857, Russia — 'Founder of the Russian school'), Nikolai Rimsky-Korsakov (1844–1908, Scheherazade, Flight of the Bumblebee), and 'The Five (= The Mighty Handful, Russia)'."
+    "answer": 3,
+    "exp": "Songs without Words are lyrical, singing miniatures written purely for solo piano—no vocalist involved."
   },
   {
-    id: 27,
-    era: "Nationalism",
-    q: "Which member of 'The Five' composed the piano cycle «Pictures at an Exhibition» (including 'Baba Yaga' and 'The Great Gate of Kiev', #33)? (PPT 3, Slide 29)",
-    options: [
-      "Modest Mussorgsky",
-      "Nikolai Rimsky-Korsakov",
-      "Alexander Borodin",
-      "Sergei Prokofiev"
+    "id": 29,
+    "era": "Romantic",
+    "chapter": "ch2_early_romantic",
+    "slideRef": "PPT 3 · Slide 8",
+    "q": "Which Mendelssohn incidental music contains the world-famous recessional 'Wedding March'?",
+    "options": [
+      "A Midsummer Night's Dream",
+      "Peer Gynt",
+      "Lohengrin",
+      "Romeo and Juliet"
     ],
-    answer: 0,
-    exp: "PPT 3, Slide 29 is dedicated to Modest Mussorgsky (1839–1881, Russia) and his suite Pictures at an Exhibition."
+    "answer": 0,
+    "exp": "Composed for Shakespeare's play, A Midsummer Night's Dream provides the celebratory organ recessional often paired with Wagner's Bridal Chorus."
   },
   {
-    id: 28,
-    era: "Nationalism",
-    q: "Which three famous ballets—alongside Piano Concerto No. 1, Violin Concerto, 1812 Overture, and Symphony No. 6 'Pathétique'—were composed by Pyotr Ilyich Tchaikovsky? (PPT 3, Slide 30)",
-    options: [
-      "«The Rite of Spring», «The Firebird», and «Romeo and Juliet»",
-      "«Swan Lake», «The Nutcracker» (#36), and «The Sleeping Beauty»",
-      "«Boléro», «Daphnis et Chloé», and «Petrouchka»",
-      "«Coppélia», «Giselle», and «Carmen»"
+    "id": 30,
+    "era": "Romantic",
+    "chapter": "ch2_early_romantic",
+    "slideRef": "PPT 3 · Slide 8",
+    "q": "Which vibrant Mendelssohn symphony was inspired by his travels south of the Alps?",
+    "options": [
+      "Symphony No. 9, 'From the New World'",
+      "Symphony No. 4, 'Italian'",
+      "Symphony No. 8, 'Unfinished'",
+      "Symphony No. 6, 'Pathétique'"
     ],
-    answer: 1,
-    exp: "PPT 3, Slide 30 features Tchaikovsky's Piano Concerto No. 1 (#34), Violin Concerto, Symphony No. 6 'Pathétique' (#35), Swan Lake, The Nutcracker (#36), and 1812 Overture (his three great ballets are Swan Lake, Sleeping Beauty, and The Nutcracker)."
+    "answer": 1,
+    "exp": "Symphony No. 4 ('Italian') radiates sunny energy and concludes with a fiery Italian saltarello dance."
   },
   {
-    id: 29,
-    era: "Nationalism",
-    q: "Which two 1970s pop songs did Prof. Chae link directly to Sergei Rachmaninoff's Piano Concerto No. 2 and Symphony No. 2 (#37) on PPT 3, Slide 31?",
-    options: [
-      "‘Yesterday’ and ‘Let It Be’",
-      "Eric Carmen's ‘All By Myself’ (from Rachmaninoff Piano Concerto No. 2) and ‘Never Gonna Fall in Love Again’ (from Rachmaninoff Symphony No. 2, 3rd Mvt. #37)",
-      "‘My Way’ and ‘Strangers in the Night’",
-      "‘We Will Rock You’ and ‘Bohemian Rhapsody’"
+    "id": 31,
+    "era": "Romantic",
+    "chapter": "ch2_early_romantic",
+    "slideRef": "PPT 3 · Slide 9",
+    "q": "What role did Clara Schumann play in Robert Schumann's life and music?",
+    "options": [
+      "A Baroque composer from Leipzig",
+      "His librettist for French comic operettas",
+      "His wife, virtuosic concert pianist, musical inspiration (muse), and artistic companion",
+      "His Viennese publishing rival"
     ],
-    answer: 1,
-    exp: "PPT 3, Slide 31 explicitly notes '(12'30\" All by myself)' next to Piano Concerto No. 2 and '(symphony no. 2 + Never gonna fall in love again)' next to Symphony No. 2."
+    "answer": 2,
+    "exp": "Clara Schumann was one of Europe's greatest pianists, inspiring Robert's music and later championing Brahms."
   },
   {
-    id: 30,
-    era: "Nationalism",
-    q: "In Rachmaninoff's «Rhapsody on a Theme of Paganini» (#39), what happens in the famous 18th Variation (16'20''~)? (PPT 3, Slide 4)",
-    options: [
-      "The orchestra plays the Gregorian 'Dies Irae' at triple speed",
-      "Rachmaninoff inverts (flips upside down) Paganini's snappy A-minor Caprice No. 24 theme into a lush, slow D-flat major romantic melody",
-      "A solo violin plays the original theme completely unaccompanied",
-      "The piano plays a 12-tone serial row"
+    "id": 32,
+    "era": "Romantic",
+    "chapter": "ch2_early_romantic",
+    "slideRef": "PPT 3 · Slide 9",
+    "q": "What do Robert Schumann's two fictional alter egos, Eusebius and Florestan, represent?",
+    "options": [
+      "Eusebius = French impressionism; Florestan = German baroque",
+      "Eusebius = absolute music; Florestan = Gregorian chant",
+      "Eusebius = operatic tenor; Florestan = orchestral conductor",
+      "Eusebius = dreamy, gentle, introspective; Florestan = fiery, impulsive, passionate"
     ],
-    answer: 1,
-    exp: "Rachmaninoff's 18th Variation famously turns Paganini's Caprice No. 24 theme upside-down (inversion) in a warm, slow D-flat major cantabile."
+    "answer": 3,
+    "exp": "Schumann expressed the two halves of his personality through these contrasting pen names in his essays and piano cycles."
   },
   {
-    id: 31,
-    era: "LateRomantic",
-    q: "What three core concepts define Richard Wagner's (1813–1883) revolutionary operatic aesthetic on PPT 3, Slide 32?",
-    options: [
-      "Bel canto, opera buffa, and da capo aria",
-      "Music drama, Gesamtkunstwerk ('total work of art'), and Leitmotif ('leading motive')",
-      "Absolute music, figured bass, and terraced dynamics",
-      "Serialism, primitivism, and aleatoric chance"
+    "id": 33,
+    "era": "Romantic",
+    "chapter": "ch2_early_romantic",
+    "slideRef": "PPT 3 · Slide 9",
+    "q": "What was the name of the influential music journal Robert Schumann founded and edited?",
+    "options": [
+      "Die Neue Zeitschrift für Musik (The New Journal for Music)",
+      "The Musical Times of Paris",
+      "The Viennese Waltz Gazette",
+      "Allgemeine Opern-Lexikon"
     ],
-    answer: 1,
-    exp: "PPT 3, Slide 32: 'Richard Wagner (1813–1883, Germany): Music drama; Gesamtkunstwerk; Leitmotif; against the traditional tonal system (*Tristan chords).'"
+    "answer": 0,
+    "exp": "Through Die Neue Zeitschrift für Musik, Schumann promoted cutting-edge talents including Chopin and young Brahms."
   },
   {
-    id: 32,
-    era: "LateRomantic",
-    q: "Why does Prof. Chae highlight the 'Tristan chord' (from Wagner's «Tristan und Isolde») on PPT 3, Slide 32?",
-    options: [
-      "It is the simplest C-major triad in Classical piano sonatas",
-      "Its unresolved dissonance pushed 'against the traditional tonal system,' paving the path toward 20th-century atonality",
-      "It was stolen from Mozart's Misericordias Domini",
-      "It was originally written for solo classical guitar by Tárrega"
+    "id": 34,
+    "era": "Romantic",
+    "chapter": "ch2_early_romantic",
+    "slideRef": "PPT 3 · Slide 9",
+    "q": "What was the 'League of David' (Davidsbündler) in Schumann's writing?",
+    "options": [
+      "An Italian Bel Canto singing conservatory",
+      "An imaginary alliance of progressive artists fighting stale, unimaginative 'philistines'",
+      "A group of five Russian nationalist composers",
+      "A medieval monastery in Austria"
     ],
-    answer: 1,
-    exp: "PPT 3, Slide 32 notes 'against the traditional tonal system — *Tristan chords'—because Wagner's harmonic suspension postponed resolution for hours, weakening functional Major/Minor tonality."
+    "answer": 1,
+    "exp": "Schumann invented the League of David to defend genuine poetic artistry against dry commercial convention."
   },
   {
-    id: 33,
-    era: "LateRomantic",
-    q: "Which Austrian Late-Romantic symphonist is paired with Wagner on Slide 32 (Symphony No. 7), and which Austrian Late-Romantic master wrote Symphony No. 5's 'Adagietto' (#42) and «Ich bin der Welt abhanden gekommen» on Slide 33?",
-    options: [
-      "Anton Bruckner (Slide 32) and Gustav Mahler (Slide 33)",
-      "Franz Schubert (Slide 32) and Johannes Brahms (Slide 33)",
-      "Arnold Schoenberg (Slide 32) and Béla Bartók (Slide 33)",
-      "Johann Strauss Sr. (Slide 32) and Richard Strauss (Slide 33)"
+    "id": 35,
+    "era": "Romantic",
+    "chapter": "ch2_early_romantic",
+    "slideRef": "PPT 3 · Slide 10",
+    "q": "Which Robert Schumann piano work demonstrates 'thematic coding' by spelling a name (A–B♭–E–G–G) in musical pitches?",
+    "options": [
+      "Widmung, Op. 25 No. 1",
+      "Träumerei, Op. 15 No. 7",
+      "Abegg Variations, Op. 1",
+      "Kinderszenen, Op. 15"
     ],
-    answer: 0,
-    exp: "PPT 3, Slide 32 pairs Anton Bruckner (1824–1896, Austria, Symphony No. 7) at the bottom, and Slide 33 features Gustav Mahler (1860–1911, Austria, Ich bin der Welt abhanden gekommen & Symphony No. 5, 4th Mvt. #42)."
+    "answer": 2,
+    "exp": "In German notation, B represents B-flat, letting the opening notes spell A–B–E–G–G."
   },
   {
-    id: 34,
-    era: "LateRomantic",
-    q: "Which statement accurately distinguishes the three composers named 'Strauss' on PPT 3, Slide 34?",
-    options: [
-      "Richard Strauss was the father of Johann Strauss Jr.",
-      "Richard Strauss (1864–1949, Germany) wrote tone poems («Also Sprach Zarathustra» #43) & operas («Der Rosenkavalier»); Johann Strauss Sr. (Austria) wrote «Radetzky March» (#44); Johann Strauss Jr. (Austria) was the 'Waltz King' («Blue Danube», «Voices of Spring» #45, «Die Fledermaus»)",
-      "All three were Viennese brothers who wrote only waltzes",
-      "Johann Strauss Jr. wrote «Also Sprach Zarathustra» for 2001: A Space Odyssey"
+    "id": 36,
+    "era": "Romantic",
+    "chapter": "ch2_early_romantic",
+    "slideRef": "PPT 3 · Slide 10",
+    "q": "What is the English meaning and genre of Schumann's 'Widmung'?",
+    "options": [
+      "'Dreaming' — a quiet solo piano piece",
+      "'Moonlight' — an Impressionist orchestral poem",
+      "'Farewell' — a four-part Latin choral motet",
+      "'Dedication' — an ecstatic German Lied for voice and piano dedicated to Clara"
     ],
-    answer: 1,
-    exp: "PPT 3, Slide 34 carefully separates German Late-Romantic Richard Strauss (Also Sprach Zarathustra, Der Rosenkavalier) from Austrian father-and-son Johann Strauss Sr. (Radetzky March) and Johann Strauss Jr. (Blue Danube, Die Fledermaus, Frühlingsstimmen)."
+    "answer": 3,
+    "exp": "From Myrthen (Op. 25 No. 1), 'Widmung' was Robert's passionate wedding gift to Clara; Liszt later made a famous piano transcription."
   },
   {
-    id: 35,
-    era: "LateRomantic",
-    q: "Which two British Late-Romantic composers are featured on PPT 3, Slide 35?",
-    options: [
-      "Benjamin Britten and Henry Purcell",
-      "Gustav Holst («The Planets» — 'Mars', 'Jupiter' / 'I Vow to Thee, My Country') and Edward Elgar (Cello Concerto, 'Nimrod', «Salut d'amour» #46, «Pomp and Circumstance»)",
-      "Ralph Vaughan Williams and Thomas Tallis",
-      "George Frideric Handel and William Byrd"
+    "id": 37,
+    "era": "Romantic",
+    "chapter": "ch2_early_romantic",
+    "slideRef": "PPT 3 · Slide 10",
+    "q": "Which larger piano cycle contains Robert Schumann's gentle, nostalgic 'Träumerei' ('Dreaming')?",
+    "options": [
+      "Kinderszenen (Scenes from Childhood), Op. 15 No. 7",
+      "Abegg Variations, Op. 1",
+      "Myrthen, Op. 25",
+      "Carnaval, Op. 9"
     ],
-    answer: 1,
-    exp: "PPT 3, Slide 35 features United Kingdom composers Gustav Holst (1874–1934) and Edward Elgar (1857–1934)."
+    "answer": 0,
+    "exp": "Träumerei is the seventh and centerpiece movement of Schumann's 13-piece nostalgic cycle Kinderszenen."
   },
   {
-    id: 36,
-    era: "LateRomantic",
-    q: "Which four Spanish composers/virtuosos are showcased on PPT 3, Slide 36?",
-    options: [
-      "Pablo Sarasate («Zigeunerweisen»), Manuel de Falla («Spanish Dance», «Ritual Fire Dance»), Enrique Granados («Spanish Dance»), and Francisco Tárrega («Recuerdos de la Alhambra» #47)",
-      "Isaac Albéniz, Joaquín Rodrigo, Astor Piazzolla, and Villa-Lobos",
-      "Giuseppe Verdi, Giacomo Puccini, Pietro Mascagni, and Ruggero Leoncavallo",
-      "Claude Debussy, Maurice Ravel, Erik Satie, and Georges Bizet"
+    "id": 38,
+    "era": "Romantic",
+    "chapter": "ch2_early_romantic",
+    "slideRef": "PPT 3 · Slide 11",
+    "q": "What is Niccolò Paganini's nationality, lifespan, and primary legacy?",
+    "options": [
+      "Hungary (1811–1886); inventor of the solo piano recital",
+      "Italy (1782–1840); supreme virtuoso who revolutionized violin technique",
+      "Poland (1810–1849); Poet of the Piano",
+      "Russia (1839–1881); composer of Pictures at an Exhibition"
     ],
-    answer: 0,
-    exp: "PPT 3, Slide 36 presents the four Spanish masters: Pablo Sarasate, Manuel de Falla, Enrique Granados, and Francisco Tárrega (#47)."
+    "answer": 1,
+    "exp": "Paganini pushed violin performance to dazzling extremes (left-hand pizzicato, harmonics, double stops) that inspired generations of Romantic composers."
   },
   {
-    id: 37,
-    era: "Impressionism",
-    q: "What are the defining characteristics of Claude Debussy's French 'Impressionism' on PPT 4, Slide 2?",
-    options: [
-      "Strict 12-tone serial rows and mathematical inversion",
-      "Reaction against Wagner's late Romanticism; focus on 'color' (timbre), ambiguous tonality, extended harmonies, modes & exotic scales, evocative titles, water; parallels painter Monet and Symbolist poets Baudelaire & Mallarmé",
-      "Strict Classical sonata-allegro form with Alberti bass",
-      "Loud German brass Leitmotifs and Norse mythology"
+    "id": 39,
+    "era": "Romantic",
+    "chapter": "ch2_early_romantic",
+    "slideRef": "PPT 3 · Slide 11",
+    "q": "Which group of composers drew direct creative inspiration from Paganini's Caprice No. 24?",
+    "options": [
+      "Cage, Ligeti, Takemitsu, and Tan Dun",
+      "Palestrina, Tallis, Gabrieli, and Monteverdi",
+      "Schumann, Chopin, Liszt, Berlioz, Brahms, Rachmaninoff, and Lutosławski",
+      "Rossini, Bellini, Donizetti, and Verdi"
     ],
-    answer: 1,
-    exp: "PPT 4, Slide 2 lists Debussy's Impressionism traits verbatim: 'Impressionism vs. Wagner's late romanticism; the use of \"color\"; ambiguous tonality; extended harmonies; use of modes and exotic scales, evocative titles, water; Monet; Baudelaire, Mallarmé.'"
+    "answer": 2,
+    "exp": "Paganini's iconic A-minor Caprice No. 24 sparked famous transcriptions and variations across both the 19th and 20th centuries."
   },
   {
-    id: 38,
-    era: "Impressionism",
-    q: "Which four works by Maurice Ravel (1875–1937, France) are highlighted on PPT 4, Slide 3?",
-    options: [
-      "«Clair de lune», «Arabesque No. 1», «Jardin sous la pluie», and «Afternoon of a Faun»",
-      "«Boléro» (#50), «Jeux d'eau» (#51), «Pavane pour une infante défunte», and «Gaspard de la nuit»",
-      "«Gymnopédie No. 1», «Gnossienne No. 1», and «Je te veux»",
-      "«The Rite of Spring», «The Firebird», and «Romeo and Juliet»"
+    "id": 40,
+    "era": "Romantic",
+    "chapter": "ch2_early_romantic",
+    "slideRef": "PPT 3 · Slide 12",
+    "q": "Which nickname and compositional constraint uniquely define Frédéric Chopin (1810–1849, Poland)?",
+    "options": [
+      "'Master of the Symphony' — wrote 41 symphonies",
+      "'Waltz King' — led Viennese ballroom orchestras",
+      "'Founder of Verismo' — wrote gritty Italian operas",
+      "'Poet of the Piano' — wrote almost exclusively for (or featuring) the piano"
     ],
-    answer: 1,
-    exp: "PPT 4, Slide 3 presents Maurice Ravel (1875–1937, France) with Boléro (#50), Jeux d'eau (#51), Pavane pour une infante défunte, and Gaspard de la nuit."
+    "answer": 3,
+    "exp": "Chopin fused Polish folk idioms (Polonaise, Mazurka) with French Parisian lyricism almost solely at the keyboard."
   },
   {
-    id: 39,
-    era: "Impressionism",
-    q: "Which eccentric French composer (1866–1925) wrote «Gymnopédie No. 1», «Gnossienne No. 1», and «Je te veux»? (PPT 4, Slide 4)",
-    options: [
-      "Erik Satie",
-      "Camille Saint-Saëns",
+    "id": 41,
+    "era": "Romantic",
+    "chapter": "ch2_early_romantic",
+    "slideRef": "PPT 3 · Slide 12",
+    "q": "Which three earlier composers most deeply influenced Frédéric Chopin's melodic and contrapuntal style?",
+    "options": [
+      "J. S. Bach, Mozart, and Vincenzo Bellini",
+      "Igor Stravinsky, Béla Bartók, and John Cage",
+      "Mikhail Glinka, Modest Mussorgsky, and César Cui",
+      "Richard Wagner, Gustav Mahler, and Arnold Schoenberg"
+    ],
+    "answer": 0,
+    "exp": "Chopin combined Bach's counterpoint, Mozart's Classical restraint, and Bellini's singing Italian Bel Canto melody."
+  },
+  {
+    "id": 42,
+    "era": "Romantic",
+    "chapter": "ch2_early_romantic",
+    "slideRef": "PPT 3 · Slide 13",
+    "q": "What is the key and famous nickname of Chopin's Polonaise Op. 53?",
+    "options": [
+      "C-sharp Minor — 'Moonlight' Polonaise",
+      "A-flat Major — 'Heroic' Polonaise",
+      "D-flat Major — 'Raindrop' Polonaise",
+      "E Minor — 'Revolutionary' Polonaise"
+    ],
+    "answer": 1,
+    "exp": "The noble 3/4 Polish dance rhythm and thunderous descending left-hand octaves earned Op. 53 the nickname 'Heroic.'"
+  },
+  {
+    "id": 43,
+    "era": "Romantic",
+    "chapter": "ch2_early_romantic",
+    "slideRef": "PPT 3 · Slide 13",
+    "q": "How did Chopin transform the piano 'etude' (study) compared to earlier dry technical drills?",
+    "options": [
+      "He replaced pianos with harpsichords inside every etude",
+      "He banned etudes from public performance",
+      "He elevated technical exercises into poetic, emotionally expressive concert repertoire",
+      "He added full brass choirs to etudes"
+    ],
+    "answer": 2,
+    "exp": "Chopin's Op. 10 and Op. 25 etudes—like 'Black Key,' 'Revolutionary,' and 'Butterfly'—pair extreme technique with genuine art."
+  },
+  {
+    "id": 44,
+    "era": "Romantic",
+    "chapter": "ch2_early_romantic",
+    "slideRef": "PPT 3 · Slide 14",
+    "q": "Which Chopin Nocturne is featured prominently in the film The Pianist?",
+    "options": [
+      "Nocturne in E-flat Major, Op. 9 No. 2",
+      "Polonaise Op. 53 'Heroic'",
+      "Etude Op. 25 No. 9 'Butterfly'",
+      "Nocturne in C-sharp Minor (posthumous)"
+    ],
+    "answer": 3,
+    "exp": "Keep the two Nocturnes distinct: The Pianist uses C-sharp Minor; the Finals standard listening track (#8) is Op. 9 No. 2 in E-flat Major."
+  },
+  {
+    "id": 45,
+    "era": "Romantic",
+    "chapter": "ch3_program_french",
+    "slideRef": "PPT 3 · Slide 15",
+    "q": "Which Hungarian virtuoso (1811–1886) became Europe's first public piano superstar and invented the solo recital?",
+    "options": [
+      "Franz Liszt",
+      "Felix Mendelssohn",
+      "Johannes Brahms",
+      "Frédéric Chopin"
+    ],
+    "answer": 0,
+    "exp": "Liszt turned the piano sideways in profile, commanded entire concerts alone, and ignited 'Lisztomania' across Europe."
+  },
+  {
+    "id": 46,
+    "era": "Romantic",
+    "chapter": "ch3_program_french",
+    "slideRef": "PPT 3 · Slide 15",
+    "q": "Which compositional technique and orchestral genre were pioneered by Franz Liszt?",
+    "options": [
+      "Bel Canto opera buffa and recitativo secco",
+      "Thematic transformation (cyclic themes) and the symphonic poem",
+      "12-tone serialism and the string quartet",
+      "Aleatoric chance music and prepared piano"
+    ],
+    "answer": 1,
+    "exp": "Liszt transformed recurring themes across single-movement programmatic works called symphonic poems."
+  },
+  {
+    "id": 47,
+    "era": "Romantic",
+    "chapter": "ch3_program_french",
+    "slideRef": "PPT 3 · Slide 15",
+    "q": "How did Franz Liszt directly influence the physical evolution of the piano?",
+    "options": [
+      "He replaced felt hammers with guitar picks",
+      "He shrunk keyboards down to 4 octaves",
+      "His extreme dynamic and technical demands pushed makers toward stronger iron-framed concert grands",
+      "He removed the sustain pedal permanently"
+    ],
+    "answer": 2,
+    "exp": "Liszt's thunderous concert style drove 19th-century piano makers to build larger, louder, more resilient instruments."
+  },
+  {
+    "id": 48,
+    "era": "Romantic",
+    "chapter": "ch3_program_french",
+    "slideRef": "PPT 3 · Slide 16",
+    "q": "What sonic feature instantly identifies Liszt's 'La Campanella' (Paganini Etude No. 3)?",
+    "options": [
+      "A slow cello melody over two pianos",
+      "A marching bass drum and Latin choir",
+      "An unaccompanied classical guitar tremolo",
+      "Repeated high-register tinkling 'little bell' notes across wide leaps"
+    ],
+    "answer": 3,
+    "exp": "Adapted from Paganini's Violin Concerto No. 2, 'La Campanella' mimics sparkling little bells high on the keyboard."
+  },
+  {
+    "id": 49,
+    "era": "Romantic",
+    "chapter": "ch3_program_french",
+    "slideRef": "PPT 3 · Slide 16",
+    "q": "Which programmatic Liszt piece depicts a Cossack hero lashed to a galloping wild horse?",
+    "options": [
+      "Transcendental Etude No. 4, 'Mazeppa'",
+      "Hungarian Rhapsody No. 2",
+      "Dante Sonata",
+      "Piano Concerto No. 1"
+    ],
+    "answer": 0,
+    "exp": "'Mazeppa' explodes from sweeping whip-crack arpeggios into a relentless D-minor horse stampede."
+  },
+  {
+    "id": 50,
+    "era": "Romantic",
+    "chapter": "ch3_program_french",
+    "slideRef": "PPT 3 · Slide 16",
+    "q": "How does Liszt's Paganini Etude No. 6 differ instrumentally from Paganini's Caprice No. 24 and Rachmaninoff's Paganini Rhapsody?",
+    "options": [
+      "Liszt = solo violin; Paganini = piano + orchestra; Rachmaninoff = solo flute",
+      "Liszt = solo piano only; Paganini = solo violin only; Rachmaninoff = piano plus full orchestra",
+      "All three are written for solo piano only",
+      "Liszt = full choir; Paganini = string quartet; Rachmaninoff = solo guitar"
+    ],
+    "answer": 1,
+    "exp": "The instrumentation instantly separates all three Paganini Caprice No. 24 siblings in blind listening."
+  },
+  {
+    "id": 51,
+    "era": "Romantic",
+    "chapter": "ch3_program_french",
+    "slideRef": "PPT 3 · Slide 16",
+    "q": "Which crowd-pleasing Liszt piece—famously parodied by Victor Borge and cartoons—pairs a slow Hungarian lament with a blazing fast dance?",
+    "options": [
+      "La Campanella",
+      "Liebestraum No. 3",
+      "Hungarian Rhapsody No. 2",
+      "Mephisto Waltz"
+    ],
+    "answer": 2,
+    "exp": "Hungarian Rhapsody No. 2 showcases Gypsy-inspired slow-to-fast flair and explosive keyboard pyrotechnics."
+  },
+  {
+    "id": 52,
+    "era": "Romantic",
+    "chapter": "ch3_program_french",
+    "slideRef": "PPT 3 · Slide 17",
+    "q": "Which French composer (1803–1869) led Progressive Romanticism alongside Liszt and Wagner by breaking Classical symphonic formality?",
+    "options": [
+      "Johannes Brahms",
       "Charles Gounod",
-      "César Franck"
+      "César Franck",
+      "Hector Berlioz"
     ],
-    answer: 0,
-    exp: "PPT 4, Slide 4 features Erik Satie (1866–1925, France) with Je te veux, Gnossienne No. 1, and Gymnopédie No. 1."
+    "answer": 3,
+    "exp": "Berlioz pioneered huge expressive orchestras and literary Program Music in works like Symphonie fantastique."
   },
   {
-    id: 40,
-    era: "Modern",
-    q: "Which three composers form 'The Second Viennese School' (contrasting with the 1st Viennese School of Haydn, Mozart, and Beethoven), and what techniques did they pioneer? (PPT 4, Slide 5)",
-    options: [
-      "Debussy, Ravel, and Satie — Impressionism and whole-tone scales",
-      "Arnold Schoenberg, Anton Webern, and Alban Berg — 12-tone technique, Serialism, and Atonality (e.g., Schoenberg's «Pierrot Lunaire»)",
-      "Stravinsky, Prokofiev, and Shostakovich — Primitivism and Soviet Realism",
-      "Schubert, Schumann, and Brahms — German Lieder and Absolute Music"
+    "id": 53,
+    "era": "Romantic",
+    "chapter": "ch3_program_french",
+    "slideRef": "PPT 3 · Slide 17",
+    "q": "What is the exact 3-step lineage of recurring unifying melodies across Progressive Romanticism?",
+    "options": [
+      "Berlioz's idée fixe → Liszt's thematic transformation → Wagner's Leitmotif",
+      "Rossini's Bel Canto → Verdi's Requiem → Cage's 4'33''",
+      "Brahms's fugue → Chopin's rubato → Satie's furniture music",
+      "Schubert's D. number → Mozart's K. number → Bach's BWV"
     ],
-    answer: 1,
-    exp: "PPT 4, Slide 5: 'Arnold Schoenberg (1874–1951, Austria-USA): The 2nd Viennese School — 12-tone technique, Serialism, Atonal | A. Schoenberg, A. Webern, A. Berg | Pierrot Lunaire.'"
+    "answer": 0,
+    "exp": "Each composer expanded the concept of repeating and transforming a signature melody to unify massive dramatic works."
   },
   {
-    id: 41,
-    era: "Modern",
-    q: "How are Igor Stravinsky and Sergei Prokofiev categorized on PPT 4, Slide 6?",
-    options: [
-      "Stravinsky (Russia): Primitivism («The Rite of Spring» #52, «The Firebird») & Neo-classicism; Prokofiev (Russia): Neo-classicism («Piano Concerto No. 3», «Peter and the Wolf», «Romeo and Juliet» #53)",
-      "Both were American jazz composers",
-      "Both were Italian Verismo opera composers",
-      "Stravinsky led the 2nd Viennese School and Prokofiev founded Impressionism"
+    "id": 54,
+    "era": "Romantic",
+    "chapter": "ch3_program_french",
+    "slideRef": "PPT 3 · Slide 17",
+    "q": "What does Berlioz's term 'idée fixe' mean in Symphonie fantastique?",
+    "options": [
+      "A fixed drumbeat played nonstop for 15 minutes",
+      "A recurring melody representing the artist's obsessive beloved across all five movements",
+      "A traditional Baroque harpsichord bass line",
+      "A strict 12-tone row prohibiting pitch repetition"
     ],
-    answer: 0,
-    exp: "PPT 4, Slide 6 groups Stravinsky ('Primitivism; Neo-classicism' — Rite of Spring, Firebird) with Prokofiev ('Neo-classicism' — Piano Concerto No. 3, Peter and the Wolf, Romeo and Juliet)."
+    "answer": 1,
+    "exp": "The 'fixed idea' evolves from tender longing in Movement 1 to a grotesque witch's dance in Movement 5."
   },
   {
-    id: 42,
-    era: "Modern",
-    q: "Which Hungarian composer (1881–1945) fused 'Primitivism' and 'Nationalism' by collecting Eastern European folk tunes in works like «Romanian Folk Dances» (#54) and «6 Dances in Bulgarian Rhythm» (Mikrokosmos)? (PPT 4, Slide 7)",
-    options: [
-      "Franz Liszt",
-      "Béla Bartók",
-      "György Ligeti",
-      "Johannes Brahms"
+    "id": 55,
+    "era": "Romantic",
+    "chapter": "ch3_program_french",
+    "slideRef": "PPT 3 · Slide 17",
+    "q": "Which movement of Berlioz's Symphonie fantastique is 'March to the Scaffold' (Marche au supplice)?",
+    "options": [
+      "5th movement",
+      "2nd movement",
+      "4th movement",
+      "1st movement"
     ],
-    answer: 1,
-    exp: "PPT 4, Slide 7: 'Primitivism; Nationalism | Béla Bartók (1881–1945, Hungary) | Romanian Folk Dances (#54) | 6 Dances in Bulgarian Rhythm from \"Mikrokosmos\".'"
+    "answer": 2,
+    "exp": "Movement 4 depicts the artist dreaming he marches to his execution, ending with a sudden orchestral guillotine chop."
   },
   {
-    id: 43,
-    era: "Modern",
-    q: "Which American composer (1898–1937) fused 'Jazz + Classical music' in «Rhapsody in Blue» (#55), «An American in Paris», and the opera «Porgy and Bess» ('Summertime', #56)? (PPT 4, Slide 8)",
-    options: [
-      "Samuel Barber",
-      "John Cage",
-      "George Gershwin",
-      "Leonard Bernstein"
+    "id": 56,
+    "era": "Romantic",
+    "chapter": "ch3_program_french",
+    "slideRef": "PPT 3 · Slide 17",
+    "q": "Which medieval Gregorian chant is famously quoted in the 5th movement ('Dream of a Witches' Sabbath') of Symphonie fantastique?",
+    "options": [
+      "Ave Maria",
+      "Te Deum",
+      "Veni Creator Spiritus",
+      "Dies irae (Day of Wrath)"
     ],
-    answer: 2,
-    exp: "PPT 4, Slide 8: 'Jazz + classical music | George Gershwin (1898–1937, United States) | Rhapsody in Blue (#55), An American in Paris, Porgy and Bess (Summertime #56).'"
+    "answer": 3,
+    "exp": "Berlioz uses the ancient chant of the Dead in menacing brass and bells to evoke a macabre nightmare."
   },
   {
-    id: 44,
-    era: "Modern",
-    q: "What experimental 20th-century style is represented by John Cage's silent piece «4'33''», and what two terms describe György Ligeti's «Atmosphères» and «Musica Ricercata» on PPT 4, Slide 9?",
-    options: [
-      "John Cage = Aleatoric (chance) music; György Ligeti = Acoustic, Minimalism",
-      "John Cage = Verismo opera; György Ligeti = Bel canto",
-      "John Cage = Impressionism; György Ligeti = 1st Viennese School",
-      "John Cage = Nuevo Tango; György Ligeti = Symphonic Poem"
+    "id": 57,
+    "era": "Romantic",
+    "chapter": "ch3_program_french",
+    "slideRef": "PPT 3 · Slide 17",
+    "q": "List the first three movements of Berlioz's Symphonie fantastique in correct order.",
+    "options": [
+      "1. Rêveries–Passions · 2. Un bal · 3. Scène aux champs",
+      "1. Pastoral · 2. Funeral March · 3. Scherzo",
+      "1. Marche au supplice · 2. Dies irae · 3. Un bal",
+      "1. Sunrise · 2. Waltz · 3. Tempest"
     ],
-    answer: 0,
-    exp: "PPT 4, Slide 9 labels John Cage (1912–1992, US) with 'Aleatoric music' (4'33'') and György Ligeti (1923–2006, Hungary) with 'Acoustic, Minimalism' (Atmospheres, Musica Ricercata)."
+    "answer": 0,
+    "exp": "The full 5-movement arc runs: Passions → A Ball → Scene in the Fields → March to the Scaffold → Witches' Sabbath."
   },
   {
-    id: 45,
-    era: "Modern",
-    q: "Match the three mid-20th-century composers on PPT 4, Slide 10 to their nationalities and works:",
-    options: [
-      "Dmitri Shostakovich (USSR — Sym. No. 10, Waltz No. 2 #57); Hector Villa-Lobos (Brazil — «Bachianas Brasileiras No. 5»); Samuel Barber (USA — «Adagio for Strings», featured in Platoon)",
-      "Dmitri Shostakovich (Poland); Hector Villa-Lobos (Argentina); Samuel Barber (UK)",
-      "Dmitri Shostakovich («The Rite of Spring»); Villa-Lobos («Libertango»); Barber («4'33''»)",
-      "All three were members of Russia's 'The Five'"
+    "id": 58,
+    "era": "Romantic",
+    "chapter": "ch3_program_french",
+    "slideRef": "PPT 3 · Slide 18",
+    "q": "How is Johannes Brahms (1833–1897, Germany) classified in the 19th-century aesthetic debate?",
+    "options": [
+      "20th-century Neo-classicist living in America",
+      "Conservative Romantic champion of Absolute Music and Classical forms",
+      "Progressive Romantic founder of Program Music and music drama",
+      "Impressionist painter of whole-tone water scenes"
     ],
-    answer: 0,
-    exp: "PPT 4, Slide 10 features Dmitri Shostakovich (1906–1975, USSR), Hector Villa-Lobos (1887–1959, Brazil — Bachiana Brasileira No. 5), and Samuel Barber (1910–1981, United States — Adagio for Strings from Platoon)."
+    "answer": 1,
+    "exp": "Brahms wrote symphonies, concertos, sonatas, variations, and Klavierstücke grounded firmly in Classical structural discipline."
   },
   {
-    id: 46,
-    era: "Modern",
-    q: "Match all four contemporary/crossover composers on PPT 4, Slide 11 to their exact nationalities and works:",
-    options: [
-      "Astor Piazzolla (Argentina — «Libertango» #58); Tan Dun (China — Concerto for String Orchestra and Zheng); Takemitsu Toru (Japan — «Rain Spell»); Yun Isang (Korea — «Reak»)",
-      "Astor Piazzolla (Brazil); Tan Dun (Japan); Takemitsu Toru (China); Yun Isang (Korea)",
-      "Astor Piazzolla (Spain); Tan Dun (Korea); Takemitsu Toru (Japan); Yun Isang (China)",
-      "Astor Piazzolla (Argentina); Tan Dun (USA); Takemitsu Toru (France); Yun Isang (Germany)"
+    "id": 59,
+    "era": "Romantic",
+    "chapter": "ch3_program_french",
+    "slideRef": "PPT 3 · Slide 18",
+    "q": "Which meter and opening instrument define Brahms's lyrical Symphony No. 3, 3rd Movement (Poco allegretto)?",
+    "options": [
+      "Booming 4/4 timpani roll and crashing piano",
+      "Solo alto saxophone over jazz drums",
+      "Swaying 3/8 meter opened by singing cellos",
+      "Fast 2/4 Hungarian csárdás violin bursts"
     ],
-    answer: 0,
-    exp: "PPT 4, Slide 11 concludes the course with Astor Piazzolla (1921–1992, Argentina, Libertango #58), Tan Dun (1957– , China, Zheng Concerto), Takemitsu Toru (1930–1996, Japan, Rain Spell), and Yun Isang (1917–1995, Korea, Reak)."
+    "answer": 2,
+    "exp": "Warm cellos introduce the famous bittersweet 3/8 melody right from bar 1 without any external literary story."
   },
   {
-    id: 47,
-    era: "Romantic",
-    q: "In Romantic piano/lieder history, what role did Clara Schumann play for both Robert Schumann and Johannes Brahms? (PPT 3, Slides 9 & 18)",
-    options: [
-      "She was an Italian opera singer who premiered Verdi's Rigoletto",
-      "She was a celebrated concert pianist and composer who served as Robert Schumann's muse, inspiration, and companion—and later a lifelong musical confidante of Brahms",
-      "She was a Parisian ballet choreographer for Tchaikovsky",
-      "She was Franz Liszt's violin teacher"
+    "id": 60,
+    "era": "Romantic",
+    "chapter": "ch3_program_french",
+    "slideRef": "PPT 3 · Slide 18",
+    "q": "What style of dance is Brahms's Hungarian Dance No. 5, and what rhythmic trick makes it unmistakable?",
+    "options": [
+      "A stately 3/4 Polish royal processional",
+      "A slow 9/8 Impressionist moonlight piece",
+      "A calm 3/4 Viennese waltz sung by a soprano",
+      "A fiery 2/4 Hungarian csárdás with sudden stops, stretched rubato, and wild fast bursts"
     ],
-    answer: 1,
-    exp: "PPT 3, Slide 9 calls Clara Schumann 'musical inspiration, muse, musical ideas, musical companion,' and Slide 18 lists 'Clara Schumann' among Brahms's core influences."
+    "answer": 3,
+    "exp": "Rather than a steady waltz, Hungarian Dance No. 5 thrives on dramatic tempo swings inspired by Romani café bands."
   },
   {
-    id: 48,
-    era: "Romantic",
-    q: "What structural device gives Berlioz's «Symphonie fantastique» (#13) its dramatic unity across all five movements? (PPT 3, Slide 17)",
-    options: [
-      "Basso continuo figured bass",
-      "Idée fixe ('fixed idea') — a recurring melody representing the artist's beloved",
-      "12-tone serial inversion",
-      "Double exposition ritornello"
+    "id": 61,
+    "era": "Romantic",
+    "chapter": "ch3_program_french",
+    "slideRef": "PPT 3 · Slide 18",
+    "q": "Which late solo piano genre title did Brahms favor for intimate miniatures such as his Intermezzo Op. 118 No. 2?",
+    "options": [
+      "Klavierstücke (character pieces for piano)",
+      "Symphonic poems",
+      "Music dramas",
+      "Tone rows"
     ],
-    answer: 1,
-    exp: "PPT 3, Slide 17 highlights 'representative romantic program music; idée fixe' — the recurring theme of the beloved transformed across all 5 movements."
+    "answer": 0,
+    "exp": "Brahms wrote deeply introspective late piano pieces (Klavierstücke), including Intermezzi, Ballades, and Rhapsodies."
   },
   {
-    id: 49,
-    era: "Romantic",
-    q: "Which structural innovation in Felix Mendelssohn's Violin Concerto in E Minor, Op. 64 (#5) broke Classical concerto tradition?",
-    options: [
-      "It has no orchestra at all, only a solo violin",
-      "Instead of a long orchestral exposition first, the solo violin enters almost immediately in measure 2, and the cadenza is written out before the Recapitulation",
-      "It uses a harpsichord basso continuo throughout",
-      "It is written in 12-tone serialism"
+    "id": 62,
+    "era": "Romantic",
+    "chapter": "ch3_program_french",
+    "slideRef": "PPT 3 · Slide 19",
+    "q": "Which two colorful programmatic works are Camille Saint-Saëns's (1835–1921, France) best-known masterpieces?",
+    "options": [
+      "Symphonie fantastique and Harold in Italy",
+      "The Carnival of the Animals and Danse Macabre",
+      "Carmen and L'Arlésienne",
+      "Boléro and Jeux d'eau"
     ],
-    answer: 1,
-    exp: "Mendelssohn's Violin Concerto in E Minor (1844) famously dispenses with the Classical double exposition by bringing the solo violin in right away in bar 2 and placing a written-out cadenza before the Recapitulation."
+    "answer": 1,
+    "exp": "Saint-Saëns combined sparkling French clarity with vivid storytelling and witty musical humor."
   },
   {
-    id: 50,
-    era: "Romantic",
-    q: "What distinguishes a 'Symphonic Poem' (Tone Poem, pioneered by Franz Liszt) from a traditional multi-movement Symphony? (PPT 3, Slides 4 & 15)",
-    options: [
-      "A symphonic poem is a single-movement orchestral work that illustrates a poem, story, landscape, or philosophical idea",
-      "A symphonic poem is always sung by a solo soprano with guitar",
-      "A symphonic poem strictly follows 4 movements of absolute music",
-      "A symphonic poem is written only for solo piano"
+    "id": 63,
+    "era": "Romantic",
+    "chapter": "ch3_program_french",
+    "slideRef": "PPT 3 · Slide 19",
+    "q": "Which instruments perform Saint-Saëns's 'The Swan' from The Carnival of the Animals?",
+    "options": [
+      "Solo violin and pipe organ",
+      "Full symphony orchestra with brass fanfare",
+      "Solo cello accompanied by two pianos only",
+      "Solo flute and harpsichord"
     ],
-    answer: 0,
-    exp: "Liszt created the symphonic poem (e.g., Mazeppa, Les Préludes; later Sibelius's Finlandia and R. Strauss's Also Sprach Zarathustra #43) as a single continuous programmatic orchestral work."
+    "answer": 2,
+    "exp": "The noble cello glides gracefully over shimmering broken-chord water ripples played by two pianos."
   },
   {
-    id: 51,
-    era: "Romantic",
-    q: "Which composer was dubbed the 'Poet of the Piano,' fused Polish folk dances (Polonaise, Mazurka) with French elegance, and drew inspiration from Bach, Mozart, and Bellini? (PPT 3, Slide 12)",
-    options: [
-      "Franz Liszt",
-      "Frédéric Chopin",
-      "Sergei Rachmaninoff",
+    "id": 64,
+    "era": "Romantic",
+    "chapter": "ch3_program_french",
+    "slideRef": "PPT 3 · Slide 19",
+    "q": "Which movement in Saint-Saëns's Carnival of the Animals humorously parodies Offenbach's Can-Can in slow motion?",
+    "options": [
+      "'The Swan'",
+      "'The Aquarium'",
+      "'Fossils'",
+      "'Tortoises' (Tortues)"
+    ],
+    "answer": 3,
+    "exp": "'Tortoises' stretches Offenbach's hyper-fast galop to a hilarious lumbering crawl."
+  },
+  {
+    "id": 65,
+    "era": "Romantic",
+    "chapter": "ch3_program_french",
+    "slideRef": "PPT 3 · Slide 19",
+    "q": "Which shimmering keyboard percussion timbre gives Saint-Saëns's 'The Aquarium' its sparkling underwater effect?",
+    "options": [
+      "Glockenspiel (or celesta) paired with rippling pianos and flute",
+      "Bass drum and four French horns",
+      "Harpsichord continuo",
+      "Timpani roll and electric bass"
+    ],
+    "answer": 0,
+    "exp": "Rapid cascading piano arpeggios and crystalline bells create the unmistakable shimmering fish-tank color."
+  },
+  {
+    "id": 66,
+    "era": "Romantic",
+    "chapter": "ch3_program_french",
+    "slideRef": "PPT 3 · Slide 20",
+    "q": "Which French composer (1818–1893) layered his famous 'Ave Maria' melody over J. S. Bach's Prelude in C Major and wrote the opera Roméo et Juliette?",
+    "options": [
+      "Georges Bizet",
+      "Charles Gounod",
+      "César Franck",
+      "Jacques Offenbach"
+    ],
+    "answer": 1,
+    "exp": "Gounod fused a soaring lyrical melody directly onto Bach's Well-Tempered Clavier Book I Prelude No. 1."
+  },
+  {
+    "id": 67,
+    "era": "Romantic",
+    "chapter": "ch3_program_french",
+    "slideRef": "PPT 3 · Slide 20",
+    "q": "Which Belgian-born French composer and organist (1822–1890) composed the beloved cyclic Violin Sonata in A Major?",
+    "options": [
+      "Charles Gounod",
+      "Erik Satie",
+      "César Franck",
+      "Jacques Offenbach"
+    ],
+    "answer": 2,
+    "exp": "César Franck championed cyclic unity across movements in late-19th-century French chamber and organ music."
+  },
+  {
+    "id": 68,
+    "era": "Romantic",
+    "chapter": "ch3_program_french",
+    "slideRef": "PPT 3 · Slide 20",
+    "q": "Which satirical French composer (1819–1880) wrote The Tales of Hoffmann and the famous Can-Can in Orpheus in the Underworld?",
+    "options": [
+      "Hector Berlioz",
+      "Camille Saint-Saëns",
+      "Claude Debussy",
+      "Jacques Offenbach"
+    ],
+    "answer": 3,
+    "exp": "Offenbach was the king of witty Parisian comic operetta; the Infernal Galop arrives at 7:00 in the Orpheus overture."
+  },
+  {
+    "id": 69,
+    "era": "Opera",
+    "chapter": "ch4_opera",
+    "slideRef": "PPT 3 · Slide 21",
+    "q": "What does Italian 'Bel Canto' literally mean, and which trio of composers defines it?",
+    "options": [
+      "'Beautiful singing' — Rossini, Bellini, and Donizetti",
+      "'Raw realism' — Leoncavallo, Mascagni, and Bizet",
+      "'Total artwork' — Wagner, Bruckner, and Mahler",
+      "'New tango' — Piazzolla, Villa-Lobos, and Tan Dun"
+    ],
+    "answer": 0,
+    "exp": "Early 19th-century Italian Bel Canto celebrated agile, lyrical, ornamented singing above heavy orchestral textures."
+  },
+  {
+    "id": 70,
+    "era": "Opera",
+    "chapter": "ch4_opera",
+    "slideRef": "PPT 3 · Slide 21",
+    "q": "Which Rossini overture finale opens with a bright trumpet fanfare before charging into the galloping 'Lone Ranger' theme?",
+    "options": [
+      "Die Fledermaus Overture",
+      "William Tell Overture Finale",
+      "Orpheus in the Underworld Overture",
+      "1812 Overture"
+    ],
+    "answer": 1,
+    "exp": "Gioachino Rossini's energetic Finale brings the Alpine drama of William Tell to an exhilarating gallop."
+  },
+  {
+    "id": 71,
+    "era": "Opera",
+    "chapter": "ch4_opera",
+    "slideRef": "PPT 3 · Slide 21",
+    "q": "Which Bel Canto composer wrote both L'elisir d'amore ('Una furtiva lagrima') and Lucia di Lammermoor?",
+    "options": [
+      "Giuseppe Verdi",
+      "Giacomo Puccini",
+      "Gaetano Donizetti",
+      "Ruggero Leoncavallo"
+    ],
+    "answer": 2,
+    "exp": "Donizetti excelled in both touching comic tenderness (L'elisir d'amore) and dramatic coloratura mad scenes (Lucia)."
+  },
+  {
+    "id": 72,
+    "era": "Opera",
+    "chapter": "ch4_opera",
+    "slideRef": "PPT 3 · Slide 21",
+    "q": "Which opera by Umberto Giordano bridges late Italian romanticism into intense Verismo drama?",
+    "options": [
+      "Aida",
+      "Nabucco",
+      "La Traviata",
+      "Andrea Chénier"
+    ],
+    "answer": 3,
+    "exp": "Andrea Chénier exemplifies passionate, realistic late-19th-century Italian dramatic opera."
+  },
+  {
+    "id": 73,
+    "era": "Opera",
+    "chapter": "ch4_opera",
+    "slideRef": "PPT 3 · Slide 22",
+    "q": "Which French opera by Georges Bizet (1875) shocked Paris with working-class realism and paved the way for Verismo opera?",
+    "options": [
+      "Carmen",
+      "Orpheus in the Underworld",
+      "Faust",
+      "Roméo et Juliette"
+    ],
+    "answer": 0,
+    "exp": "Carmen moved opera from noble heroes to passionate factory workers, soldiers, smugglers, and fatal jealousy."
+  },
+  {
+    "id": 74,
+    "era": "Opera",
+    "chapter": "ch4_opera",
+    "slideRef": "PPT 3 · Slide 22",
+    "q": "What voice type and mood characterize Bizet's 'Toreador Song' from Carmen?",
+    "options": [
+      "Coloratura soprano — delicate birdlike trills",
+      "Baritone + chorus — bold, swaggering French bullfighter march",
+      "Solo tenor — weeping tragic clown lament",
+      "A cappella male choir — medieval Latin chant"
+    ],
+    "answer": 1,
+    "exp": "Escamillo boasts of bravery in the bullring over a strutting, unmistakable march tune."
+  },
+  {
+    "id": 75,
+    "era": "Opera",
+    "chapter": "ch4_opera",
+    "slideRef": "PPT 3 · Slide 22",
+    "q": "How does Bizet's 'Gypsy Song' from Carmen differ from 'Toreador Song'?",
+    "options": [
+      "Slow minor-key funeral march",
+      "English blues lullaby with jazz saxophone",
+      "Mezzo-soprano + tambourines in a Spanish dance that accelerates wildly into 'Tra-la-la-la!'",
+      "Purely instrumental prayerful unison violins"
+    ],
+    "answer": 2,
+    "exp": "The accelerating tempo and rattling percussion capture fiery Romani tavern energy."
+  },
+  {
+    "id": 76,
+    "era": "Opera",
+    "chapter": "ch4_opera",
+    "slideRef": "PPT 3 · Slide 22",
+    "q": "In what language are all the arias of Bizet's Carmen ('Habanera,' 'Seguidilla,' 'Toreador,' 'Gypsy') sung?",
+    "options": [
+      "German",
+      "Spanish",
+      "Italian",
+      "French"
+    ],
+    "answer": 3,
+    "exp": "Even though the story takes place in Seville, Spain, Bizet composed Carmen in French."
+  },
+  {
+    "id": 77,
+    "era": "Opera",
+    "chapter": "ch4_opera",
+    "slideRef": "PPT 3 · Slide 23",
+    "q": "What does the Italian opera term 'Verismo' mean, and who are its twin founding composers?",
+    "options": [
+      "Realism (raw everyday passion and tragedy) — Leoncavallo and Mascagni",
+      "Comic satire — Offenbach and Sullivan",
+      "Chance music — Cage and Ligeti",
+      "Idealized gods — Rossini and Bellini"
+    ],
+    "answer": 0,
+    "exp": "Verismo spotlights ordinary people pushed to violent extremes; Pagliacci and Cavalleria Rusticana are often paired as 'Cav & Pag.'"
+  },
+  {
+    "id": 78,
+    "era": "Opera",
+    "chapter": "ch4_opera",
+    "slideRef": "PPT 3 · Slide 23",
+    "q": "Match Ruggero Leoncavallo's famous Verismo aria 'Vesti la giubba' to its opera and literal English meaning.",
+    "options": [
+      "Rigoletto — 'Woman is Fickle'",
+      "Pagliacci — 'Put on the Costume'",
+      "Cavalleria Rusticana — 'Rustic Chivalry'",
+      "Turandot — 'No One Shall Sleep'"
+    ],
+    "answer": 1,
+    "exp": "Heartbroken clown Canio sobs 'Ridi, Pagliaccio!' ('Laugh, clown!') as he prepares to perform onstage."
+  },
+  {
+    "id": 79,
+    "era": "Opera",
+    "chapter": "ch4_opera",
+    "slideRef": "PPT 3 · Slide 23",
+    "q": "What makes Pietro Mascagni's Intermezzo from Cavalleria Rusticana instantly recognizable in a listening exam?",
+    "options": [
+      "Four booming bass-drum slams with roaring Latin choir",
+      "Fast blazing Can-Can with cymbals",
+      "Purely instrumental (zero singing) — prayerful unison violins with soft harp/organ in 3/4",
+      "Solo coloratura soprano fireworks"
+    ],
+    "answer": 2,
+    "exp": "Famously used to open Martin Scorsese's Raging Bull, it offers serene beauty before the opera's tragic climax."
+  },
+  {
+    "id": 80,
+    "era": "Opera",
+    "chapter": "ch4_opera",
+    "slideRef": "PPT 3 · Slide 24",
+    "q": "Which four landmark operas represent Giuseppe Verdi (1813–1901), the titan of Italian dramatic opera?",
+    "options": [
+      "Carmen, Faust, Roméo et Juliette, and Orpheus",
+      "La Bohème, Madama Butterfly, Turandot, and Gianni Schicchi",
+      "Die Walküre, Lohengrin, Tristan, and Parsifal",
+      "Nabucco, Rigoletto, La Traviata, and Aida"
+    ],
+    "answer": 3,
+    "exp": "Verdi's soaring vocal drama also became a rallying symbol for Italian national unification (Risorgimento)."
+  },
+  {
+    "id": 81,
+    "era": "Opera",
+    "chapter": "ch4_opera",
+    "slideRef": "PPT 3 · Slide 24",
+    "q": "Which Giuseppe Verdi work is a sacred Latin Mass for the Dead rather than a staged opera?",
+    "options": [
+      "Requiem (featuring the thunderous 'Dies Irae')",
+      "La Traviata",
+      "Aida",
+      "Nabucco"
+    ],
+    "answer": 0,
+    "exp": "Verdi's Requiem 'Dies Irae' unleashes four massive bass-drum and brass blows plus a roaring Latin choir."
+  },
+  {
+    "id": 82,
+    "era": "Opera",
+    "chapter": "ch4_opera",
+    "slideRef": "PPT 3 · Slide 24",
+    "q": "What does 'La donna è mobile' from Verdi's Rigoletto mean in English?",
+    "options": [
+      "'Oh, my dearest papa'",
+      "'Woman is fickle'",
+      "'Put on the costume'",
+      "'No one shall sleep'"
+    ],
+    "answer": 1,
+    "exp": "Sung by the cynical Duke of Mantua, its snappy 3/8 bounce contrasts ironically with the dark tragedy around him."
+  },
+  {
+    "id": 83,
+    "era": "Opera",
+    "chapter": "ch4_opera",
+    "slideRef": "PPT 3 · Slide 24",
+    "q": "Why did Verdi forbid his tenor from whistling or rehearsing 'La donna è mobile' publicly before the premiere of Rigoletto?",
+    "options": [
+      "The music used a secret 12-tone row",
+      "It violated Austrian church bans on Latin chant",
+      "It was so catchy he feared everyone in Venice would sing it before opening night",
+      "The orchestra refused to accompany it"
+    ],
+    "answer": 2,
+    "exp": "Verdi kept the tune locked away until the very last moment to maximize opening-night shock and delight."
+  },
+  {
+    "id": 84,
+    "era": "Opera",
+    "chapter": "ch4_opera",
+    "slideRef": "PPT 3 · Slide 24",
+    "q": "Which famous Verdi opera features both 'Sempre libera' and the celebratory Brindisi drinking song?",
+    "options": [
+      "Nabucco",
+      "Rigoletto",
+      "Aida",
+      "La Traviata"
+    ],
+    "answer": 3,
+    "exp": "La Traviata tells the moving Parisian story of Violetta Valéry with dazzling soprano coloratura and lyrical heartbreak."
+  },
+  {
+    "id": 85,
+    "era": "Opera",
+    "chapter": "ch4_opera",
+    "slideRef": "PPT 3 · Slide 25",
+    "q": "Which Giacomo Puccini opera features the iconic tenor aria 'Nessun dorma' ('No One Shall Sleep')?",
+    "options": [
+      "Turandot",
+      "Gianni Schicchi",
+      "Madama Butterfly",
+      "La Bohème"
+    ],
+    "answer": 0,
+    "exp": "Prince Calaf sings 'Nessun dorma' under a starry Beijing night, climaxing on the triumphant word 'Vincerò!' ('I shall win!')."
+  },
+  {
+    "id": 86,
+    "era": "Opera",
+    "chapter": "ch4_opera",
+    "slideRef": "PPT 3 · Slide 25",
+    "q": "Which Puccini opera contains the gentle soprano plea 'O mio babbino caro' ('Oh, My Dearest Papa')?",
+    "options": [
+      "Tosca",
+      "Gianni Schicchi",
+      "Madama Butterfly",
+      "Turandot"
+    ],
+    "answer": 1,
+    "exp": "From Puccini's sole comic opera, Lauretta pleads with her father over sweet harp and string accompaniment."
+  },
+  {
+    "id": 87,
+    "era": "Opera",
+    "chapter": "ch4_opera",
+    "slideRef": "PPT 3 · Slide 25",
+    "q": "Which Puccini opera features the celebrated Paris love arias 'Che gelida manina' and 'Sì, mi chiamano Mimì'?",
+    "options": [
+      "Cavalleria Rusticana",
+      "Turandot",
+      "La Bohème",
+      "Gianni Schicchi"
+    ],
+    "answer": 2,
+    "exp": "Bohemian lovers Rodolfo and Mimì introduce themselves in tender, soaring melodies in Act I of La Bohème."
+  },
+  {
+    "id": 88,
+    "era": "Opera",
+    "chapter": "ch4_opera",
+    "slideRef": "PPT 3 · Slide 25",
+    "q": "Which Puccini opera incorporates Japanese-inspired pentatonic color to tell the tragedy of Cio-Cio-San?",
+    "options": [
+      "Aida",
+      "Carmen",
+      "Lucia di Lammermoor",
+      "Madama Butterfly"
+    ],
+    "answer": 3,
+    "exp": "Madama Butterfly illustrates late-19th-century European exoticism blended with Puccini's lush emotional orchestration."
+  },
+  {
+    "id": 89,
+    "era": "Opera",
+    "chapter": "ch4_opera",
+    "slideRef": "PPT 3 · Slide 25",
+    "q": "How can you distinguish the three famous Italian tenor arias 'Vesti la giubba,' 'La donna è mobile,' and 'Nessun dorma' by ear?",
+    "options": [
+      "Vesti la giubba = weeping minor-key tragedy; La donna = bouncy 3/8 hit tune; Nessun dorma = starry crescendo to 'Vincerò!'",
+      "La donna uses a chorus; Nessun dorma is purely instrumental",
+      "Vesti la giubba is sung in English; the others in Latin",
+      "All three feature unaccompanied solo violin"
+    ],
+    "answer": 0,
+    "exp": "Tracking mood, meter, and ending climax lets you separate Leoncavallo, Verdi, and Puccini within seconds."
+  },
+  {
+    "id": 90,
+    "era": "Opera",
+    "chapter": "ch4_opera",
+    "slideRef": "PPT 3 · Slide 21",
+    "q": "Which pairing correctly contrasts the three dominant 19th-century opera aesthetics?",
+    "options": [
+      "Bel Canto = Germany; Verismo = France; Music Drama = Spain",
+      "Bel Canto = vocal beauty (Rossini/Bellini/Donizetti); Verismo = raw realism (Leoncavallo/Mascagni); Music Drama = total artwork (Wagner)",
+      "All three strictly prohibited orchestral accompaniment",
+      "Bel Canto = serialism; Verismo = jazz; Music Drama = chant"
+    ],
+    "answer": 1,
+    "exp": "Each national opera tradition solved the balance of voice, drama, and orchestra differently."
+  },
+  {
+    "id": 91,
+    "era": "Nationalism",
+    "chapter": "ch5_nationalism",
+    "slideRef": "PPT 3 · Slide 26",
+    "q": "Which two composers represent 19th-century Czech Nationalism?",
+    "options": [
+      "Edvard Grieg and Jean Sibelius",
+      "Mikhail Glinka and Modest Mussorgsky",
+      "Antonín Dvořák (1841–1904) and Bedřich Smetana (1824–1884)",
+      "Edward Elgar and Gustav Holst"
+    ],
+    "answer": 2,
+    "exp": "Smetana pioneered Bohemian symphonic nationalism, while Dvořák fused Czech warmth with international symphonic mastery."
+  },
+  {
+    "id": 92,
+    "era": "Nationalism",
+    "chapter": "ch5_nationalism",
+    "slideRef": "PPT 3 · Slide 26",
+    "q": "Which famous film theme strongly echoes the accelerating low-string opening of Dvořák's Symphony No. 9, 4th Movement?",
+    "options": [
+      "Platoon",
+      "2001: A Space Odyssey",
+      "Raging Bull",
+      "Jaws (John Williams)"
+    ],
+    "answer": 3,
+    "exp": "The pulsing minor-second tension launching Dvořák's 'From the New World' finale closely foreshadows the Jaws motif."
+  },
+  {
+    "id": 93,
+    "era": "Nationalism",
+    "chapter": "ch5_nationalism",
+    "slideRef": "PPT 3 · Slide 26",
+    "q": "Which Bedřich Smetana symphonic poem traces the course of Bohemia's great river from twin springs into Prague?",
+    "options": [
+      "The Moldau (Vltava), from Má vlast",
+      "Finlandia",
+      "Pictures at an Exhibition",
+      "Scheherazade"
+    ],
+    "answer": 0,
+    "exp": "Twin rippling flutes represent the two mountain streams joining to become the mighty Vltava (Moldau) river."
+  },
+  {
+    "id": 94,
+    "era": "Nationalism",
+    "chapter": "ch5_nationalism",
+    "slideRef": "PPT 3 · Slide 26",
+    "q": "Which celebrated concerto did Antonín Dvořák write during his stay in the United States?",
+    "options": [
+      "Piano Concerto No. 1 in B-flat Minor",
+      "Cello Concerto in B Minor, Op. 104",
+      "Concerto for String Orchestra and Zheng",
+      "Violin Concerto in D Minor"
+    ],
+    "answer": 1,
+    "exp": "Dvořák's Cello Concerto combines sweeping Bohemian nostalgia with heroic orchestral breadth."
+  },
+  {
+    "id": 95,
+    "era": "Nationalism",
+    "chapter": "ch5_nationalism",
+    "slideRef": "PPT 3 · Slide 27",
+    "q": "Which pairing correctly matches the two Nordic Nationalist composers to their homelands?",
+    "options": [
+      "Edvard Grieg = Finland; Jean Sibelius = Sweden",
+      "Edvard Grieg = Poland; Jean Sibelius = Norway",
+      "Edvard Grieg = Norway; Jean Sibelius = Finland",
+      "Edvard Grieg = Czechia; Jean Sibelius = Russia"
+    ],
+    "answer": 2,
+    "exp": "Grieg drew on Norwegian folk life (Peer Gynt), while Sibelius championed Finnish national identity (Finlandia)."
+  },
+  {
+    "id": 96,
+    "era": "Nationalism",
+    "chapter": "ch5_nationalism",
+    "slideRef": "PPT 3 · Slide 27",
+    "q": "How does Edvard Grieg's Piano Concerto in A Minor (1st Mvt.) open in contrast to Tchaikovsky's Piano Concerto No. 1?",
+    "options": [
+      "Grieg = unaccompanied solo guitar; Tchaikovsky = Latin choir",
+      "Grieg = solo clarinet jazz glissando; Tchaikovsky = flute sunrise",
+      "Both open identically with solo harp cadenzas",
+      "Grieg = quiet timpani roll + crashing descending minor piano chords; Tchaikovsky = 4 booming French horns"
+    ],
+    "answer": 3,
+    "exp": "The iconic timpani-roll entry immediately locks in Grieg's A-minor concerto."
+  },
+  {
+    "id": 97,
+    "era": "Nationalism",
+    "chapter": "ch5_nationalism",
+    "slideRef": "PPT 3 · Slide 27",
+    "q": "Which companion movement shares Grieg's incidental suite Peer Gynt with 'Morning Mood'?",
+    "options": [
+      "'In the Hall of the Mountain King'",
+      "'Waltz of the Flowers'",
+      "'The Flight of the Bumblebee'",
+      "'Dance of the Knights'"
+    ],
+    "answer": 0,
+    "exp": "'Morning Mood' paints a serene sunrise over flutes and oboes; 'Mountain King' builds a furious troll chase."
+  },
+  {
+    "id": 98,
+    "era": "Nationalism",
+    "chapter": "ch5_nationalism",
+    "slideRef": "PPT 3 · Slide 27",
+    "q": "Which work by Jean Sibelius became a powerful patriotic symbol of Finnish independence against Russian rule?",
+    "options": [
+      "1812 Overture",
+      "Finlandia",
+      "Radetzky March",
+      "The Moldau"
+    ],
+    "answer": 1,
+    "exp": "Performed under disguised titles to evade censorship, Finlandia's hymn tune became a beloved national anthem."
+  },
+  {
+    "id": 99,
+    "era": "Nationalism",
+    "chapter": "ch5_nationalism",
+    "slideRef": "PPT 3 · Slide 27",
+    "q": "What colorful nickname describes the heavy, thumping rhythmic pulse of Sibelius's Violin Concerto 3rd Movement?",
+    "options": [
+      "'The Lone Ranger gallop'",
+      "'The devil's tremolo'",
+      "'A polonaise for polar bears'",
+      "'The Parisian Can-Can'"
+    ],
+    "answer": 2,
+    "exp": "Critic Donald Tovey coined the phrase for the rugged, driving Nordic pulse beneath blistering solo violin passages."
+  },
+  {
+    "id": 100,
+    "era": "Nationalism",
+    "chapter": "ch5_nationalism",
+    "slideRef": "PPT 3 · Slide 28",
+    "q": "Who is honored as the 'Founder of the Russian School' of classical music?",
+    "options": [
+      "Dmitri Shostakovich (1906–1975)",
+      "Pyotr Ilyich Tchaikovsky (1840–1893)",
+      "Sergei Rachmaninoff (1873–1943)",
+      "Mikhail Glinka (1804–1857)"
+    ],
+    "answer": 3,
+    "exp": "Glinka preceded 'The Five' by grounding Russian opera and orchestral works in authentic native folk melody."
+  },
+  {
+    "id": 101,
+    "era": "Nationalism",
+    "chapter": "ch5_nationalism",
+    "slideRef": "PPT 3 · Slide 28",
+    "q": "What alternate name refers to 'The Five' Russian nationalist composers?",
+    "options": [
+      "The Mighty Handful",
+      "The Second Viennese School",
+      "The Bel Canto Trio",
+      "The League of David"
+    ],
+    "answer": 0,
+    "exp": "'The Five' (Moguchaya kuchka) translates directly as 'The Mighty Handful.'"
+  },
+  {
+    "id": 102,
+    "era": "Nationalism",
+    "chapter": "ch5_nationalism",
+    "slideRef": "PPT 3 · Slide 28",
+    "q": "Which five composers constituted Russia's 'The Five' ('The Mighty Handful')?",
+    "options": [
+      "Glinka, Liszt, Chopin, Berlioz, and Wagner",
+      "Balakirev, Cui, Mussorgsky, Rimsky-Korsakov, and Borodin",
+      "Tchaikovsky, Rachmaninoff, Stravinsky, Prokofiev, and Shostakovich",
+      "Dvořák, Smetana, Grieg, Sibelius, and Bartók"
+    ],
+    "answer": 1,
+    "exp": "Notice that Tchaikovsky was NOT a member of 'The Five'—he followed a Western-oriented conservatory path."
+  },
+  {
+    "id": 103,
+    "era": "Nationalism",
+    "chapter": "ch5_nationalism",
+    "slideRef": "PPT 3 · Slide 28",
+    "q": "Which lush symphonic suite by Nikolai Rimsky-Korsakov tells tales from One Thousand and One Nights?",
+    "options": [
+      "Pictures at an Exhibition",
+      "The Rite of Spring",
+      "Scheherazade",
+      "Danse Macabre"
+    ],
+    "answer": 2,
+    "exp": "A sinuous solo violin represents the storyteller Scheherazade weaving tales to save her life."
+  },
+  {
+    "id": 104,
+    "era": "Nationalism",
+    "chapter": "ch5_nationalism",
+    "slideRef": "PPT 3 · Slide 28",
+    "q": "What musical technique drives Rimsky-Korsakov's 'The Flight of the Bumblebee'?",
+    "options": [
+      "Slow, sustained strings and harp chords",
+      "Syncopated 3+3+2 Argentine tango",
+      "Repeating snare-drum bolero rhythm",
+      "Nonstop, blindingly fast chromatic 16th-note buzzing scales"
+    ],
+    "answer": 3,
+    "exp": "Originally an orchestral interlude in The Tale of Tsar Saltan, its rapid chromatic motion vividly imitates a darting insect."
+  },
+  {
+    "id": 105,
+    "era": "Nationalism",
+    "chapter": "ch5_nationalism",
+    "slideRef": "PPT 3 · Slide 29",
+    "q": "What inspired Modest Mussorgsky to compose Pictures at an Exhibition?",
+    "options": [
+      "A memorial art exhibition of paintings and architectural drawings by his late friend Viktor Hartmann",
+      "A visit to the Louvre to see Monet's water lilies",
+      "A trip across the American Midwest",
+      "A Shakespeare tragedy staged in Moscow"
+    ],
+    "answer": 0,
+    "exp": "Originally written for solo piano (1874), it depicts a visitor walking past Hartmann's vivid artworks."
+  },
+  {
+    "id": 106,
+    "era": "Nationalism",
+    "chapter": "ch5_nationalism",
+    "slideRef": "PPT 3 · Slide 29",
+    "q": "Which recurring movement connects the individual paintings inside Mussorgsky's Pictures at an Exhibition?",
+    "options": [
+      "'Leitmotif'",
+      "'Promenade'",
+      "'Intermezzo'",
+      "'Idée fixe'"
+    ],
+    "answer": 1,
+    "exp": "The shifting irregular meter of 'Promenade' portrays the listener strolling from canvas to canvas."
+  },
+  {
+    "id": 107,
+    "era": "Nationalism",
+    "chapter": "ch5_nationalism",
+    "slideRef": "PPT 3 · Slide 29",
+    "q": "Which French Impressionist later created the most famous orchestral arrangement of Mussorgsky's Pictures at an Exhibition?",
+    "options": [
+      "Claude Debussy",
+      "Erik Satie",
+      "Maurice Ravel",
+      "Georges Bizet"
+    ],
+    "answer": 2,
+    "exp": "Ravel's dazzling 1922 orchestration turned Mussorgsky's piano cycle into a beloved symphonic showpiece."
+  },
+  {
+    "id": 108,
+    "era": "Nationalism",
+    "chapter": "ch5_nationalism",
+    "slideRef": "PPT 3 · Slide 29",
+    "q": "Which two consecutive finales from Pictures at an Exhibition pair a fierce witch's stomp with towering cathedral brass and bells?",
+    "options": [
+      "'Tortoises' and 'The Swan'",
+      "'Mars' and 'Jupiter'",
+      "'Morning Mood' and 'Mountain King'",
+      "'Baba Yaga' and 'The Great Gate of Kiev'"
+    ],
+    "answer": 3,
+    "exp": "The frantic witch ride of 'Baba Yaga' plunges directly into the majestic tolling bells of 'The Great Gate of Kiev.'"
+  },
+  {
+    "id": 109,
+    "era": "Nationalism",
+    "chapter": "ch5_nationalism",
+    "slideRef": "PPT 3 · Slide 30",
+    "q": "Which three famous ballets did Pyotr Ilyich Tchaikovsky compose?",
+    "options": [
+      "Swan Lake, The Sleeping Beauty, and The Nutcracker",
+      "Daphnis et Chloé, Boléro, and La Valse",
+      "The Firebird, Petrushka, and The Rite of Spring",
+      "Romeo and Juliet, Cinderella, and Giselle"
+    ],
+    "answer": 0,
+    "exp": "These three masterpieces elevated classical ballet music to symphonic stature."
+  },
+  {
+    "id": 110,
+    "era": "Nationalism",
+    "chapter": "ch5_nationalism",
+    "slideRef": "PPT 3 · Slide 30",
+    "q": "Which dramatic event marks the opening of Tchaikovsky's Piano Concerto No. 1, 1st Movement?",
+    "options": [
+      "A sudden snare-drum roll and trumpet gallop",
+      "Four booming French horns followed by sweeping strings and giant two-handed piano chords",
+      "An unaccompanied solo cello sigh",
+      "A whispered solo flute drifting freely"
+    ],
+    "answer": 1,
+    "exp": "Though dramatic and unforgettable, this massive D-flat major opening theme never returns in the rest of the movement!"
+  },
+  {
+    "id": 111,
+    "era": "Nationalism",
+    "chapter": "ch5_nationalism",
+    "slideRef": "PPT 3 · Slide 30",
+    "q": "What structural twist makes Tchaikovsky's Symphony No. 6 ('Pathétique') radically different from typical Romantic symphonies?",
+    "options": [
+      "It has zero string instruments",
+      "It consists of only 4 minutes and 33 seconds of silence",
+      "It ends with a slow, tragic, fading Adagio lamentoso finale instead of a joyful fast movement",
+      "It uses a jazz clarinet glissando"
+    ],
+    "answer": 2,
+    "exp": "The final movement slowly sinks into silence, giving 'Pathétique' ('passionate suffering') its devastating emotional power."
+  },
+  {
+    "id": 112,
+    "era": "Nationalism",
+    "chapter": "ch5_nationalism",
+    "slideRef": "PPT 3 · Slide 30",
+    "q": "Which two opening instruments immediately announce Tchaikovsky's 'Waltz of the Flowers' from The Nutcracker?",
+    "options": [
+      "Two pianos mimicking a turtle crawl",
+      "A high coloratura soprano soloist",
+      "A solo alto saxophone over jazz drums",
+      "A glittering solo harp cadenza followed by four French horns"
+    ],
+    "answer": 3,
+    "exp": "The lack of a singer and the dramatic harp cadenza separate Tchaikovsky's waltz cleanly from Strauss Jr. and Shostakovich."
+  },
+  {
+    "id": 113,
+    "era": "Nationalism",
+    "chapter": "ch5_nationalism",
+    "slideRef": "PPT 3 · Slide 30",
+    "q": "Which Tchaikovsky orchestral work dramatizes Russia's 1812 defense against Napoleon using literal cannons and church bells?",
+    "options": [
+      "1812 Overture",
+      "Finlandia",
+      "Radetzky March",
+      "Hungarian Dance No. 5"
+    ],
+    "answer": 0,
+    "exp": "Tchaikovsky pits the French anthem La Marseillaise against Russian hymns, culminating in roaring cannon fire."
+  },
+  {
+    "id": 114,
+    "era": "Nationalism",
+    "chapter": "ch5_nationalism",
+    "slideRef": "PPT 3 · Slide 31",
+    "q": "Why is Sergei Rachmaninoff (1873–1943, Russia) often called the 'Last Romantic Titan'?",
+    "options": [
+      "He abandoned tonality in 1908 for 12-tone serialism",
+      "He carried lush, sweeping tonal Romanticism and grand piano virtuosity deep into the 20th century",
+      "He wrote exclusively minimalist electronic music",
+      "He invented Nuevo Tango in Buenos Aires"
+    ],
+    "answer": 1,
+    "exp": "While contemporaries embraced atonality and Primitivism, Rachmaninoff mastered intensely emotional late-Romantic lyricism."
+  },
+  {
+    "id": 115,
+    "era": "Nationalism",
+    "chapter": "ch5_nationalism",
+    "slideRef": "PPT 3 · Slide 31",
+    "q": "Which pair of 1970s pop ballads (by Eric Carmen) borrowed their hit melodies directly from Rachmaninoff?",
+    "options": [
+      "Symphony No. 6 → 'My Way'; Nutcracker → 'Yesterday'",
+      "1812 Overture → 'Stairway to Heaven'; Swan Lake → 'Hotel California'",
+      "Piano Concerto No. 2 → 'All by Myself'; Symphony No. 2, 3rd Mvt. → 'Never Gonna Fall in Love Again'",
+      "Piano Concerto No. 3 → 'Bohemian Rhapsody'; Paganini Rhapsody → 'Imagine'"
+    ],
+    "answer": 2,
+    "exp": "Both soaring Russian themes proved instantly adaptable to sentimental pop-ballad hooks."
+  },
+  {
+    "id": 116,
+    "era": "Nationalism",
+    "chapter": "ch5_nationalism",
+    "slideRef": "PPT 3 · Slide 31",
+    "q": "Which solo woodwind introduces the long, swooning love melody in Rachmaninoff's Symphony No. 2, 3rd Movement (Adagio)?",
+    "options": [
+      "Solo flute",
+      "Solo alto saxophone",
+      "Solo bassoon",
+      "Solo clarinet"
+    ],
+    "answer": 3,
+    "exp": "After a brief string sigh, the clarinet spins one of the longest, most aching melodies in Romantic symphonic music."
+  },
+  {
+    "id": 117,
+    "era": "Nationalism",
+    "chapter": "ch5_nationalism",
+    "slideRef": "PPT 3 · Slide 31",
+    "q": "What ingenious transformation creates the famous D-flat major 18th Variation of Rachmaninoff's Rhapsody on a Theme of Paganini?",
+    "options": [
+      "Inverting (flipping upside-down) Paganini's sharp A-minor theme into a slow lush major-key love song",
+      "Rewriting the theme as a silent cage piece",
+      "Playing the theme strictly on unaccompanied guitar",
+      "Speeding the theme up into a 5/4 war march"
+    ],
+    "answer": 0,
+    "exp": "Flipping the contour of Paganini's edgy Caprice No. 24 turns it miraculously into soaring cinematic romance."
+  },
+  {
+    "id": 118,
+    "era": "Nationalism",
+    "chapter": "ch5_nationalism",
+    "slideRef": "PPT 3 · Slide 31",
+    "q": "How does Tchaikovsky's relationship to 'The Five' differ from Mussorgsky's and Rimsky-Korsakov's?",
+    "options": [
+      "They all wrote Italian Verismo opera exclusively",
+      "Tchaikovsky was Western conservatory-trained and NOT a member of 'The Five'",
+      "Tchaikovsky founded 'The Five' in 1820",
+      "Mussorgsky taught Tchaikovsky in Paris"
+    ],
+    "answer": 1,
+    "exp": "While both sides shared deep Russian identity, Tchaikovsky favored cosmopolitan European symphonic craft."
+  },
+  {
+    "id": 119,
+    "era": "LateRomantic",
+    "chapter": "ch6_late_romantic",
+    "slideRef": "PPT 3 · Slide 32",
+    "q": "Which three core concepts define Richard Wagner's (1813–1883, Germany) revolutionary stage aesthetic?",
+    "options": [
+      "Bel Canto, opera buffa, and da capo aria",
+      "Absolute music, strict sonata form, and salon intimacy",
+      "Music drama, Gesamtkunstwerk (total artwork), and Leitmotif",
+      "Aleatoric chance, minimalism, and serialism"
+    ],
+    "answer": 2,
+    "exp": "Wagner fused poetry, drama, staging, and continuous music into unified artworks powered by character-tagged Leitmotifs."
+  },
+  {
+    "id": 120,
+    "era": "LateRomantic",
+    "chapter": "ch6_late_romantic",
+    "slideRef": "PPT 3 · Slide 32",
+    "q": "What is a 'Leitmotif' in Wagnerian music drama?",
+    "options": [
+      "A virtuoso violin cadenza before a concerto finale",
+      "A sudden tempo slowdown at the end of a waltz",
+      "A strictly unaccompanied Gregorian chant",
+      "A short recurring musical motive attached to a specific character, object, place, or idea"
+    ],
+    "answer": 3,
+    "exp": "Leitmotifs weave dramatic subtext seamlessly through Wagner's orchestra—and later became the blueprint for modern film scores."
+  },
+  {
+    "id": 121,
+    "era": "LateRomantic",
+    "chapter": "ch6_late_romantic",
+    "slideRef": "PPT 3 · Slide 32",
+    "q": "Why is the 'Tristan chord' (from Wagner's Tristan und Isolde) considered a watershed moment in music history?",
+    "options": [
+      "Its unresolved chromatic dissonance weakened traditional functional tonality, pointing toward 20th-century atonality",
+      "It banned woodwinds from opera",
+      "It established the standard 12-bar blues progression",
+      "It introduced the first bassoon solo in history"
+    ],
+    "answer": 0,
+    "exp": "By endlessly delaying harmonic resolution, Wagner eroded the pull of a single home key."
+  },
+  {
+    "id": 122,
+    "era": "LateRomantic",
+    "chapter": "ch6_late_romantic",
+    "slideRef": "PPT 3 · Slide 32",
+    "q": "Which opera within Wagner's four-part Ring Cycle (Der Ring des Nibelungen) contains 'The Ride of the Valkyries'?",
+    "options": [
+      "Lohengrin",
+      "Die Walküre (The Valkyrie)",
+      "Der Rosenkavalier",
+      "Tristan und Isolde"
+    ],
+    "answer": 1,
+    "exp": "Swirling strings and heroic 9/8 galloping brass portray warrior maidens riding across stormy skies."
+  },
+  {
+    "id": 123,
+    "era": "LateRomantic",
+    "chapter": "ch6_late_romantic",
+    "slideRef": "PPT 3 · Slide 32",
+    "q": "Which Wagner opera supplies the famous wedding processional 'Bridal Chorus' ('Here Comes the Bride')?",
+    "options": [
+      "Die Walküre",
+      "A Midsummer Night's Dream",
+      "Lohengrin",
+      "Siegfried"
+    ],
+    "answer": 2,
+    "exp": "From Act III of Lohengrin, it is traditionally paired with Mendelssohn's Wedding March at ceremonies."
+  },
+  {
+    "id": 124,
+    "era": "LateRomantic",
+    "chapter": "ch6_late_romantic",
+    "slideRef": "PPT 3 · Slide 32",
+    "q": "Which Austrian Late-Romantic symphonist—famed for monumental cathedral-like symphonies including No. 7—is paired with Wagner?",
+    "options": [
+      "Antonín Dvořák (1841–1904)",
+      "Franz Schubert (1797–1828)",
+      "Johann Strauss Jr. (1825–1899)",
+      "Anton Bruckner (1824–1896)"
+    ],
+    "answer": 3,
+    "exp": "Bruckner was a devout organist and Wagner admirer whose vast symphonies feature glowing brass chorales."
+  },
+  {
+    "id": 125,
+    "era": "LateRomantic",
+    "chapter": "ch6_late_romantic",
+    "slideRef": "PPT 3 · Slide 33",
+    "q": "Which Austrian Late-Romantic master (1860–1911) declared that a symphony must 'be like the world; it must embrace everything'?",
+    "options": [
+      "Gustav Mahler",
+      "Johannes Brahms",
+      "Richard Strauss",
+      "Edward Elgar"
+    ],
+    "answer": 0,
+    "exp": "Mahler expanded the symphony to cosmic emotional and orchestral scale, bridging Romanticism and Modernism."
+  },
+  {
+    "id": 126,
+    "era": "LateRomantic",
+    "chapter": "ch6_late_romantic",
+    "slideRef": "PPT 3 · Slide 33",
+    "q": "Which exact instruments perform Gustav Mahler's Symphony No. 5, 4th Movement (Adagietto)?",
+    "options": [
+      "Solo piano and two violins",
+      "Strings and harp only (no brass, woodwinds, or percussion)",
+      "Jazz band with clarinet",
+      "Full brass choir and cannons"
+    ],
+    "answer": 1,
+    "exp": "Intended as a tender musical love letter to Alma Schindler, it strips Mahler's huge orchestra down to pure intimate warmth."
+  },
+  {
+    "id": 127,
+    "era": "LateRomantic",
+    "chapter": "ch6_late_romantic",
+    "slideRef": "PPT 3 · Slide 33",
+    "q": "Which serene Mahler orchestral song translates as 'I have become lost to the world'?",
+    "options": [
+      "'O mio babbino caro'",
+      "'Widmung'",
+      "'Ich bin der Welt abhanden gekommen' (from Rückert-Lieder)",
+      "'Erlkönig'"
+    ],
+    "answer": 2,
+    "exp": "This luminous song expresses quiet spiritual retreat from worldly noise into pure art."
+  },
+  {
+    "id": 128,
+    "era": "LateRomantic",
+    "chapter": "ch6_late_romantic",
+    "slideRef": "PPT 3 · Slide 33",
+    "q": "Which acclaimed film made Mahler's Symphony No. 5 Adagietto iconic for modern moviegoers?",
+    "options": [
+      "Platoon (Stone)",
+      "Raging Bull (Scorsese)",
+      "2001: A Space Odyssey (Kubrick)",
+      "Death in Venice (Visconti)"
+    ],
+    "answer": 3,
+    "exp": "The suspended F-major sighs of strings and harp underline the film's haunting elegiac mood."
+  },
+  {
+    "id": 129,
+    "era": "LateRomantic",
+    "chapter": "ch6_late_romantic",
+    "slideRef": "PPT 3 · Slide 34",
+    "q": "Which statement accurately distinguishes the three composers named 'Strauss'?",
+    "options": [
+      "Richard Strauss (Germany) wrote tone poems/operas and was NOT related to Johann Strauss Sr. & Jr. (Austria, father & son waltz/march masters)",
+      "Johann Strauss Sr. wrote Also Sprach Zarathustra in Berlin",
+      "All three were Austrian brothers writing Italian operas",
+      "Richard Strauss was Johann Jr.'s son and wrote the Radetzky March"
+    ],
+    "answer": 0,
+    "exp": "A classic exam trap: German Richard Strauss is unrelated to Vienna's famous Strauss dynasty."
+  },
+  {
+    "id": 130,
+    "era": "LateRomantic",
+    "chapter": "ch6_late_romantic",
+    "slideRef": "PPT 3 · Slide 34",
+    "q": "Which philosophical tone poem by Richard Strauss opens with an organ drone and 3-note trumpet sunrise made immortal by 2001: A Space Odyssey?",
+    "options": [
+      "The Blue Danube",
+      "Also Sprach Zarathustra",
+      "Die Fledermaus",
+      "Der Rosenkavalier"
+    ],
+    "answer": 1,
+    "exp": "Inspired by Friedrich Nietzsche's prose poem, 'Sunrise' launches one of the most iconic brass openings in music."
+  },
+  {
+    "id": 131,
+    "era": "LateRomantic",
+    "chapter": "ch6_late_romantic",
+    "slideRef": "PPT 3 · Slide 34",
+    "q": "Which celebratory Viennese march by Johann Strauss Sr. invites the New Year's Concert audience to clap in rhythm?",
+    "options": [
+      "Pomp and Circumstance",
+      "Voices of Spring Waltz",
+      "Radetzky March",
+      "William Tell Overture"
+    ],
+    "answer": 2,
+    "exp": "Bright, snappy brass and lighthearted Viennese charm make Radetzky March the perennial New Year's finale."
+  },
+  {
+    "id": 132,
+    "era": "LateRomantic",
+    "chapter": "ch6_late_romantic",
+    "slideRef": "PPT 3 · Slide 34",
+    "q": "What vocal feature instantly separates Johann Strauss Jr.'s Frühlingsstimmen ('Voices of Spring') Waltz from Tchaikovsky's and Shostakovich's waltzes?",
+    "options": [
+      "An opening solo harp cadenza with no singer",
+      "A smoky solo alto saxophone",
+      "A roaring four-part Latin choir",
+      "A dazzling solo coloratura soprano singing bright German vocal fireworks"
+    ],
+    "answer": 3,
+    "exp": "Nicknamed the 'Waltz King,' Johann Strauss Jr. also composed The Blue Danube and the comic operetta Die Fledermaus."
+  },
+  {
+    "id": 133,
+    "era": "LateRomantic",
+    "chapter": "ch6_late_romantic",
+    "slideRef": "PPT 3 · Slide 34",
+    "q": "Which famous comic operetta by Johann Strauss Jr. sparkles with Viennese ballroom wit and champagne?",
+    "options": [
+      "Die Fledermaus",
+      "Gianni Schicchi",
+      "Orpheus in the Underworld",
+      "Carmen"
+    ],
+    "answer": 0,
+    "exp": "Its lively overture blends waltzes, polkas, and sparkling theater energy."
+  },
+  {
+    "id": 134,
+    "era": "LateRomantic",
+    "chapter": "ch6_late_romantic",
+    "slideRef": "PPT 3 · Slide 35",
+    "q": "Which two British Late-Romantic composers (both dying in 1934) are paired as pillars of English orchestral music?",
+    "options": [
+      "Anton Bruckner and Gustav Mahler",
+      "Gustav Holst and Edward Elgar",
+      "Edvard Grieg and Jean Sibelius",
+      "Enrique Granados and Manuel de Falla"
+    ],
+    "answer": 1,
+    "exp": "Holst's The Planets and Elgar's Enigma Variations, Cello Concerto, and Pomp and Circumstance anchored the English musical renaissance."
+  },
+  {
+    "id": 135,
+    "era": "LateRomantic",
+    "chapter": "ch6_late_romantic",
+    "slideRef": "PPT 3 · Slide 35",
+    "q": "Which movement from Gustav Holst's suite The Planets uses a menacing, driving 5/4 rhythmic ostinato?",
+    "options": [
+      "'Morning Mood'",
+      "'Jupiter, the Bringer of Jollity'",
+      "'Mars, the Bringer of War'",
+      "'Nimrod'"
+    ],
+    "answer": 2,
+    "exp": "'Mars' inspired countless sci-fi film scores, while 'Jupiter' yields the noble patriotic hymn 'I Vow to Thee, My Country.'"
+  },
+  {
+    "id": 136,
+    "era": "LateRomantic",
+    "chapter": "ch6_late_romantic",
+    "slideRef": "PPT 3 · Slide 35",
+    "q": "What is the English meaning and instrumentation of Edward Elgar's tender miniature 'Salut d'amour'?",
+    "options": [
+      "'Moonlight' — solo piano",
+      "'Memories of Alhambra' — solo guitar",
+      "'Put on the Costume' — tenor and orchestra",
+      "'Greeting of Love' — solo violin and piano"
+    ],
+    "answer": 3,
+    "exp": "Elgar wrote 'Salut d'amour' in 1888 as a sweet engagement gift for his future wife, Caroline Alice."
+  },
+  {
+    "id": 137,
+    "era": "LateRomantic",
+    "chapter": "ch6_late_romantic",
+    "slideRef": "PPT 3 · Slide 35",
+    "q": "Which noble, slow movement from Elgar's Enigma Variations is revered at British national memorials?",
+    "options": [
+      "'Nimrod'",
+      "'Baba Yaga'",
+      "'Toreador'",
+      "'Danse Macabre'"
+    ],
+    "answer": 0,
+    "exp": "Built from a quiet, arching string melody, 'Nimrod' swells into one of the most moving climaxes in British music."
+  },
+  {
+    "id": 138,
+    "era": "LateRomantic",
+    "chapter": "ch6_late_romantic",
+    "slideRef": "PPT 3 · Slide 36",
+    "q": "Which four Spanish masters are grouped together for Spanish Romanticism and guitar virtuosity?",
+    "options": [
+      "Albeniz, Liszt, Paganini, and Rossini",
+      "Sarasate, de Falla, Granados, and Tárrega",
+      "Piazzolla, Villa-Lobos, Barber, and Gershwin",
+      "Ravel, Debussy, Satie, and Bizet"
+    ],
+    "answer": 1,
+    "exp": "Match them to signature works: Sarasate (Zigeunerweisen), de Falla (Ritual Fire Dance), Granados (Spanish Dance), Tárrega (Recuerdos)."
+  },
+  {
+    "id": 139,
+    "era": "LateRomantic",
+    "chapter": "ch6_late_romantic",
+    "slideRef": "PPT 3 · Slide 36",
+    "q": "Which Spanish violin virtuoso composed the fiery Gypsy-inspired showpiece Zigeunerweisen?",
+    "options": [
+      "Niccolò Paganini",
+      "Manuel de Falla",
+      "Pablo de Sarasate",
+      "Francisco Tárrega"
+    ],
+    "answer": 2,
+    "exp": "Sarasate blended blistering Spanish and Romani violin brilliance into concert showpieces."
+  },
+  {
+    "id": 140,
+    "era": "LateRomantic",
+    "chapter": "ch6_late_romantic",
+    "slideRef": "PPT 3 · Slide 36",
+    "q": "What solo instrument technique gives Francisco Tárrega's 'Recuerdos de la Alhambra' the illusion of a continuous shimmering melody?",
+    "options": [
+      "Clarinet upward jazz glissando",
+      "Bowed violin pizzicato",
+      "Fast piano cross-hand leaps",
+      "Rapid classical guitar tremolo"
+    ],
+    "answer": 3,
+    "exp": "It is the sole unaccompanied classical guitar work on the Finals listening list."
+  },
+  {
+    "id": 141,
+    "era": "Impressionism",
+    "chapter": "ch7_impressionism",
+    "slideRef": "PPT 4 · Slide 1",
+    "q": "What overarching change defines the transition into 20th- and 21st-century classical music?",
+    "options": [
+      "The breakdown of single-key functional tonality into diverse '-isms' and new sound worlds",
+      "Universal agreement on Classical sonata form",
+      "Banning all wind and percussion instruments",
+      "A strict return to medieval Gregorian chant"
+    ],
+    "answer": 0,
+    "exp": "After 1900, Western music fractured into Impressionism, Atonality/12-tone, Primitivism, Neo-classicism, Jazz fusion, Aleatoric, and Minimalism."
+  },
+  {
+    "id": 142,
+    "era": "Impressionism",
+    "chapter": "ch7_impressionism",
+    "slideRef": "PPT 4 · Slide 2",
+    "q": "Against which earlier giant's aesthetic did Claude Debussy's French Impressionism directly react?",
+    "options": [
+      "Astor Piazzolla's Nuevo Tango",
+      "Richard Wagner's heavy Late Romanticism",
+      "John Cage's silent music",
+      "J. S. Bach's Baroque suites"
+    ],
+    "answer": 1,
+    "exp": "Instead of thunderous Wagnerian drama, Debussy prized delicate pastel 'color,' veiled atmosphere, and subtle suggestion."
+  },
+  {
+    "id": 143,
+    "era": "Impressionism",
+    "chapter": "ch7_impressionism",
+    "slideRef": "PPT 4 · Slide 2",
+    "q": "Which combination accurately lists the core musical traits of Debussy's Impressionism?",
+    "options": [
+      "Strict tonic-dominant cadences, marching snare drums, and heroic brass fanfares",
+      "Loud audience clapping in 2/4 Viennese meter",
+      "Emphasis on 'color,' ambiguous tonality, extended harmonies, modes/exotic scales, and evocative water/nature titles",
+      "Mandatory 12-tone rows with zero chord consonance"
+    ],
+    "answer": 2,
+    "exp": "Parallel 7th/9th chords, whole-tone scales, and blurred rhythms dissolve hard classical outlines like light on water."
+  },
+  {
+    "id": 144,
+    "era": "Impressionism",
+    "chapter": "ch7_impressionism",
+    "slideRef": "PPT 4 · Slide 2",
+    "q": "Which Impressionist painter and pair of Symbolist poets are directly linked to Debussy's aesthetic?",
+    "options": [
+      "Vincent van Gogh; Goethe and Schiller",
+      "Viktor Hartmann; Tolstoy and Pushkin",
+      "Pablo Picasso; Shakespeare and Milton",
+      "Claude Monet (painter); Charles Baudelaire and Stéphane Mallarmé (poets)"
+    ],
+    "answer": 3,
+    "exp": "Mallarmé's dreamlike Symbolist poem directly inspired Debussy's Prelude to the Afternoon of a Faun."
+  },
+  {
+    "id": 145,
+    "era": "Impressionism",
+    "chapter": "ch7_impressionism",
+    "slideRef": "PPT 4 · Slide 2",
+    "q": "Which instrument opens Debussy's Prelude to the Afternoon of a Faun (1894) with a dreamy, chromatic solo line?",
+    "options": [
+      "Solo flute",
+      "Solo trumpet",
+      "Solo cello",
+      "Solo horn"
+    ],
+    "answer": 0,
+    "exp": "The sultry, free-floating flute solo is widely hailed as the spark of modern orchestral music."
+  },
+  {
+    "id": 146,
+    "era": "Impressionism",
+    "chapter": "ch7_impressionism",
+    "slideRef": "PPT 4 · Slide 2",
+    "q": "From which larger Debussy piano suite is 'Clair de lune' ('Moonlight') taken?",
+    "options": [
+      "Mikrokosmos",
+      "Suite bergamasque",
+      "Gaspard de la nuit",
+      "Kinderszenen"
+    ],
+    "answer": 1,
+    "exp": "Set in hazy D-flat major 9/8 meter, 'Clair de lune' floats with blurred rhythm and glowing moonlit chords."
+  },
+  {
+    "id": 147,
+    "era": "Impressionism",
+    "chapter": "ch7_impressionism",
+    "slideRef": "PPT 4 · Slide 2",
+    "q": "Which Debussy solo piano work vividly illustrates rain pattering over plants in a French garden?",
+    "options": [
+      "Gymnopédie No. 1",
+      "Jeux d'eau",
+      "Jardins sous la pluie (Gardens in the Rain)",
+      "Romanian Folk Dances"
+    ],
+    "answer": 2,
+    "exp": "Alongside Arabesque No. 1, it showcases Debussy's shimmering water imagery and keyboard color."
+  },
+  {
+    "id": 148,
+    "era": "Impressionism",
+    "chapter": "ch7_impressionism",
+    "slideRef": "PPT 4 · Slide 3",
+    "q": "Which four works represent Maurice Ravel (1875–1937, France)?",
+    "options": [
+      "Pierrot Lunaire, Atmosphères, and 4'33''",
+      "Clair de lune, La Mer, Arabesque No. 1, and Faun",
+      "Gymnopédie No. 1, Gnossienne No. 1, and Je te veux",
+      "Boléro, Jeux d'eau, Pavane pour une infante défunte, and Gaspard de la nuit"
+    ],
+    "answer": 3,
+    "exp": "Ravel matched Impressionist color with razor-sharp Classical formal precision and legendary orchestration skill."
+  },
+  {
+    "id": 149,
+    "era": "Impressionism",
+    "chapter": "ch7_impressionism",
+    "slideRef": "PPT 4 · Slide 3",
+    "q": "How does Maurice Ravel's Boléro break traditional Western symphonic rules of form and development?",
+    "options": [
+      "It repeats one snare-drum ostinato and melody continuously, building tension almost solely via orchestration and crescendo",
+      "It alternates between four different opera singers",
+      "It changes key in every single bar with no repeating rhythm",
+      "It contains zero percussion instruments"
+    ],
+    "answer": 0,
+    "exp": "Only one dramatic key modulation breaks the hypnotic buildup right before the ending."
+  },
+  {
+    "id": 150,
+    "era": "Impressionism",
+    "chapter": "ch7_impressionism",
+    "slideRef": "PPT 4 · Slide 3",
+    "q": "What does 'Jeux d'eau' mean in English, and how does it contrast audibly with Debussy's 'Clair de lune'?",
+    "options": [
+      "'Rain Prayer' — unaccompanied cello vs. Debussy's choir",
+      "'Playing Water / Fountains' — fast, sparkling splashing piano cascades vs. Debussy's slow, still moonlight",
+      "'Still Night' — slow dark chords vs. Debussy's fast brass fanfare",
+      "'River Dance' — solo classical guitar"
+    ],
+    "answer": 1,
+    "exp": "Both are French Impressionist piano gems, so listen immediately for tempo and sparkle: fountains (Ravel) vs. still moonlight (Debussy)."
+  },
+  {
+    "id": 151,
+    "era": "Impressionism",
+    "chapter": "ch7_impressionism",
+    "slideRef": "PPT 4 · Slide 3",
+    "q": "Which famously difficult Ravel piano triptych (including 'Ondine,' 'Le Gibet,' and 'Scarbo') evokes dark supernatural poems?",
+    "options": [
+      "Transcendental Etude No. 4",
+      "Dante Sonata",
+      "Gaspard de la nuit",
+      "Pavane pour une infante défunte"
+    ],
+    "answer": 2,
+    "exp": "Gaspard de la nuit demands extreme technical precision to paint eerie gothic shimmer and demons."
+  },
+  {
+    "id": 152,
+    "era": "Impressionism",
+    "chapter": "ch7_impressionism",
+    "slideRef": "PPT 4 · Slide 3",
+    "q": "Which stately, melancholic Ravel piece translates as 'Pavane for a Dead Princess'?",
+    "options": [
+      "La Valse",
+      "Jeux d'eau",
+      "Boléro",
+      "Pavane pour une infante défunte"
+    ],
+    "answer": 3,
+    "exp": "Written originally for piano and later orchestrated by Ravel, it pairs gentle nostalgic French horn with modal restraint."
+  },
+  {
+    "id": 153,
+    "era": "Impressionism",
+    "chapter": "ch7_impressionism",
+    "slideRef": "PPT 4 · Slide 4",
+    "q": "Which eccentric French composer (1866–1925) wrote Gymnopédie No. 1, Gnossienne No. 1, and Je te veux?",
+    "options": [
+      "Erik Satie",
+      "Maurice Ravel",
+      "Camille Saint-Saëns",
       "Claude Debussy"
     ],
-    answer: 1,
-    exp: "PPT 3, Slide 12 summarizes Frédéric Chopin (1810–1849, Poland): only for the piano, melody, Polish+French, character pieces, J. S. Bach / Mozart / Bellini, conservative."
+    "answer": 0,
+    "exp": "Satie stripped away lush Wagnerian excess, pioneering serene, floating anti-Romantic minimalism."
   },
   {
-    id: 52,
-    era: "Opera",
-    q: "Why did Giuseppe Verdi forbid his tenor from whistling or singing 'La donna è mobile' (#25) outside rehearsals before the premiere of «Rigoletto»?",
-    options: [
-      "Because it was in German instead of Italian",
-      "Because he knew the catchy tune would become an instant street hit and wanted to prevent rival publishers from pirating it before opening night",
-      "Because the piece used forbidden church modes",
-      "Because it required a solo bandoneón"
+    "id": 154,
+    "era": "Impressionism",
+    "chapter": "ch7_impressionism",
+    "slideRef": "PPT 4 · Slide 4",
+    "q": "How did Erik Satie anticipate 20th-century minimalism and avant-garde ideas?",
+    "options": [
+      "By writing strict 4-voice Baroque fugues",
+      "Through ultra-sparse repetitive harmony, ironic anti-Romantic titles, and 'furniture music' meant to blend into a room",
+      "By doubling Wagner's orchestra to 200 players",
+      "By introducing brass cannons into parlor waltzes"
     ],
-    answer: 1,
-    exp: "Verdi guarded the score of 'La donna è mobile' until the final rehearsal so Venice's street singers wouldn't spread the tune before the 1851 premiere of Rigoletto."
+    "answer": 1,
+    "exp": "Satie's fearless simplicity directly inspired John Cage and later minimalist composers."
   },
   {
-    id: 53,
-    era: "Nationalism",
-    q: "Which five Russian composers constituted 'The Five' ('The Mighty Handful'), dedicated to creating a uniquely Russian nationalist style distinct from Western academicism? (PPT 3, Slide 28–29)",
-    options: [
-      "Tchaikovsky, Rachmaninoff, Stravinsky, Prokofiev, Shostakovich",
-      "Mily Balakirev, César Cui, Modest Mussorgsky (#33), Nikolai Rimsky-Korsakov (#32), and Alexander Borodin",
-      "Haydn, Mozart, Beethoven, Schubert, and Brahms",
-      "Schoenberg, Berg, Webern, Bartók, and Ligeti"
+    "id": 155,
+    "era": "Modern",
+    "chapter": "ch8_modern",
+    "slideRef": "PPT 4 · Slide 5",
+    "q": "Which three composers form the 'Second Viennese School'?",
+    "options": [
+      "Modest Mussorgsky, Alexander Borodin, and César Cui",
+      "Claude Debussy, Maurice Ravel, and Erik Satie",
+      "Arnold Schoenberg, Anton Webern, and Alban Berg",
+      "Joseph Haydn, W. A. Mozart, and Ludwig van Beethoven"
     ],
-    answer: 1,
-    exp: "Building on Mikhail Glinka (PPT 3, Slide 28), The Five (Balakirev, Cui, Mussorgsky, Rimsky-Korsakov, Borodin) championed Russian folk scales, history, and orchestration."
+    "answer": 2,
+    "exp": "Parallel to the Classical 1st Viennese School, Schoenberg and his pupils Berg and Webern forged atonality and 12-tone serialism."
   },
   {
-    id: 54,
-    era: "Nationalism",
-    q: "Why is Tchaikovsky's Symphony No. 6 (#35) subtitled 'Pathétique,' and what unusual structure does its finale have? (PPT 3, Slide 30)",
-    options: [
-      "'Pathétique' means playful comic opera; it ends with a lively Can-Can",
-      "'Pathétique' means passionate/suffering; unusually for a Romantic symphony, it ends slowly and tragically fading into silence (Adagio lamentoso) rather than in victory",
-      "It was written for solo piano and harmonica",
-      "It quotes Beethoven's 'Ode to Joy' verbatim"
+    "id": 156,
+    "era": "Modern",
+    "chapter": "ch8_modern",
+    "slideRef": "PPT 4 · Slide 5",
+    "q": "What defines Schoenberg's 12-tone technique (serialism)?",
+    "options": [
+      "Only the 7 white keys of C major may be played",
+      "Performers improvise freely over a 12-bar blues",
+      "A single note is repeated loudly in 4/4 for 20 minutes",
+      "All 12 chromatic pitches are ordered into a tone row, giving every pitch equal weight with no single tonal center"
     ],
-    answer: 1,
-    exp: "Premiered days before Tchaikovsky's death in 1893, Symphony No. 6 breaks the triumphant-finale tradition by ending in a despairing slow Adagio lamentoso."
+    "answer": 3,
+    "exp": "By avoiding repetition until all 12 pitches sound, Schoenberg systematically replaced traditional major/minor harmony."
   },
   {
-    id: 55,
-    era: "LateRomantic",
-    q: "In Wagner's «Der Ring des Nibelungen» (The Ring Cycle), which opera contains 'The Ride of the Valkyries' (#40), and which contains 'Siegfried's Funeral March'? (PPT 3, Slide 32)",
-    options: [
-      "‘The Ride of the Valkyries’ = «Die Walküre»; ‘Siegfried's Funeral March’ = «Götterdämmerung»",
-      "‘The Ride of the Valkyries’ = «Lohengrin»; ‘Siegfried's Funeral March’ = «Tristan und Isolde»",
-      "‘The Ride of the Valkyries’ = «Carmen»; ‘Siegfried's Funeral March’ = «Aida»",
-      "Both come from «Also Sprach Zarathustra»"
+    "id": 157,
+    "era": "Modern",
+    "chapter": "ch8_modern",
+    "slideRef": "PPT 4 · Slide 5",
+    "q": "What does 'atonality' mean in 20th-century music?",
+    "options": [
+      "Music lacking a central home key or traditional tonic-dominant pull",
+      "Music played strictly in A minor",
+      "Music performed exclusively without singers",
+      "Music accompanied by a continuous snare drum"
     ],
-    answer: 0,
-    exp: "PPT 3, Slide 32 explicitly lists 'Die Walküre from Der Ring des Nibelungen — Ride of the Valkyries (#40)' and 'Siegfried's Funeral from \"Götterdämmerung\"'."
+    "answer": 0,
+    "exp": "Schoenberg moved first into free atonality (c. 1908) before codifying the 12-tone method."
   },
   {
-    id: 56,
-    era: "LateRomantic",
-    q: "Which unusual solo technique gives Francisco Tárrega's «Recuerdos de la Alhambra» (#47) the illusion of a continuous, singing vocal melody on a plucked guitar? (PPT 3, Slide 36)",
-    options: [
-      "Alberti bass",
-      "Continuous rapid finger tremolo (repeating each melody note rapidly while the thumb plucks bass arpeggios)",
-      "Bowed sul ponticello harmonics",
-      "12-tone serialism"
+    "id": 158,
+    "era": "Modern",
+    "chapter": "ch8_modern",
+    "slideRef": "PPT 4 · Slide 5",
+    "q": "Which eerie Expressionist vocal technique is used in Arnold Schoenberg's Pierrot Lunaire (1912)?",
+    "options": [
+      "Unaccompanied guitar tremolo",
+      "Sprechstimme ('speech-singing' — gliding between speaking and singing)",
+      "Bel Canto coloratura trills",
+      "Traditional Gregorian chant neumes"
     ],
-    answer: 1,
-    exp: "Tárrega's signature guitar tremolo repeats melody notes so rapidly (`p-a-m-i`) that the plucked strings sustain like a singing voice."
+    "answer": 1,
+    "exp": "Sprechstimme creates haunting, psychological intensity suited to the moonstruck clown Pierrot."
   },
   {
-    id: 57,
-    era: "Impressionism",
-    q: "How does Maurice Ravel's «Boléro» (#50) break traditional Western Classical rules of musical form? (PPT 4, Slide 3)",
-    options: [
-      "It is 4 minutes and 33 seconds of total silence",
-      "It has zero melodic or harmonic development—repeating one single melody and snare-drum ostinato over and over for ~15 minutes in one continuous orchestral crescendo",
-      "It uses a 12-tone row reversed backward",
-      "It is sung a cappella by a male monastic choir"
+    "id": 159,
+    "era": "Modern",
+    "chapter": "ch8_modern",
+    "slideRef": "PPT 4 · Slide 5",
+    "q": "Where did Arnold Schoenberg live across his life (1874–1951)?",
+    "options": [
+      "Japan and Germany",
+      "Russia and Argentina",
+      "Austria and the United States",
+      "Poland and France"
     ],
-    answer: 1,
-    exp: "Ravel described Boléro as 'orchestral tissue without music': one relentless snare-drum rhythm and one Spanish-style melody growing purely through orchestration and volume."
+    "answer": 2,
+    "exp": "After fleeing Nazi Europe, Schoenberg emigrated to the USA and taught in Los Angeles."
   },
   {
-    id: 58,
-    era: "Modern",
-    q: "What infamous event occurred at the 1913 Paris premiere of Igor Stravinsky's Primitivist ballet «The Rite of Spring» (#52)? (PPT 4, Slide 6)",
-    options: [
-      "The orchestra refused to play without a harpsichord",
-      "A near-riot broke out in the theater over its brutal dissonant chords, irregular savage rhythms, and pagan choreography",
-      "John Cage walked onstage and sat silently for 4 minutes and 33 seconds",
-      "Franz Liszt fainted after playing a 3-hour solo recital"
+    "id": 160,
+    "era": "Modern",
+    "chapter": "ch8_modern",
+    "slideRef": "PPT 4 · Slide 6",
+    "q": "How are Igor Stravinsky and Sergei Prokofiev classified by 20th-century style labels?",
+    "options": [
+      "Both = 2nd Viennese School serialism",
+      "Both = French Impressionism",
+      "Stravinsky = Bel Canto; Prokofiev = Aleatoric music",
+      "Stravinsky = Primitivism and Neo-classicism; Prokofiev = Neo-classicism"
     ],
-    answer: 1,
-    exp: "Stravinsky's Rite of Spring (1913) sparked one of the most famous scandals/riots in classical music history, marking the explosive arrival of 20th-century Primitivism."
+    "answer": 3,
+    "exp": "Stravinsky shocked Paris in his Primitivist phase before turning toward cool, balanced Neo-classicism alongside Prokofiev."
   },
   {
-    id: 59,
-    era: "Modern",
-    q: "What does 'Aleatoric music' (chance music, exemplified by John Cage's «4'33''» on PPT 4, Slide 9) mean?",
-    options: [
-      "Music strictly dictated by Baroque figured bass",
-      "Music in which some element of composition or performance is left to chance or ambient unpredictability rather than fixed composer control",
-      "Music written exclusively for four harpsichords",
-      "Music based strictly on Spanish flamenco dances"
+    "id": 161,
+    "era": "Modern",
+    "chapter": "ch8_modern",
+    "slideRef": "PPT 4 · Slide 6",
+    "q": "What infamous event occurred at the 1913 Paris premiere of Stravinsky's Primitivist ballet The Rite of Spring?",
+    "options": [
+      "A near-riot broke out in the audience over its brutal polyrhythms, harsh dissonance, and pagan choreography",
+      "The tenor refused to enter after forgetting his lines",
+      "The audience fell asleep in complete silence",
+      "It was banned because it copied Offenbach's Can-Can"
     ],
-    answer: 1,
-    exp: "PPT 4, Slide 9 tags John Cage's 4'33'' with 'Aleatoric music' (from Latin alea = 'dice'): every performance consists of whatever ambient environmental sounds occur by chance during 4 minutes and 33 seconds of silence."
+    "answer": 0,
+    "exp": "Premiered by Diaghilev's Ballets Russes, The Rite of Spring shattered traditional rhythmic expectations forever."
   },
   {
-    id: 60,
-    era: "Modern",
-    q: "Which 20th-century Argentine composer created 'Nuevo Tango' by fusing traditional tango with classical counterpoint and jazz in «Libertango» (#58)? (PPT 4, Slide 11)",
-    options: [
-      "Hector Villa-Lobos",
+    "id": 162,
+    "era": "Modern",
+    "chapter": "ch8_modern",
+    "slideRef": "PPT 4 · Slide 6",
+    "q": "Which Stravinsky ballet featuring the fiery 'Infernal Dance' brought him his first international breakthrough before The Rite of Spring?",
+    "options": [
+      "Swan Lake",
+      "The Firebird",
+      "The Nutcracker",
+      "Romeo and Juliet"
+    ],
+    "answer": 1,
+    "exp": "The Firebird (1910) showcased dazzling Russian folk magic and brilliant Rimsky-Korsakov-inspired orchestration."
+  },
+  {
+    "id": 163,
+    "era": "Modern",
+    "chapter": "ch8_modern",
+    "slideRef": "PPT 4 · Slide 6",
+    "q": "Which three Sergei Prokofiev works illustrate sharp Russian Neo-classicism and vivid orchestral storytelling?",
+    "options": [
+      "Mikrokosmos, Romanian Folk Dances, and Music for Strings",
+      "Rhapsody in Blue, Porgy and Bess, and An American in Paris",
+      "Romeo and Juliet, Peter and the Wolf, and Piano Concerto No. 3",
+      "The Rite of Spring, Firebird, and Petrushka"
+    ],
+    "answer": 2,
+    "exp": "Prokofiev's 'Dance of the Knights' from Romeo and Juliet delivers one of the heaviest, most menacing brass stomps of the century."
+  },
+  {
+    "id": 164,
+    "era": "Modern",
+    "chapter": "ch8_modern",
+    "slideRef": "PPT 4 · Slide 6",
+    "q": "What defines 20th-century 'Neo-classicism'?",
+    "options": [
+      "Rejecting all instruments in favor of 4'33'' of silence",
+      "Imitating prehistoric pagan rituals with crashing drums",
+      "Writing long lush Wagnerian operas on Norse myths",
+      "Reviving crisp Classical forms, balance, and clarity infused with sharp modern harmony and wit"
+    ],
+    "answer": 3,
+    "exp": "Neo-classicism stepped back from huge late-Romantic excess toward transparent, disciplined craft."
+  },
+  {
+    "id": 165,
+    "era": "Modern",
+    "chapter": "ch8_modern",
+    "slideRef": "PPT 4 · Slide 7",
+    "q": "Which Hungarian composer (1881–1945) fused Primitivism and Nationalism through pioneering ethnomusicology?",
+    "options": [
+      "Béla Bartók",
+      "Igor Stravinsky",
+      "Franz Liszt",
+      "György Ligeti"
+    ],
+    "answer": 0,
+    "exp": "Bartók traveled Eastern European villages recording authentic peasant folk music before blending it with fierce modernist rhythms."
+  },
+  {
+    "id": 166,
+    "era": "Modern",
+    "chapter": "ch8_modern",
+    "slideRef": "PPT 4 · Slide 7",
+    "q": "Which ensemble performs Bartók's Romanian Folk Dances, and what cue marks its snappy fast finale?",
+    "options": [
+      "Solo piano and jazz clarinet",
+      "String orchestra snapping through sharp Transylvanian peasant dances (cue 5:40~)",
+      "Unaccompanied soprano and harp",
+      "Full brass band with pipe organ"
+    ],
+    "answer": 1,
+    "exp": "The lively rhythmic precision and earthy fiddle idioms capture Bartók's folk-modernist voice."
+  },
+  {
+    "id": 167,
+    "era": "Modern",
+    "chapter": "ch8_modern",
+    "slideRef": "PPT 4 · Slide 7",
+    "q": "From which progressive six-volume Bartók piano collection do the '6 Dances in Bulgarian Rhythm' come?",
+    "options": [
+      "Kinderszenen",
+      "Gaspard de la nuit",
+      "Mikrokosmos",
+      "Songs without Words"
+    ],
+    "answer": 2,
+    "exp": "Those dances feature irregular asymmetric meters (such as 2+2+3) derived from authentic Balkan folk dance."
+  },
+  {
+    "id": 168,
+    "era": "Modern",
+    "chapter": "ch8_modern",
+    "slideRef": "PPT 4 · Slide 8",
+    "q": "Which American composer (1898–1937) fused Jazz and Classical music across both concert halls and opera?",
+    "options": [
+      "Astor Piazzolla",
+      "John Cage",
+      "Samuel Barber",
+      "George Gershwin"
+    ],
+    "answer": 3,
+    "exp": "Gershwin seamlessly blended blues harmonies, syncopation, and jazz timbres with symphonic form."
+  },
+  {
+    "id": 169,
+    "era": "Modern",
+    "chapter": "ch8_modern",
+    "slideRef": "PPT 4 · Slide 8",
+    "q": "What unmistakable sound launches the very first seconds of Gershwin's Rhapsody in Blue?",
+    "options": [
+      "A wailing solo clarinet upward jazz glissando",
+      "A quiet timpani drumroll and minor piano crash",
+      "A rapid solo snare-drum ostinato",
+      "Four booming French horns"
+    ],
+    "answer": 0,
+    "exp": "Clarinetist Ross Gorman famously improvised the upward slide during rehearsal, and Gershwin kept it permanently!"
+  },
+  {
+    "id": 170,
+    "era": "Modern",
+    "chapter": "ch8_modern",
+    "slideRef": "PPT 4 · Slide 8",
+    "q": "What distinguishes Gershwin's 'Summertime' (from Porgy and Bess) from every other vocal piece on the Finals listening list?",
+    "options": [
+      "It is sung strictly in Latin with four bass-drum slams",
+      "It is the only vocal work sung in English, blending opera soprano style with blues/jazz harmony",
+      "It uses eerie German Sprechstimme",
+      "It features zero accompaniment"
+    ],
+    "answer": 1,
+    "exp": "Its haunting, soulful lullaby captures the essence of American folk-jazz opera."
+  },
+  {
+    "id": 171,
+    "era": "Modern",
+    "chapter": "ch8_modern",
+    "slideRef": "PPT 4 · Slide 8",
+    "q": "Which Gershwin orchestral tone poem contains the energetic jazz melody 'I Got Rhythm'?",
+    "options": [
+      "Boléro",
+      "Rhapsody in Blue",
+      "An American in Paris",
+      "The Moldau"
+    ],
+    "answer": 2,
+    "exp": "An American in Paris weaves bustling city sounds (even real taxi horns!) into sparkling jazz-classical music."
+  },
+  {
+    "id": 172,
+    "era": "Modern",
+    "chapter": "ch8_modern",
+    "slideRef": "PPT 4 · Slide 9",
+    "q": "What does 'Aleatoric music' (chance music)—championed by John Cage—mean?",
+    "options": [
+      "Music written strictly for brass horns in 5/4",
+      "A traditional Polish 3/4 royal dance",
+      "A strict system banning pitch repetition",
+      "Aspects of composition or performance are left to chance, randomness, or ambient environmental sound"
+    ],
+    "answer": 3,
+    "exp": "From Latin alea ('dice'), aleatoric works embrace unpredictability—most famously Cage's 4'33''."
+  },
+  {
+    "id": 173,
+    "era": "Modern",
+    "chapter": "ch8_modern",
+    "slideRef": "PPT 4 · Slide 9",
+    "q": "What happens during a performance of John Cage's 4'33'' (1952)?",
+    "options": [
+      "The performer sits silently playing zero written notes so ambient room sounds become the music",
+      "A full orchestra plays a relentless snare-drum crescendo",
+      "A soprano sings a poem about a moonstruck clown",
+      "A pianist strikes 12 random tones per bar using a computer"
+    ],
+    "answer": 0,
+    "exp": "Cage challenged the very definition of music: true silence does not exist."
+  },
+  {
+    "id": 174,
+    "era": "Modern",
+    "chapter": "ch8_modern",
+    "slideRef": "PPT 4 · Slide 9",
+    "q": "Which Hungarian avant-garde composer (1923–2006) is linked to 'Acoustic' sound-clouds and Minimalism via Atmosphères and Musica Ricercata?",
+    "options": [
+      "Béla Bartók",
+      "György Ligeti",
+      "Franz Liszt",
+      "John Cage"
+    ],
+    "answer": 1,
+    "exp": "Ligeti dissolved clear melody and beat into dense shimmering tone-cluster textures (famously heard in 2001: A Space Odyssey)."
+  },
+  {
+    "id": 175,
+    "era": "Modern",
+    "chapter": "ch8_modern",
+    "slideRef": "PPT 4 · Slide 9",
+    "q": "Which haunting stark piano piece by György Ligeti contrasts single repeating pitches with sparse intervals?",
+    "options": [
+      "La Campanella",
+      "Abegg Variations",
+      "Musica Ricercata",
+      "Clair de lune"
+    ],
+    "answer": 2,
+    "exp": "Movement II of Musica Ricercata famously builds dramatic tension around only three pitches (later used in Eyes Wide Shut)."
+  },
+  {
+    "id": 176,
+    "era": "Modern",
+    "chapter": "ch8_modern",
+    "slideRef": "PPT 4 · Slide 10",
+    "q": "Which trio correctly matches three mid-20th-century composers to their countries and flagship works?",
+    "options": [
+      "Shostakovich (Germany); Villa-Lobos (Japan); Barber (Argentina)",
+      "Shostakovich (Brazil); Villa-Lobos (USA); Barber (USSR)",
+      "Shostakovich (Poland); Villa-Lobos (Korea); Barber (China)",
+      "Shostakovich (USSR) — Waltz No. 2; Villa-Lobos (Brazil) — Bachianas Brasileiras No. 5; Barber (USA) — Adagio for Strings"
+    ],
+    "answer": 3,
+    "exp": "Memorizing these three nationalities alongside their signature works covers the entire mid-20th-century survey."
+  },
+  {
+    "id": 177,
+    "era": "Modern",
+    "chapter": "ch8_modern",
+    "slideRef": "PPT 4 · Slide 10",
+    "q": "Which instrument gives Dmitri Shostakovich's Waltz No. 2 its unmistakable bittersweet Soviet cabaret character?",
+    "options": [
+      "Smoky solo alto saxophone over minor-key oom-pah-pah",
+      "Glittering solo harp cadenza",
+      "High coloratura soprano soloist",
+      "Solo classical guitar tremolo"
+    ],
+    "answer": 0,
+    "exp": "From the Suite for Variety Orchestra No. 1, it blends dark irony with nostalgic ballroom elegance."
+  },
+  {
+    "id": 178,
+    "era": "Modern",
+    "chapter": "ch8_modern",
+    "slideRef": "PPT 4 · Slide 10",
+    "q": "Which harrowing orchestral work by Shostakovich—reflecting life under Stalin—is paired with Waltz No. 2?",
+    "options": [
+      "Symphony No. 9 'From the New World'",
+      "Symphony No. 10",
+      "Symphony No. 8 'Unfinished'",
+      "Symphony No. 6 'Pathétique'"
+    ],
+    "answer": 1,
+    "exp": "Premiered right after Stalin's death in 1953, Symphony No. 10 captures brutal Soviet terror and personal survival."
+  },
+  {
+    "id": 179,
+    "era": "Modern",
+    "chapter": "ch8_modern",
+    "slideRef": "PPT 4 · Slide 10",
+    "q": "Which haunting slow piece by American composer Samuel Barber anchors the famous war-drama film Platoon?",
+    "options": [
+      "Atmosphères",
+      "Rhapsody in Blue",
+      "Adagio for Strings",
+      "Rain Spell"
+    ],
+    "answer": 2,
+    "exp": "Arranged from his String Quartet Op. 11, Barber's Adagio builds a single soaring Neo-Romantic arc of grief."
+  },
+  {
+    "id": 180,
+    "era": "Modern",
+    "chapter": "ch8_modern",
+    "slideRef": "PPT 4 · Slide 10",
+    "q": "What cultural fusion defines Heitor Villa-Lobos's Bachianas Brasileiras No. 5 (Brazil)?",
+    "options": [
+      "German 12-tone rows merged with Broadway jazz",
+      "Argentine tango merged with brass cannons",
+      "Japanese court music merged with electric guitar",
+      "J. S. Bach's contrapuntal craft merged with lush Brazilian folk melody (soprano + cellos)"
+    ],
+    "answer": 3,
+    "exp": "Villa-Lobos honored Bach while celebrating the soul and lyricism of Brazil."
+  },
+  {
+    "id": 181,
+    "era": "Modern",
+    "chapter": "ch8_modern",
+    "slideRef": "PPT 4 · Slide 11",
+    "q": "Which Argentine composer (1921–1992) created 'Nuevo Tango'—heard in Libertango—featuring the bandoneón?",
+    "options": [
       "Astor Piazzolla",
       "Manuel de Falla",
-      "Enrique Granados"
+      "Pablo Sarasate",
+      "Heitor Villa-Lobos"
     ],
-    answer: 1,
-    exp: "PPT 4, Slide 11 opens with Astor Piazzolla (1921–1992, Argentina) and 'Libertango' (#58), the defining anthem of Nuevo Tango."
+    "answer": 0,
+    "exp": "Piazzolla fused traditional tango with jazz harmony, Classical counterpoint, and driving 3+3+2 rhythms."
+  },
+  {
+    "id": 182,
+    "era": "Modern",
+    "chapter": "ch8_modern",
+    "slideRef": "PPT 4 · Slide 11",
+    "q": "Which pairing correctly matches all three East Asian contemporary masters to their exact nationalities?",
+    "options": [
+      "Tan Dun = Korea; Takemitsu Tōru = China; Yun Isang = Japan",
+      "Tan Dun = China; Takemitsu Tōru = Japan; Yun Isang = Korea",
+      "Tan Dun = Japan; Takemitsu Tōru = Korea; Yun Isang = China",
+      "All three emigrated from Hungary"
+    ],
+    "answer": 1,
+    "exp": "Their works bridge ancient East Asian timbres and aesthetics with Western orchestral techniques."
+  },
+  {
+    "id": 183,
+    "era": "Modern",
+    "chapter": "ch8_modern",
+    "slideRef": "PPT 4 · Slide 11",
+    "q": "Which Chinese traditional plucked zither does Tan Dun feature in his Concerto for String Orchestra and Zheng?",
+    "options": [
+      "Bandoneón",
+      "Gayageum",
+      "Zheng (guzheng)",
+      "Koto"
+    ],
+    "answer": 2,
+    "exp": "Tan Dun (b. 1957) bridges Chinese timbral traditions with Western string-orchestra writing."
+  },
+  {
+    "id": 184,
+    "era": "Modern",
+    "chapter": "ch8_modern",
+    "slideRef": "PPT 4 · Slide 11",
+    "q": "Which pairing matches Takemitsu Tōru (Japan) and Yun Isang (Korea) to their signature featured works?",
+    "options": [
+      "Takemitsu = Libertango; Yun Isang = Atmosphères",
+      "Takemitsu = Réak; Yun Isang = Rain Spell",
+      "Takemitsu = Bachianas Brasileiras; Yun Isang = Adagio for Strings",
+      "Takemitsu = Rain Spell; Yun Isang = Réak"
+    ],
+    "answer": 3,
+    "exp": "Takemitsu's Rain Spell captures shimmering silence and color; Yun Isang's Réak echoes Korean court music (aak)."
   }
 ];

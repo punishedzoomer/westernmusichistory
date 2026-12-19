@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>A History of Western Music — Finals Revision Edition</title>
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body>
 
@@ -40,8 +40,8 @@
       <button class="nav-tab active" data-target="view-blind-quiz">I. Blind Listening Quiz</button>
       <button class="nav-tab" data-target="view-traps">II. Confusable Pairs (10)</button>
       <button class="nav-tab" data-target="view-library">III. Repertoire Index (58)</button>
-      <button class="nav-tab" data-target="view-notes">IV. Lecture Notes (47)</button>
-      <button class="nav-tab" data-target="view-mock-exam">V. Mock Final Exam (40 Qs)</button>
+      <button class="nav-tab" data-target="view-notes">IV. Flashcards &amp; Study (172)</button>
+      <button class="nav-tab" data-target="view-mock-exam">V. Mock Exam &amp; Drills (184 Qs)</button>
     </nav>
   </header>
 
@@ -168,138 +168,212 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- VIEW 4: RECONSTRUCTED PPT 3 & PPT 4 LECTURE NOTES + CHEAT SHEETS    -->
+    <!-- VIEW 4: ACTIVE-RECALL FLASHCARD STUDIO, QUICK FACTS & SLIDE VISUALS -->
     <!-- =================================================================== -->
     <section id="view-notes" class="view-section">
-      <details class="slide-card compendium-details">
-        <summary>
-          <h2 class="section-kicker" style="font-family:var(--font-serif);font-size:18px;color:var(--accent);"><i data-icon="book-open" data-size="17"></i> IV.A · Finals Reference Compendium: Schools, Techniques &amp; -isms</h2>
-          <span class="compendium-chevron"><i data-icon="chevron-down" data-size="16"></i></span>
-        </summary>
-        <div style="overflow-x:auto;margin-top:8px;">
-          <table class="cheat-table">
-            <thead>
-              <tr>
-                <th>Concept / Movement</th>
-                <th>Key Composers &amp; Figures</th>
-                <th>Signature Works on Finals</th>
-                <th>Finals Examination Relevance (PPT 3 &amp; PPT 4)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Absolute vs. Program Music</strong></td>
-                <td><strong>Absolute</strong>: Brahms (conservative)<br /><strong>Program</strong>: Berlioz, Liszt, Wagner (progressive)</td>
-                <td>Brahms Sym. 3 (#14) vs. Berlioz <em>Symphonie fantastique</em> (#13)</td>
-                <td>PPT 3, Slides 3, 17–18: Pure instrumental structure vs. story/poem-driven instrumental music.</td>
-              </tr>
-              <tr>
-                <td><strong>Recurring Theme Lineage</strong></td>
-                <td>Berlioz &rarr; Liszt &rarr; Wagner</td>
-                <td><em>Symphonie fantastique</em> (#13) &rarr; <em>Ride of the Valkyries</em> (#40)</td>
-                <td>PPT 3, Slides 15, 17, 32: <strong><em>Idée fixe</em></strong> &rarr; <strong>Thematic transformation</strong> &rarr; <strong><em>Leitmotif</em></strong>.</td>
-              </tr>
-              <tr>
-                <td><strong>Opera Traditions</strong></td>
-                <td><strong>Bel Canto</strong>: Rossini, Bellini, Donizetti<br /><strong>Verismo</strong>: Bizet &rarr; Leoncavallo, Mascagni<br /><strong>Music Drama</strong>: Wagner</td>
-                <td><em>William Tell</em> (#7), <em>Carmen</em> (#20–#21), <em>Pagliacci</em> (#22), <em>Cavalleria</em> (#23)</td>
-                <td>PPT 3, Slides 21–23, 32: Beautiful singing vs. raw everyday realism vs. Wagner's <strong><em>Gesamtkunstwerk</em></strong>.</td>
-              </tr>
-              <tr>
-                <td><strong>Nationalist Schools</strong></td>
-                <td><strong>Czech</strong>: Dvořák, Smetana<br /><strong>Nordic</strong>: Grieg, Sibelius<br /><strong>Russian</strong>: Glinka &amp; <em>The Five</em></td>
-                <td><em>New World</em> (#28), <em>Peer Gynt</em> (#30), Sibelius VC (#31), <em>Pictures</em> (#33)</td>
-                <td>PPT 3, Slides 26–29: Glinka = founder of Russian school; <em>The Five</em> (= <em>The Mighty Handful</em>).</td>
-              </tr>
-              <tr>
-                <td><strong>Impressionism</strong></td>
-                <td>Claude Debussy, Maurice Ravel, Erik Satie (Monet, Baudelaire, Mallarmé)</td>
-                <td><em>Clair de lune</em> (#48), <em>Faun</em> (#49), <em>Boléro</em> (#50), <em>Jeux d'eau</em> (#51)</td>
-                <td>PPT 4, Slides 2–4: Reaction vs. Wagner; color, ambiguous tonality, extended harmonies, modes &amp; water.</td>
-              </tr>
-              <tr>
-                <td><strong>2nd Viennese School</strong></td>
-                <td>Arnold Schoenberg, Alban Berg, Anton Webern</td>
-                <td><em>Pierrot Lunaire</em> (Slide 5)</td>
-                <td>PPT 4, Slide 5: <strong>Atonality, 12-tone technique, Serialism</strong> (paralleling 1st Viennese School).</td>
-              </tr>
-              <tr>
-                <td><strong>20th-Century -isms &amp; Global</strong></td>
-                <td>Stravinsky, Prokofiev, Bartók, Gershwin, Cage, Ligeti, Piazzolla, Tan Dun, Takemitsu, Yun Isang</td>
-                <td><em>Rite of Spring</em> (#52), <em>Romeo</em> (#53), <em>Rhapsody in Blue</em> (#55), <em>Libertango</em> (#58)</td>
-                <td>PPT 4, Slides 6–11: Primitivism, Neo-classicism, Jazz+Classical, Aleatoric (4'33''), Minimalism, Nuevo Tango.</td>
-              </tr>
-            </tbody>
-          </table>
+      <!-- Top Mode Switcher -->
+      <div class="study-mode-header">
+        <div class="study-mode-bar" role="tablist" aria-label="Study mode">
+          <button class="study-mode-btn active" data-submode="flashcards"><i data-icon="layers" data-size="14"></i> Flashcard Studio (172)</button>
+          <button class="study-mode-btn" data-submode="quickfacts"><i data-icon="list" data-size="14"></i> Quick Facts</button>
+          <button class="study-mode-btn" data-submode="visuals"><i data-icon="image" data-size="14"></i> Slide Visuals (47)</button>
         </div>
-      </details>
-
-      <div class="control-bar" style="display:block;">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-          <div class="filter-group">
-            <label for="notes-deck-filter">Deck:</label>
-            <select id="notes-deck-filter" style="max-width:270px;">
-              <option value="all">Both Decks (All 47 Slides)</option>
-              <option value="ppt3">PPT 3: The Romantic Period (Slides 1–36)</option>
-              <option value="ppt4">PPT 4: 20th &amp; 21st Centuries (Slides 1–11)</option>
-            </select>
-
-            <label for="notes-era-filter">Unit:</label>
-            <select id="notes-era-filter" style="max-width:210px;">
-              <option value="all">All Units</option>
-              <option value="Overview">Romantic Overview &amp; Program/Absolute</option>
-              <option value="EarlyRomantic">Early Romantics (Schubert–Saint-Saëns)</option>
-              <option value="Opera">Opera (Bel Canto, Carmen, Verismo, Verdi, Puccini)</option>
-              <option value="Nationalism">Nationalism (Czech, Nordic, Russian)</option>
-              <option value="LateRomantic">Late Romantic (Wagner, Mahler, Strauss, UK, Spain)</option>
-              <option value="Impressionism">Impressionism (Debussy, Ravel, Satie)</option>
-              <option value="Modern">20th &amp; 21st Centuries (Schoenberg–Yun Isang)</option>
-            </select>
-
-            <label for="notes-search">Search:</label>
-            <input type="text" id="notes-search" placeholder="Eusebius, Leitmotif, Verismo, 12-tone..." style="width:220px;" />
-          </div>
-          <div id="notes-count-label" style="font-size:12px;color:var(--text-muted);font-family:var(--font-mono);">Showing 47 slide lecture modules</div>
-        </div>
-        <div class="slide-nav-wrap" id="slide-nav-wrap">
-          <div class="slide-preview-row">
-            <div class="slide-preview-info">
-              <span class="track-num" id="slide-preview-badge">PPT III · Slide 1</span>
-              <span class="era-badge" id="slide-preview-era" style="background:var(--bg-elevated);color:var(--accent);border-color:var(--border);">Romantic Overview</span>
-              <span class="slide-preview-title" id="slide-preview-title">Course Cover</span>
-            </div>
-            <div class="btn-row">
-              <span id="slide-preview-pos" style="font-family:var(--font-mono);font-size:11.5px;color:var(--text-muted);">1 / 47</span>
-              <button class="btn btn-sm btn-pill" id="btn-notes-view-mode" title="Switch between Single-Slide Focus and All Slides">Show All Slides</button>
-            </div>
-          </div>
-          <div class="slide-scrubber-row">
-            <button class="btn btn-icon" id="btn-slide-prev" title="Previous Slide (Left Arrow)" aria-label="Previous Slide"><i data-icon="chevron-left" data-size="16"></i></button>
-            <input type="range" id="slide-scrubber" class="slide-scrubber-range" min="0" max="46" value="0" aria-label="Scrub slides" />
-            <button class="btn btn-icon" id="btn-slide-next" title="Next Slide (Right Arrow)" aria-label="Next Slide"><i data-icon="chevron-right" data-size="16"></i></button>
-            <select id="slide-quick-select" class="slide-quick-select" aria-label="Jump to slide by topic"></select>
-          </div>
-        </div>
+        <div class="study-overall-pill" id="fc-overall-progress">0 / 172 Known</div>
       </div>
 
-      <div id="slides-notes-container"></div>
+      <!-- SUB-VIEW A: ACTIVE-RECALL FLASHCARD STUDIO (DEFAULT) -->
+      <div id="study-flashcards-pane" class="study-subpane active">
+        <div class="chapter-grid" id="fc-chapter-grid"></div>
+
+        <div class="control-bar">
+          <div class="filter-group">
+            <label for="fc-chapter-filter">Chapter:</label>
+            <select id="fc-chapter-filter" style="max-width:240px;"></select>
+
+            <label for="fc-slide-filter">Slide:</label>
+            <select id="fc-slide-filter" style="max-width:170px;"></select>
+
+            <label for="fc-type-filter">Type:</label>
+            <select id="fc-type-filter">
+              <option value="all">All Types</option>
+              <option value="composer">Composers</option>
+              <option value="term">Terms &amp; -isms</option>
+              <option value="work">Works &amp; Cues</option>
+              <option value="contrast">Contrasts &amp; Traps</option>
+            </select>
+
+            <label for="fc-status-filter">Queue:</label>
+            <select id="fc-status-filter">
+              <option value="due">Due &amp; Unseen</option>
+              <option value="review">Need Review (Again / Hard)</option>
+              <option value="all">All Cards</option>
+              <option value="known">Known Only</option>
+            </select>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-sm btn-pill" id="btn-fc-shuffle"><i data-icon="shuffle" data-size="13"></i> Shuffle</button>
+            <button class="btn btn-sm btn-pill" id="btn-fc-reset"><i data-icon="refresh-cw" data-size="13"></i> Reset View</button>
+          </div>
+        </div>
+
+        <div id="fc-stage" class="flashcard-stage"></div>
+      </div>
+
+      <!-- SUB-VIEW B: DIRECT BULLET-POINT QUICK FACTS (ZERO 3RD-PERSON PROSE) -->
+      <div id="study-quickfacts-pane" class="study-subpane">
+        <div class="control-bar">
+          <div class="filter-group">
+            <label for="qf-chapter-filter">Chapter:</label>
+            <select id="qf-chapter-filter" style="max-width:260px;"></select>
+            <label for="qf-search">Search:</label>
+            <input type="text" id="qf-search" placeholder="Term, composer, work, film..." style="min-width:220px;" />
+          </div>
+          <div id="qf-count-label" style="font-size:12px;color:var(--text-muted);font-family:var(--font-mono);">47 slides</div>
+        </div>
+        <div id="quickfacts-container" class="quickfacts-grid"></div>
+      </div>
+
+      <!-- SUB-VIEW C: ORIGINAL SLIDE VISUALS & COMPENDIUM REFERENCE -->
+      <div id="study-visuals-pane" class="study-subpane">
+        <details class="slide-card compendium-details">
+          <summary>
+            <h2 class="section-kicker" style="font-family:var(--font-serif);font-size:18px;color:var(--accent);"><i data-icon="book-open" data-size="17"></i> Finals Reference Compendium: Schools, Techniques &amp; -isms</h2>
+            <span class="compendium-chevron"><i data-icon="chevron-down" data-size="16"></i></span>
+          </summary>
+          <div style="overflow-x:auto;margin-top:8px;">
+            <table class="cheat-table">
+              <thead>
+                <tr>
+                  <th>Concept / Movement</th>
+                  <th>Key Composers &amp; Figures</th>
+                  <th>Signature Works on Finals</th>
+                  <th>Key Distinction</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Absolute vs. Program Music</strong></td>
+                  <td><strong>Absolute</strong>: Brahms (conservative)<br /><strong>Program</strong>: Berlioz, Liszt, Wagner (progressive)</td>
+                  <td>Brahms Sym. 3 (#14) vs. Berlioz <em>Symphonie fantastique</em> (#13)</td>
+                  <td>Pure instrumental structure vs. story/poem-driven instrumental music.</td>
+                </tr>
+                <tr>
+                  <td><strong>Recurring Theme Lineage</strong></td>
+                  <td>Berlioz &rarr; Liszt &rarr; Wagner</td>
+                  <td><em>Symphonie fantastique</em> (#13) &rarr; <em>Ride of the Valkyries</em> (#40)</td>
+                  <td><strong><em>Idée fixe</em></strong> &rarr; <strong>Thematic transformation</strong> &rarr; <strong><em>Leitmotif</em></strong>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Opera Traditions</strong></td>
+                  <td><strong>Bel Canto</strong>: Rossini, Bellini, Donizetti<br /><strong>Verismo</strong>: Bizet &rarr; Leoncavallo, Mascagni<br /><strong>Music Drama</strong>: Wagner</td>
+                  <td><em>William Tell</em> (#7), <em>Carmen</em> (#20–#21), <em>Pagliacci</em> (#22), <em>Cavalleria</em> (#23)</td>
+                  <td>Beautiful singing vs. raw everyday realism vs. Wagner's <strong><em>Gesamtkunstwerk</em></strong>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Nationalist Schools</strong></td>
+                  <td><strong>Czech</strong>: Dvořák, Smetana<br /><strong>Nordic</strong>: Grieg, Sibelius<br /><strong>Russian</strong>: Glinka &amp; <em>The Five</em></td>
+                  <td><em>New World</em> (#28), <em>Peer Gynt</em> (#30), Sibelius VC (#31), <em>Pictures</em> (#33)</td>
+                  <td>Glinka = founder of Russian school; <em>The Five</em> (= <em>The Mighty Handful</em>).</td>
+                </tr>
+                <tr>
+                  <td><strong>Impressionism</strong></td>
+                  <td>Claude Debussy, Maurice Ravel, Erik Satie (Monet, Baudelaire, Mallarmé)</td>
+                  <td><em>Clair de lune</em> (#48), <em>Faun</em> (#49), <em>Boléro</em> (#50), <em>Jeux d'eau</em> (#51)</td>
+                  <td>Reaction vs. Wagner; color, ambiguous tonality, extended harmonies, modes &amp; water.</td>
+                </tr>
+                <tr>
+                  <td><strong>2nd Viennese School</strong></td>
+                  <td>Arnold Schoenberg, Alban Berg, Anton Webern</td>
+                  <td><em>Pierrot Lunaire</em> (PPT 4, Slide 5)</td>
+                  <td><strong>Atonality, 12-tone technique, Serialism</strong> (paralleling 1st Viennese School).</td>
+                </tr>
+                <tr>
+                  <td><strong>20th-Century -isms &amp; Global</strong></td>
+                  <td>Stravinsky, Prokofiev, Bartók, Gershwin, Cage, Ligeti, Piazzolla, Tan Dun, Takemitsu, Yun Isang</td>
+                  <td><em>Rite of Spring</em> (#52), <em>Romeo</em> (#53), <em>Rhapsody in Blue</em> (#55), <em>Libertango</em> (#58)</td>
+                  <td>Primitivism, Neo-classicism, Jazz+Classical, Aleatoric (4'33''), Minimalism, Nuevo Tango.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <div class="control-bar" style="display:block;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <div class="filter-group">
+              <label for="notes-deck-filter">Deck:</label>
+              <select id="notes-deck-filter" style="max-width:270px;">
+                <option value="all">Both Decks (All 47 Slides)</option>
+                <option value="ppt3">PPT 3: The Romantic Period (Slides 1–36)</option>
+                <option value="ppt4">PPT 4: 20th &amp; 21st Centuries (Slides 1–11)</option>
+              </select>
+
+              <label for="notes-era-filter">Unit:</label>
+              <select id="notes-era-filter" style="max-width:210px;">
+                <option value="all">All Units</option>
+                <option value="Overview">Romantic Overview &amp; Program/Absolute</option>
+                <option value="EarlyRomantic">Early Romantics (Schubert–Saint-Saëns)</option>
+                <option value="Opera">Opera (Bel Canto, Carmen, Verismo, Verdi, Puccini)</option>
+                <option value="Nationalism">Nationalism (Czech, Nordic, Russian)</option>
+                <option value="LateRomantic">Late Romantic (Wagner, Mahler, Strauss, UK, Spain)</option>
+                <option value="Impressionism">Impressionism (Debussy, Ravel, Satie)</option>
+                <option value="Modern">20th &amp; 21st Centuries (Schoenberg–Yun Isang)</option>
+              </select>
+
+              <label for="notes-search">Search:</label>
+              <input type="text" id="notes-search" placeholder="Eusebius, Leitmotif, Verismo, 12-tone..." style="width:220px;" />
+            </div>
+            <div id="notes-count-label" style="font-size:12px;color:var(--text-muted);font-family:var(--font-mono);">Showing 47 slide visual modules</div>
+          </div>
+          <div class="slide-nav-wrap" id="slide-nav-wrap">
+            <div class="slide-preview-row">
+              <div class="slide-preview-info">
+                <span class="track-num" id="slide-preview-badge">PPT III · Slide 1</span>
+                <span class="era-badge" id="slide-preview-era" style="background:var(--bg-elevated);color:var(--accent);border-color:var(--border);">Romantic Overview</span>
+                <span class="slide-preview-title" id="slide-preview-title">Course Cover</span>
+              </div>
+              <div class="btn-row">
+                <span id="slide-preview-pos" style="font-family:var(--font-mono);font-size:11.5px;color:var(--text-muted);">1 / 47</span>
+                <button class="btn btn-sm btn-pill" id="btn-notes-view-mode" title="Switch between Single-Slide Focus and All Slides">Show All Slides</button>
+              </div>
+            </div>
+            <div class="slide-scrubber-row">
+              <button class="btn btn-icon" id="btn-slide-prev" title="Previous Slide (Left Arrow)" aria-label="Previous Slide"><i data-icon="chevron-left" data-size="16"></i></button>
+              <input type="range" id="slide-scrubber" class="slide-scrubber-range" min="0" max="46" value="0" aria-label="Scrub slides" />
+              <button class="btn btn-icon" id="btn-slide-next" title="Next Slide (Right Arrow)" aria-label="Next Slide"><i data-icon="chevron-right" data-size="16"></i></button>
+              <select id="slide-quick-select" class="slide-quick-select" aria-label="Jump to slide by topic"></select>
+            </div>
+          </div>
+        </div>
+
+        <div id="slides-notes-container"></div>
+      </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- VIEW 5: 40-QUESTION MOCK FINAL EXAM & THEORY DRILL                  -->
+    <!-- VIEW 5: 184-QUESTION COMPREHENSIVE MOCK EXAM & CHAPTER DRILLS       -->
     <!-- =================================================================== -->
     <section id="view-mock-exam" class="view-section">
       <div class="quiz-stage">
-        <div class="control-bar">
-          <div>
-            <h2 class="section-kicker" style="font-family:var(--font-serif);font-size:18px;"><i data-icon="sparkles" data-size="17"></i> V · Written &amp; Listening Finals Simulator (25 Theory + 15 Listening)</h2>
-            <p style="font-size:13px;color:var(--text-muted);">Keys <span class="kbd">1</span>–<span class="kbd">4</span> submit an option; <span class="kbd">Enter</span> or <span class="kbd">N</span> advances.</p>
+        <div id="exam-coverage-panel" class="exam-coverage-panel"></div>
+
+        <div class="control-bar" style="flex-direction:column;align-items:stretch;gap:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <div>
+              <h2 class="section-kicker" style="font-family:var(--font-serif);font-size:18px;"><i data-icon="sparkles" data-size="17"></i> V · Comprehensive Mock Exam &amp; Chapter Drills</h2>
+              <p style="font-size:12.5px;color:var(--text-muted);">Smart unseen-first sampling across all 8 chapters. Keys <span class="kbd">1</span>–<span class="kbd">4</span> answer · <span class="kbd">Enter</span>/<span class="kbd">N</span> next.</p>
+            </div>
+            <div class="filter-group">
+              <select id="exam-chapter-select" aria-label="Choose chapter to drill"></select>
+              <button class="btn btn-sm btn-pill" id="btn-start-chapter-drill"><i data-icon="zap" data-size="13"></i> Drill Chapter</button>
+            </div>
           </div>
           <div class="btn-row">
-            <button class="btn btn-primary btn-pill" onclick="window.startExamMode('mock40')">I. 40-Q Mock Final (25+15)</button>
-            <button class="btn btn-pill" onclick="window.startExamMode('theory25')">II. 25-Q Theory</button>
-            <button class="btn btn-pill" onclick="window.startExamMode('theoryAll')">III. All 60 Theory Qs</button>
-            <button class="btn btn-red btn-pill" onclick="window.startExamMode('theoryMissed')"><i data-icon="alert-circle" data-size="13"></i> Retry Missed</button>
+            <button class="btn btn-primary btn-pill" onclick="window.startExamMode('mock40')"><i data-icon="sparkles" data-size="13"></i> 40-Q Mock Final (25 + 15)</button>
+            <button class="btn btn-pill" onclick="window.startExamMode('theory25')">25-Q Unseen Sprint</button>
+            <button class="btn btn-pill" id="btn-exam-unseen" onclick="window.startExamMode('theoryUnseen')">All Unseen Qs</button>
+            <button class="btn btn-pill" onclick="window.startExamMode('theoryAll')">Complete Bank (184 Qs)</button>
+            <button class="btn btn-red btn-pill" id="btn-exam-missed" onclick="window.startExamMode('theoryMissed')"><i data-icon="alert-circle" data-size="13"></i> Retry Missed (0)</button>
           </div>
         </div>
 
@@ -419,10 +493,11 @@
     </div>
   </div>
 
-  <script src="tracks_data.js?v=7"></script>
-  <script src="slides_and_quiz_data.js"></script>
-  <script src="slides_lecture_full.js"></script>
-  <script src="icons.js?v=7"></script>
-  <script src="app.js?v=7"></script>
+  <script src="tracks_data.js?v=8"></script>
+  <script src="slides_and_quiz_data.js?v=8"></script>
+  <script src="slides_lecture_full.js?v=8"></script>
+  <script src="flashcards_data.js?v=8"></script>
+  <script src="icons.js?v=8"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>
