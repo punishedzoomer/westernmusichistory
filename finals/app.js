@@ -173,6 +173,11 @@
   function updatePlaylistCounter() {
     const counterEl = document.getElementById("deck-playlist-counter");
     if (!counterEl || !currentTrack) return;
+    if (isBlindMode) {
+      counterEl.style.display = "none";
+      return;
+    }
+    counterEl.style.display = "";
     const total = activePlaylistQueue.length;
     const idx = activePlaylistQueue.findIndex((t) => t.id === currentTrack.id);
     const catObj = CATEGORY_MAP[activePlaylistCategory] || { label: "Selection" };
@@ -694,6 +699,7 @@
         ? `${ico("eye-off", 13)} Blind`
         : `${ico("eye", 13)} Shown`;
     }
+    updatePlaylistCounter();
     if (!curtain || !ytBox) return;
     if (isBlindMode) {
       curtain.classList.remove("hidden");
