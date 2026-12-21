@@ -2409,3 +2409,66 @@ input[type="text"]:focus {
   margin: 0 auto 20px;
   line-height: 1.55;
 }
+
+/* ============================================================================
+   FLASHCARD MCQ | FLIP INTERACTION TOGGLE & MCQ FEEDBACK
+   ============================================================================ */
+.fc-interact-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 2px;
+}
+
+.fc-interact-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.fc-interact-btn:hover {
+  color: var(--text);
+}
+
+.fc-interact-btn.active {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.fc-mcq-card {
+  cursor: default;
+}
+
+.fc-mcq-why {
+  margin-top: 14px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 13px 15px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--text-body);
+  animation: fadeInView 0.16s ease;
+}
+
+.fc-mcq-why.correct {
+  border-left-color: var(--green);
+}
+
+.fc-mcq-why.wrong {
+  border-left-color: var(--red);
+}

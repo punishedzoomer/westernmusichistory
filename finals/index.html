@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>A History of Western Music — Finals Revision Edition</title>
-  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="stylesheet" href="styles.css?v=13" />
 </head>
 <body>
 
@@ -40,7 +40,7 @@
       <button class="nav-tab active" data-target="view-blind-quiz">I. Blind Quiz</button>
       <button class="nav-tab" data-target="view-traps">II. Pairs (10)</button>
       <button class="nav-tab" data-target="view-library">III. Repertoire (58)</button>
-      <button class="nav-tab" data-target="view-notes">IV. Flashcards (68)</button>
+      <button class="nav-tab" data-target="view-notes">IV. Flashcards (64)</button>
       <button class="nav-tab" data-target="view-mock-exam">V. Mock Exam (184)</button>
       <button class="nav-tab nav-tab-focus" data-target="view-flagged" id="nav-tab-flagged"><i data-icon="flag" data-size="13"></i> Focus: Flagged (<span id="nav-flagged-count">0</span>)</button>
     </nav>
@@ -182,11 +182,11 @@
       <!-- Top Mode Switcher -->
       <div class="study-mode-header">
         <div class="study-mode-bar" role="tablist" aria-label="Study mode">
-          <button class="study-mode-btn active" data-submode="flashcards"><i data-icon="layers" data-size="14"></i> Flashcard Studio (68)</button>
+          <button class="study-mode-btn active" data-submode="flashcards"><i data-icon="layers" data-size="14"></i> Flashcard Studio (64)</button>
           <button class="study-mode-btn" data-submode="quickfacts"><i data-icon="list" data-size="14"></i> Quick Facts</button>
           <button class="study-mode-btn" data-submode="visuals"><i data-icon="image" data-size="14"></i> Slide Visuals (47)</button>
         </div>
-        <div class="study-overall-pill" id="fc-overall-progress">0 / 68 Known</div>
+        <div class="study-overall-pill" id="fc-overall-progress">0 / 64 Known</div>
       </div>
 
       <!-- SUB-VIEW A: ACTIVE-RECALL FLASHCARD STUDIO (DEFAULT) -->
@@ -220,6 +220,10 @@
             </select>
           </div>
           <div class="btn-row">
+            <div class="fc-interact-toggle" role="group" aria-label="Card interaction mode">
+              <button type="button" class="fc-interact-btn active" data-fcmode="mcq"><i data-icon="check-circle" data-size="13"></i> MCQ</button>
+              <button type="button" class="fc-interact-btn" data-fcmode="flip"><i data-icon="layers" data-size="13"></i> Flip</button>
+            </div>
             <button class="btn btn-sm btn-pill" id="btn-fc-shuffle"><i data-icon="shuffle" data-size="13"></i> Shuffle</button>
             <button class="btn btn-sm btn-pill" id="btn-fc-reset"><i data-icon="refresh-cw" data-size="13"></i> Reset View</button>
           </div>
@@ -552,8 +556,8 @@
   <script src="tracks_data.js?v=10"></script>
   <script src="slides_and_quiz_data.js?v=10"></script>
   <script src="slides_lecture_full.js?v=10"></script>
-  <script src="flashcards_data.js?v=12"></script>
+  <script src="flashcards_data.js?v=13"></script>
   <script src="icons.js?v=10"></script>
-  <script src="app.js?v=12"></script>
+  <script src="app.js?v=13"></script>
 </body>
 </html>

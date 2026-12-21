@@ -1790,6 +1790,34 @@
   let fcIdx = 0;
   let fcFlipped = false;
   let fcHintShown = false;
+  let fcInteractMode = "mcq"; // "mcq" | "flip"
+  let fcMcqCache = {}; // cardId -> { options, correctIdx }
+  let fcMcqAnswered = false;
+  let fcMcqSelected = -1;
+  let fcMcqPendingRequeue = false;
+  let fcMcqPendingRemove = false;
+
+  function resetCurrentCardViewState() {
+    fcFlipped = false;
+    fcHintShown = false;
+    fcMcqAnswered = false;
+    fcMcqSelected = -1;
+    fcMcqPendingRequeue = false;
+    fcMcqPendingRemove = false;
+  }
+
+  function prepareCurrentCardMcq(card) {
+    if (!card) return { options: [], correctIdx: 0 };
+    if (!fcMcqCache[card.id]) {
+      const distractors = Array.isArray(card.distractors) ? card.distractors.slice(0, 3) : [];
+      const opts = shuffleArr([card.back, ...distractors]);
+      fcMcqCache[card.id] = {
+        options: opts,
+        correctIdx: opts.indexOf(card.back)
+      };
+    }
+    return fcMcqCache[card.id];
+  }
 
   function shuffleArr(arr) {
     const a = arr.slice();
@@ -1904,14 +1932,77 @@
       }
       return true;
     });
-    if (doShuffle) items = shuffleArr(items);
+    if (doShuffle) {
+      items = shuffleArr(items);
+      fcMcqCache = {};
+    }
     fcQueue = items;
     fcIdx = 0;
-    fcFlipped = false;
-    fcHintShown = false;
+    resetCurrentCardViewState();
     renderFlashcardChapterGrid();
     renderFlashcardStage();
   }
+
+  window.setFlashcardInteractMode = function (mode) {
+    fcInteractMode = mode === "flip" ? "flip" : "mcq";
+    document.querySelectorAll(".fc-interact-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.fcmode === fcInteractMode);
+    });
+    resetCurrentCardViewState();
+    renderFlashcardStage();
+  };
+
+  window.submitFlashcardMcq = function (selectedIdx) {
+    if (fcMcqAnswered || !fcQueue.length) return;
+    const card = fcQueue[fcIdx];
+    const mcq = prepareCurrentCardMcq(card);
+    fcMcqAnswered = true;
+    fcMcqSelected = selectedIdx;
+    const isCorrect = selectedIdx === mcq.correctIdx;
+
+    if (isCorrect) {
+      state.flashcardStatus[card.id] = "known";
+      fcMcqPendingRemove = fcStatus === "due" || fcStatus === "review";
+      fcMcqPendingRequeue = false;
+    } else {
+      state.flashcardStatus[card.id] = "again";
+      fcMcqPendingRequeue = true;
+      fcMcqPendingRemove = false;
+    }
+    saveState();
+    renderFlashcardChapterGrid();
+    renderFlashcardStage();
+  };
+
+  window.markCurrentMcqHard = function () {
+    const card = fcQueue[fcIdx];
+    if (!card) return;
+    state.flashcardStatus[card.id] = "hard";
+    fcMcqPendingRemove = false;
+    fcMcqPendingRequeue = false;
+    saveState();
+    renderFlashcardChapterGrid();
+    renderFlashcardStage();
+  };
+
+  window.advanceAfterMcq = function () {
+    if (!fcQueue.length) return;
+    const card = fcQueue[fcIdx];
+    if (fcMcqPendingRequeue && card) {
+      fcQueue.splice(fcIdx, 1);
+      const insertAt = Math.min(fcQueue.length, fcIdx + 3);
+      fcQueue.splice(insertAt, 0, card);
+      delete fcMcqCache[card.id];
+    } else if (fcMcqPendingRemove) {
+      fcQueue.splice(fcIdx, 1);
+    } else {
+      fcIdx++;
+    }
+    if (fcIdx >= fcQueue.length) fcIdx = Math.max(0, fcQueue.length - 1);
+    resetCurrentCardViewState();
+    renderFlashcardChapterGrid();
+    renderFlashcardStage();
+  };
 
   window.selectFlashcardChapter = function (key) {
     fcChapter = key;
@@ -1936,9 +2027,12 @@
 
   window.stepFlashcard = function (delta) {
     if (!fcQueue.length) return;
+    if (fcInteractMode === "mcq" && fcMcqAnswered && delta > 0) {
+      window.advanceAfterMcq();
+      return;
+    }
     fcIdx = Math.max(0, Math.min(fcQueue.length - 1, fcIdx + delta));
-    fcFlipped = false;
-    fcHintShown = false;
+    resetCurrentCardViewState();
     renderFlashcardStage();
   };
 
@@ -1962,8 +2056,7 @@
     }
 
     if (fcIdx >= fcQueue.length) fcIdx = Math.max(0, fcQueue.length - 1);
-    fcFlipped = false;
-    fcHintShown = false;
+    resetCurrentCardViewState();
     renderFlashcardChapterGrid();
     renderFlashcardStage();
   };
@@ -2014,6 +2107,74 @@
       ? `<button type="button" class="btn btn-sm btn-pill btn-primary" onclick="event.stopPropagation(); window.toggleTrackPlay(${card.trackId}, 'cue', false);">${ico("play", 12)} Play Track #${card.trackId}</button>`
       : "";
 
+    if (fcInteractMode === "mcq" && Array.isArray(card.distractors) && card.distractors.length === 3) {
+      const mcq = prepareCurrentCardMcq(card);
+      const isCorrect = fcMcqAnswered && fcMcqSelected === mcq.correctIdx;
+
+      const optionsHtml = mcq.options.map((opt, idx) => {
+        let cls = "option-btn";
+        if (fcMcqAnswered) {
+          if (idx === mcq.correctIdx) cls += " correct";
+          else if (idx === fcMcqSelected && !isCorrect) cls += " wrong";
+        }
+        return `
+          <button type="button" class="${cls}" ${fcMcqAnswered ? "disabled" : ""} onclick="window.submitFlashcardMcq(${idx})">
+            <span class="option-num">${idx + 1}</span>
+            <span>${formatRichText(opt)}</span>
+          </button>
+        `;
+      }).join("");
+
+      const feedbackHtml = fcMcqAnswered
+        ? `<div class="fc-mcq-why ${isCorrect ? "correct" : "wrong"}">
+             <div style="font-family:var(--font-serif);font-weight:700;font-size:15px;color:${isCorrect ? "var(--green)" : "var(--red)"};margin-bottom:4px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+               ${isCorrect
+                 ? `${ico("check-circle", 16)} Correct — Marked Known`
+                 : `${ico("x-circle", 16)} Marked Again — will reappear in 3 cards`}
+             </div>
+             <div>${formatRichText(card.why || "")}</div>
+           </div>`
+        : "";
+
+      const footerActions = fcMcqAnswered
+        ? `<div class="flashcard-grade-bar">
+             ${isCorrect ? `<button type="button" class="btn btn-gold btn-sm btn-pill" onclick="window.markCurrentMcqHard()">${ico("alert-circle", 12)} Lucky Guess? Mark Hard</button>` : ""}
+             <button type="button" class="btn btn-primary btn-pill fc-grade-btn" onclick="window.advanceAfterMcq()">Next Card <span class="kbd">Enter</span> ${ico("arrow-right", 13)}</button>
+           </div>`
+        : `<div class="flashcard-grade-bar">
+             <span class="fc-flip-hint">Choose option <span class="kbd">1</span>–<span class="kbd">4</span> · Auto-grades Known / Again</span>
+           </div>`;
+
+      stage.innerHTML = `
+        <div class="exam-progress-track" style="margin-bottom:10px;"><div class="exam-progress-fill" style="width:${pct}%;"></div></div>
+        <div class="flashcard-topbar">
+          <span class="track-num">Card ${fcIdx + 1} of ${fcQueue.length} · ${escHtml(chapterShortName(card.chapter))}</span>
+          <span class="fc-flip-hint">MCQ Mode · Keys: <span class="kbd">1</span>–<span class="kbd">4</span> answer · <span class="kbd">Enter</span> next</span>
+        </div>
+
+        <div class="flashcard-card fc-mcq-card">
+          <div>
+            <div class="flashcard-badges" style="margin-bottom:14px;">
+              <span class="track-num">${escHtml(deckLabel)} · ${escHtml(card.slideNum)}</span>
+              <span class="fc-type-badge fc-type-${escHtml(card.type)}">${escHtml(typeLabel)}</span>
+              ${statusBadge}
+            </div>
+            <div class="flashcard-front-text" style="font-size:20px;margin-bottom:12px;">${formatRichText(card.front)}</div>
+            ${audioBtnHtml ? `<div class="btn-row" style="margin-bottom:14px;">${audioBtnHtml}</div>` : ""}
+            <div class="options-grid">${optionsHtml}</div>
+            ${feedbackHtml}
+          </div>
+        </div>
+
+        <div class="flashcard-footer-actions">
+          <button type="button" class="btn btn-sm btn-pill" onclick="window.stepFlashcard(-1)" ${fcIdx <= 0 ? "disabled" : ""}>${ico("chevron-left", 14)} Prev</button>
+          ${footerActions}
+          <button type="button" class="btn btn-sm btn-pill" onclick="window.stepFlashcard(1)" ${!fcMcqAnswered && fcIdx >= fcQueue.length - 1 ? "disabled" : ""}>Next ${ico("chevron-right", 14)}</button>
+        </div>
+      `;
+      return;
+    }
+
     const hintBtnHtml = card.hint && !fcFlipped
       ? `<button type="button" class="btn btn-sm btn-pill" onclick="window.toggleFlashcardHint(event)">${ico("lightbulb", 13)} ${fcHintShown ? "Hide Hint" : "Hint (H)"}</button>`
       : "";
@@ -2022,15 +2183,15 @@
       ? `<div class="flashcard-hint-box">${ico("lightbulb", 14)} <span>${formatRichText(card.hint)}</span></div>`
       : "";
 
-    const bulletsHtml = (card.bullets && card.bullets.length)
-      ? `<ul class="flashcard-bullets">${card.bullets.map((b) => `<li>${formatRichText(b)}</li>`).join("")}</ul>`
+    const whyLineHtml = card.why
+      ? `<ul class="flashcard-bullets"><li>${formatRichText(card.why)}</li></ul>`
       : "";
 
     const answerHtml = fcFlipped
       ? `<div class="flashcard-answer" onclick="event.stopPropagation();">
            <div class="flashcard-answer-label">Answer</div>
            <div class="flashcard-answer-main">${formatRichText(card.back)}</div>
-           ${bulletsHtml}
+           ${whyLineHtml}
          </div>`
       : `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
            <span class="fc-flip-hint">Click card or press <span class="kbd">Space</span> to reveal answer</span>
@@ -2130,6 +2291,10 @@
   function initFlashcardStudio() {
     document.querySelectorAll(".study-mode-btn").forEach((btn) => {
       btn.addEventListener("click", () => setStudySubMode(btn.dataset.submode));
+    });
+
+    document.querySelectorAll(".fc-interact-btn").forEach((btn) => {
+      btn.addEventListener("click", () => window.setFlashcardInteractMode(btn.dataset.fcmode));
     });
 
     const fcChSel = document.getElementById("fc-chapter-filter");
@@ -2956,13 +3121,14 @@
       if (e.code === "Space" && !e.shiftKey) {
         e.preventDefault();
         if (activeId === "view-notes" && studySubMode === "flashcards") {
-          window.flipFlashcard();
+          if (fcInteractMode === "mcq" && fcMcqAnswered) window.advanceAfterMcq();
+          else if (fcInteractMode === "flip") window.flipFlashcard();
         } else {
           toggleDeckPlayPause();
         }
-      } else if ((e.key === "f" || e.key === "F") && activeId === "view-notes" && studySubMode === "flashcards") {
+      } else if ((e.key === "f" || e.key === "F") && activeId === "view-notes" && studySubMode === "flashcards" && fcInteractMode === "flip") {
         window.flipFlashcard();
-      } else if ((e.key === "h" || e.key === "H") && activeId === "view-notes" && studySubMode === "flashcards" && !fcFlipped) {
+      } else if ((e.key === "h" || e.key === "H") && activeId === "view-notes" && studySubMode === "flashcards" && fcInteractMode === "flip" && !fcFlipped) {
         window.toggleFlashcardHint();
       } else if (e.key === "p" || e.key === "P" || e.key === "[") {
         advanceToNextTrack({ delta: -1, autoPlay: true, manual: true });
@@ -2990,10 +3156,14 @@
         else if (studySubMode === "visuals") window.stepSlide(1);
       } else if (["1", "2", "3", "4"].includes(e.key)) {
         const idx = Number(e.key) - 1;
-        if (activeId === "view-notes" && studySubMode === "flashcards" && fcFlipped) {
-          if (e.key === "1") window.gradeFlashcard("again");
-          else if (e.key === "2") window.gradeFlashcard("hard");
-          else if (e.key === "3") window.gradeFlashcard("known");
+        if (activeId === "view-notes" && studySubMode === "flashcards") {
+          if (fcInteractMode === "mcq" && !fcMcqAnswered) {
+            window.submitFlashcardMcq(idx);
+          } else if (fcInteractMode === "flip" && fcFlipped) {
+            if (e.key === "1") window.gradeFlashcard("again");
+            else if (e.key === "2") window.gradeFlashcard("hard");
+            else if (e.key === "3") window.gradeFlashcard("known");
+          }
         } else if (activeId === "view-blind-quiz" && !listeningAnswered) {
           handleListeningAnswer(idx);
         } else if (activeId === "view-flagged" && flaggedMode === "drill" && !flaggedAnswered) {
@@ -3002,8 +3172,12 @@
           window.submitExamAnswer(idx);
         }
       } else if (e.key === "n" || e.key === "N" || e.key === "Enter") {
-        if (activeId === "view-notes" && studySubMode === "flashcards" && e.key === "Enter") {
-          window.flipFlashcard();
+        if (activeId === "view-notes" && studySubMode === "flashcards") {
+          if (fcInteractMode === "mcq" && fcMcqAnswered) {
+            window.advanceAfterMcq();
+          } else if (fcInteractMode === "flip" && e.key === "Enter") {
+            window.flipFlashcard();
+          }
         } else if (activeId === "view-blind-quiz") {
           startNextListeningQuestion();
         } else if (activeId === "view-flagged" && flaggedMode === "drill") {

@@ -1,4 +1,4 @@
-// Lean Active-Recall Flashcard Deck (8 Chapters, 68 Core Cards — Zero Dates, Zero Trivia Names)
+// Atomic MCQ-Ready Flashcard Deck (8 Chapters, 64 Single-Answer Cards — Zero Dates, Zero Trivia Names)
 
 window.STUDY_CHAPTERS = [
   {
@@ -129,312 +129,483 @@ window.FLASHCARDS = [
   {
     id: "fc_001", chapter: "ch1_foundations", deck: "ppt3", slideNum: "Slide 2", type: "contrast",
     front: "How did Romantic music shift aesthetically from the Classical era?",
-    hint: "Balance vs. inner passion.",
-    back: "From Classical balance and restraint toward **personal emotion, dramatic extremes, poetic storytelling, and individualism**.",
-    bullets: ["Expanded harmony, dynamics, and orchestra size to intensify expression."]
+    back: "From balance and restraint toward personal emotion and individualism",
+    distractors: [
+      "From emotional drama back toward strict courtly symmetry",
+      "From orchestral music toward unaccompanied Latin chant",
+      "From tonal harmony toward mandatory 12-tone rows"
+    ],
+    why: "Romanticism prized deep personal emotion, dramatic extremes, poetic storytelling, and the composer as an individual artist."
   },
   {
     id: "fc_002", chapter: "ch1_foundations", deck: "ppt3", slideNum: "Slide 2", type: "term",
-    front: "What social shift created the **3 Romantic performance venues**?",
-    hint: "Factories, ticket buyers, parlor pianos.",
-    back: "The **Industrial Revolution & rise of the middle class** split venues into **concert hall** (large orchestra), **salon** (small ensemble), and **solo recital**.",
-    bullets: ["Iron-frame pianos and valved brass made big-hall projection possible."]
+    front: "Which social shift moved patronage from royal courts to public concert halls and salons?",
+    back: "The Industrial Revolution and rise of the middle class",
+    distractors: [
+      "The invention of radio broadcasting and streaming",
+      "The banning of instrumental music in churches",
+      "The collapse of piano manufacturing"
+    ],
+    why: "Ticket-buying middle-class audiences filled giant concert halls and bought pianos for intimate salon gatherings."
   },
   {
-    id: "fc_003", chapter: "ch1_foundations", deck: "ppt3", slideNum: "Slide 2", type: "term",
-    front: "Name the **4 signature Romantic genres**.",
-    hint: "Two intimate, one virtuosic, one orchestral.",
-    back: "**Character piece**, **song cycle (Lieder)**, **concert etude**, and **symphonic poem**.",
-    bullets: ["Short poetic intimacy vs. virtuosic drama and storytelling."]
+    id: "fc_003", chapter: "ch1_foundations", deck: "ppt3", slideNum: "Slide 3", type: "contrast",
+    front: "Which statement defines Absolute Music?",
+    back: "Pure instrumental music with no external story or text",
+    distractors: [
+      "Instrumental music depicting a specific poem or painting",
+      "Sacred choral music sung strictly in Latin",
+      "Improvised jazz performed with a big band"
+    ],
+    why: "Brahms championed Absolute Music; Berlioz and Liszt championed story-driven Program Music."
   },
   {
-    id: "fc_004", chapter: "ch1_foundations", deck: "ppt3", slideNum: "Slide 3", type: "contrast",
-    front: "**Absolute Music** vs. **Program Music** — what is the core difference?",
-    hint: "No story vs. explicit story.",
-    back: "**Absolute Music** = pure instrumental structure with no external story (**Brahms**). **Program Music** = depicts a story, poem, or scene (**Berlioz**, **Liszt**).",
-    bullets: ["Absolute: *String Sextet*. Program: *Symphonie fantastique*."]
+    id: "fc_004", chapter: "ch1_foundations", deck: "ppt3", slideNum: "Slide 4", type: "term",
+    front: "What is a Symphonic Poem (Tone Poem)?",
+    back: "A single-movement programmatic orchestral work",
+    distractors: [
+      "A four-act Italian comic opera",
+      "A short lyrical miniature for solo piano",
+      "A collection of connected German art songs"
+    ],
+    why: "Pioneered by Liszt (and heard in Sibelius's Finlandia), a symphonic poem packs a story or mood into one orchestral movement."
   },
   {
-    id: "fc_005", chapter: "ch1_foundations", deck: "ppt3", slideNum: "Slide 3", type: "work",
-    front: "How did Romantic opera (e.g., *Carmen* 'Habanera') shift its dramatic subjects?",
-    hint: "Away from distant gods.",
-    back: "Toward realistic, passionate **human affairs**.",
-    bullets: ["Set the stage directly for **Verismo** (realism) opera."]
-  },
-  {
-    id: "fc_006", chapter: "ch1_foundations", deck: "ppt3", slideNum: "Slide 4", type: "work",
-    front: "Match the **4 flagship form examples**: Program Symphony, Tone Poem, Variations, Character Piece.",
-    hint: "Berlioz, Sibelius, Rachmaninoff, Chopin.",
-    back: "**Program Symphony**: *Symphonie fantastique* (`#13`) · **Tone Poem**: *Finlandia* · **Variations**: *Paganini Rhapsody* (`#39`) · **Character Piece**: *Nocturne Op. 9 No. 2* (`#8`).",
+    id: "fc_005", chapter: "ch1_foundations", deck: "ppt3", slideNum: "Slide 4", type: "term",
+    front: "Which piece exemplifies a Romantic solo piano Character Piece?",
+    back: "Chopin's Nocturne in E-flat Major, Op. 9 No. 2",
+    distractors: [
+      "Berlioz's Symphonie fantastique",
+      "Verdi's Requiem 'Dies Irae'",
+      "Sibelius's Finlandia"
+    ],
+    why: "A Character Piece is a short, expressive solo piano miniature evoking one poetic mood (like a Nocturne or Song without Words).",
     trackId: 8
+  },
+  {
+    id: "fc_006", chapter: "ch1_foundations", deck: "ppt3", slideNum: "Slide 3", type: "work",
+    front: "How did Romantic opera (e.g., Bizet's Carmen) shift its dramatic subject matter?",
+    back: "Toward realistic, passionate human affairs",
+    distractors: [
+      "Exclusively toward ancient Greek and Roman gods",
+      "Toward abstract wordless electronic sound clouds",
+      "Strictly toward medieval church liturgy"
+    ],
+    why: "Focusing on ordinary human passion and jealousy led directly from Carmen into Verismo (realism) opera."
   },
 
   // =========================================================================
-  // CHAPTER 2: EARLY ROMANTIC MASTERS (10 cards)
+  // CHAPTER 2: EARLY ROMANTIC MASTERS (9 cards)
   // =========================================================================
   {
     id: "fc_007", chapter: "ch2_early_romantic", deck: "ppt3", slideNum: "Slide 5", type: "contrast",
-    front: "What is **Schubert's** defining genre, and how does his writing contrast with **Beethoven**?",
-    hint: "Singing melody vs. tight motivic blocks.",
-    back: "Master of over **600 German Lieder** (voice + piano). **Schubert = melodic**; **Beethoven = motivic/developmental**.",
-    bullets: ["Key cycles: *Die schöne Müllerin*, *Die Winterreise*, *Schwanengesang*."]
+    front: "How is Schubert's writing most commonly contrasted with Beethoven's?",
+    back: "Schubert is innately melodic; Beethoven emphasizes motivic development",
+    distractors: [
+      "Schubert wrote only operas; Beethoven wrote only Lieder",
+      "Schubert avoided melody; Beethoven wrote only waltzes",
+      "Schubert was atonal; Beethoven was Impressionist"
+    ],
+    why: "Schubert composed over 600 singing German Lieder, prized for effortless lyrical melody."
   },
   {
     id: "fc_008", chapter: "ch2_early_romantic", deck: "ppt3", slideNum: "Slide 6", type: "work",
-    front: "In Schubert's ***Erlkönig*** (`#1`), how are the 4 characters performed and what does the piano imitate?",
-    hint: "Voice + piano only.",
-    back: "**One solo singer** plays all 4 roles (Narrator, Father, Son, Erlking) over pounding **galloping-horse triplets**.",
+    front: "How are the four characters performed in Schubert's 'Erlkönig'?",
+    back: "One solo vocalist portrays all four roles with piano alone",
+    distractors: [
+      "Four separate opera singers with full orchestra",
+      "An unaccompanied male choir singing in Latin",
+      "A solo violin imitating every character"
+    ],
+    why: "The lone singer shifts register and color over relentless galloping-horse triplets in the piano.",
     trackId: 1
   },
   {
     id: "fc_009", chapter: "ch2_early_romantic", deck: "ppt3", slideNum: "Slide 7", type: "composer",
-    front: "How is **Mendelssohn's** style classified, and what genre is ***Songs without Words*** (`#4`)?",
-    hint: "Balanced, polished, lyrical piano.",
-    back: "**Conservative & 'rather classical'** (also revived Bach's *St. Matthew Passion*). ***Songs without Words*** = solo piano **character piece**.",
-    bullets: ["'Spring Song' features bright A-major grace-note strums."],
-    trackId: 4
+    front: "Which Baroque masterpiece did Mendelssohn famously revive?",
+    back: "J. S. Bach's St. Matthew Passion",
+    distractors: [
+      "Vivaldi's Four Seasons",
+      "Handel's Water Music",
+      "Monteverdi's Orfeo"
+    ],
+    why: "Mendelssohn's revival sparked the 19th-century Bach Revival while his own style stayed 'rather classical' and conservative."
   },
   {
     id: "fc_010", chapter: "ch2_early_romantic", deck: "ppt3", slideNum: "Slide 8", type: "work",
-    front: "What breaks Classical convention at the opening of **Mendelssohn's Violin Concerto in E Minor** (`#5`)?",
-    hint: "No long orchestral intro.",
-    back: "The **solo violin enters immediately** (bar 2) with a soaring E-minor melody.",
-    bullets: ["Also links movements seamlessly and moves the cadenza before the recapitulation."],
+    front: "What breaks Classical convention at the start of Mendelssohn's Violin Concerto in E Minor?",
+    back: "The solo violin enters almost immediately (bar 2)",
+    distractors: [
+      "There is no orchestra until the finale",
+      "It opens with a silent 4-minute pause",
+      "A soprano sings the opening theme"
+    ],
+    why: "Mendelssohn skips the long orchestral intro so the soaring E-minor solo violin takes the spotlight right away.",
     trackId: 5
   },
   {
-    id: "fc_011", chapter: "ch2_early_romantic", deck: "ppt3", slideNum: "Slide 9", type: "contrast",
-    front: "What do Schumann's alter egos **Eusebius** and **Florestan** represent?",
-    hint: "Dreamer vs. rebel.",
-    back: "**Eusebius** = dreamy, gentle, introspective. **Florestan** = fiery, impulsive, passionate.",
-    bullets: ["Heard in his tender Lied ***Widmung*** (`#2`) and gentle ***Träumerei*** (`#3`, *Kinderszenen* No. 7)."],
-    trackId: 3
+    id: "fc_011", chapter: "ch2_early_romantic", deck: "ppt3", slideNum: "Slide 8", type: "work",
+    front: "To which genre does Mendelssohn's 'Songs without Words' belong?",
+    back: "Solo piano character piece",
+    distractors: [
+      "German vocal song cycle",
+      "Four-act grand opera",
+      "Symphonic tone poem"
+    ],
+    why: "Despite the word 'Songs,' there is no singer — it is a lyrical piano miniature.",
+    trackId: 4
   },
   {
-    id: "fc_012", chapter: "ch2_early_romantic", deck: "ppt3", slideNum: "Slide 10", type: "term",
-    front: "Which **Schumann** piece uses **thematic coding** (spelling a name in musical pitches)?",
-    hint: "A–B-flat–E–G–G.",
-    back: "***Abegg Variations*** (German `B` = B-flat spells *A–B–E–G–G*)."
+    id: "fc_012", chapter: "ch2_early_romantic", deck: "ppt3", slideNum: "Slide 9", type: "contrast",
+    front: "What do Schumann's alter egos Eusebius and Florestan represent?",
+    back: "Eusebius = dreamy/poetic; Florestan = fiery/impulsive",
+    distractors: [
+      "Eusebius = comic opera; Florestan = sacred Mass",
+      "Eusebius = brass fanfare; Florestan = solo flute",
+      "Eusebius = atonality; Florestan = minimalism"
+    ],
+    why: "Schumann captured the gentle dreamer ('Träumerei') and passionate rebel sides of his artistic personality."
   },
   {
-    id: "fc_013", chapter: "ch2_early_romantic", deck: "ppt3", slideNum: "Slide 11", type: "work",
-    front: "What is **Paganini's** core legacy, and what plays on ***Caprice No. 24*** (`#6`)?",
-    hint: "Zero piano, zero orchestra.",
-    back: "Revolutionized **violin virtuosity** (*pizzicato*, harmonics, double stops). `#6` is **unaccompanied solo violin only**.",
+    id: "fc_013", chapter: "ch2_early_romantic", deck: "ppt3", slideNum: "Slide 10", type: "term",
+    front: "Which Schumann piano piece uses 'thematic coding' (spelling a name in musical pitches)?",
+    back: "Abegg Variations",
+    distractors: [
+      "Träumerei (Kinderszenen No. 7)",
+      "Widmung (Dedication)",
+      "Songs without Words"
+    ],
+    why: "In German pitch notation, 'B' means B-flat, spelling A–B-flat–E–G–G."
+  },
+  {
+    id: "fc_014", chapter: "ch2_early_romantic", deck: "ppt3", slideNum: "Slide 11", type: "work",
+    front: "What is the instrumentation of Paganini's Caprice No. 24?",
+    back: "Unaccompanied solo violin only",
+    distractors: [
+      "Solo piano only",
+      "Solo piano with full orchestra",
+      "Solo cello with two pianos"
+    ],
+    why: "Listening trap: Paganini = solo violin, Liszt Etude No. 6 = solo piano, Rachmaninoff Rhapsody = piano + orchestra.",
     trackId: 6
   },
   {
-    id: "fc_014", chapter: "ch2_early_romantic", deck: "ppt3", slideNum: "Slide 12", type: "composer",
-    front: "What nickname defines **Chopin**, and how did he transform the **Etude**?",
-    hint: "Almost exclusively piano.",
-    back: "**'Poet of the Piano'** — wrote almost exclusively for piano and turned technical studies into expressive **concert etudes**.",
-    bullets: ["Examples: 'Black Key,' 'Revolutionary,' and 'Butterfly' etudes."]
-  },
-  {
-    id: "fc_015", chapter: "ch2_early_romantic", deck: "ppt3", slideNum: "Slide 13", type: "work",
-    front: "How do you identify **Chopin's Nocturne (`#8`, `0:23~`)** vs. ***'Heroic' Polonaise* (`#9`)**?",
-    hint: "Dreamy 12/8 vs. proud 3/4.",
-    back: "`#8` **Nocturne Op. 9 No. 2** = swaying 12/8 singing *bel canto* melody (`0:23~`). `#9` **Polonaise Op. 53** = proud A-flat major 3/4 dance + thunderous left-hand octaves.",
+    id: "fc_015", chapter: "ch2_early_romantic", deck: "ppt3", slideNum: "Slide 12", type: "composer",
+    front: "Which composer was dubbed the 'Poet of the Piano' and wrote almost exclusively for piano?",
+    back: "Frédéric Chopin",
+    distractors: [
+      "Hector Berlioz",
+      "Giuseppe Verdi",
+      "Gustav Mahler"
+    ],
+    why: "Chopin transformed dry etudes into poetic concert art and authored the 'Heroic' Polonaise Op. 53.",
     trackId: 9
-  },
-  {
-    id: "fc_016", chapter: "ch2_early_romantic", deck: "ppt3", slideNum: "Slide 14", type: "contrast",
-    front: "Quick Compare: **Chopin** vs. **Liszt** as pianists.",
-    hint: "Salon vs. arena.",
-    back: "**Chopin** = intimate salon lyricism, conservative, piano-only. **Liszt** = flamboyant public superstar, solo recital pioneer, progressive.",
-    bullets: ["Liszt also pioneered the symphonic poem."]
   },
 
   // =========================================================================
-  // CHAPTER 3: PROGRAM VS. ABSOLUTE & FRENCH 19TH C. (9 cards)
+  // CHAPTER 3: PROGRAM VS. ABSOLUTE & FRENCH 19TH C. (8 cards)
   // =========================================================================
   {
-    id: "fc_017", chapter: "ch3_program_french", deck: "ppt3", slideNum: "Slide 15", type: "term",
-    front: "Which concert format, genre, and cyclic technique did **Franz Liszt** pioneer?",
-    hint: "Alone onstage + morphing theme.",
-    back: "**Solo recital**, **symphonic poem**, and **thematic transformation** (reshaping one recurring theme across moods).",
-    bullets: ["His thunderous playing also drove the iron-frame grand piano's evolution."]
+    id: "fc_016", chapter: "ch3_program_french", deck: "ppt3", slideNum: "Slide 15", type: "composer",
+    front: "Which pianist became Europe's first solo-recital superstar and pioneered thematic transformation?",
+    back: "Franz Liszt",
+    distractors: [
+      "Johannes Brahms",
+      "Felix Mendelssohn",
+      "Erik Satie"
+    ],
+    why: "Liszt invented the solo recital, expanded piano power, and reshaped recurring themes across single-movement symphonic poems."
   },
   {
-    id: "fc_018", chapter: "ch3_program_french", deck: "ppt3", slideNum: "Slide 16", type: "work",
-    front: "Tell **Liszt's *La Campanella* (`#10`)** apart from ***Mazeppa* (`#11`)** by ear.",
-    hint: "Little bells vs. wild horse.",
-    back: "`#10` ***La Campanella*** = high sparkling **bell notes** across wide leaps. `#11` ***Mazeppa*** = whip-crack arpeggios → furious **D-minor horse stampede**.",
+    id: "fc_017", chapter: "ch3_program_french", deck: "ppt3", slideNum: "Slide 16", type: "work",
+    front: "Which sound feature identifies Liszt's 'La Campanella'?",
+    back: "High-register sparkling 'little bell' notes across wide leaps",
+    distractors: [
+      "A slow noble cello melody over rippling pianos",
+      "Four booming French horns opening a concerto",
+      "Unaccompanied classical guitar tremolo"
+    ],
+    why: "Adapted from Paganini, 'La Campanella' imitates ringing little bells at the top of the keyboard.",
     trackId: 10
   },
   {
+    id: "fc_018", chapter: "ch3_program_french", deck: "ppt3", slideNum: "Slide 16", type: "work",
+    front: "Which Liszt work erupts from whip-crack arpeggios into a D-minor galloping horse stampede?",
+    back: "Transcendental Etude No. 4, 'Mazeppa'",
+    distractors: [
+      "Paganini Etude No. 3, 'La Campanella'",
+      "Paganini Etude No. 6",
+      "Polonaise Op. 53, 'Heroic'"
+    ],
+    why: "Programmatically depicts a rider strapped to a wild galloping horse.",
+    trackId: 11
+  },
+  {
     id: "fc_019", chapter: "ch3_program_french", deck: "ppt3", slideNum: "Slide 16", type: "contrast",
-    front: "Separate the **3 Paganini Caprice No. 24 siblings**: `#6` vs. `#12` vs. `#39`.",
-    hint: "Count the instruments.",
-    back: "`#6` **Paganini** = **solo violin** · `#12` **Liszt** = **solo piano** · `#39` **Rachmaninoff** = **piano + full orchestra** (inverted 18th Var. at `16:20~`).",
+    front: "How is Liszt's Paganini Etude No. 6 distinguished from Paganini's original and Rachmaninoff's Rhapsody?",
+    back: "It is performed on solo piano only",
+    distractors: [
+      "It is performed on unaccompanied solo violin",
+      "It combines solo piano with full orchestra",
+      "It adds a four-part Latin choir"
+    ],
+    why: "Same A-minor theme — check instrument count: solo violin (Paganini), solo piano (Liszt), piano + orchestra (Rachmaninoff).",
     trackId: 12
   },
   {
     id: "fc_020", chapter: "ch3_program_french", deck: "ppt3", slideNum: "Slide 17", type: "contrast",
-    front: "Trace the **3-step recurring melody lineage** of Progressive Romanticism.",
-    hint: "Berlioz → Liszt → Wagner.",
-    back: "**Berlioz (*idée fixe*)** → **Liszt (thematic transformation)** → **Wagner (*Leitmotif*)**.",
-    bullets: ["Progressive Romantics broke Classical form to unify huge dramatic works."]
+    front: "What is the correct 3-step lineage of recurring unifying melodies?",
+    back: "Berlioz idée fixe -> Liszt thematic transformation -> Wagner Leitmotif",
+    distractors: [
+      "Brahms fugue -> Chopin rubato -> Satie minimalism",
+      "Verdi aria -> Rossini gallop -> Puccini chorus",
+      "Cage chance -> Schoenberg tone row -> Debussy mode"
+    ],
+    why: "Each Progressive Romantic expanded how a single recurring melody unifies a giant dramatic work."
   },
   {
     id: "fc_021", chapter: "ch3_program_french", deck: "ppt3", slideNum: "Slide 17", type: "work",
-    front: "In **Berlioz's *Symphonie fantastique***, what is Mvt. 4 (`#13`) and what chant appears in Mvt. 5?",
-    hint: "Execution march + Judgment Day chant.",
-    back: "**Mvt. 4 (`#13`)** = ***March to the Scaffold*** (ends with guillotine chop). **Mvt. 5** quotes the medieval chant ***Dies irae***.",
+    front: "Which movement of Berlioz's Symphonie fantastique is 'March to the Scaffold'?",
+    back: "4th movement",
+    distractors: [
+      "1st movement",
+      "3rd movement",
+      "5th movement"
+    ],
+    why: "Mvt. 4 ends with a sudden guillotine chop; Mvt. 5 ('Witches' Sabbath') quotes the medieval Dies irae chant.",
     trackId: 13
   },
   {
-    id: "fc_022", chapter: "ch3_program_french", deck: "ppt3", slideNum: "Slide 18", type: "work",
-    front: "Contrast **Brahms's Sym. 3/III (`#14`)** vs. **Hungarian Dance No. 5 (`#15`)**.",
-    hint: "Conservative Absolute Music champion.",
-    back: "`#14` **Sym. 3/III** = bittersweet **3/8 cello melody**. `#15` **Hungarian Dance No. 5** = fiery **2/4 *csárdás*** (NOT a waltz!) with sudden stops and *rubato*.",
+    id: "fc_022", chapter: "ch3_program_french", deck: "ppt3", slideNum: "Slide 18", type: "contrast",
+    front: "Which aesthetic camp did Johannes Brahms champion against Berlioz, Liszt, and Wagner?",
+    back: "Conservative Romanticism and Absolute Music",
+    distractors: [
+      "Progressive Program Music and Music Drama",
+      "French Impressionism and whole-tone color",
+      "Italian Verismo realism opera"
+    ],
+    why: "Brahms kept Classical symphonic architecture intact, as in his lyrical 3/8 Symphony No. 3, 3rd Mvt.",
     trackId: 14
   },
   {
-    id: "fc_023", chapter: "ch3_program_french", deck: "ppt3", slideNum: "Slide 19", type: "work",
-    front: "Identify **Saint-Saëns's *'The Swan'* (`#16`)** vs. ***'The Aquarium'* (`#19`)** by timbre.",
-    hint: "Noble cello vs. sparkling bells.",
-    back: "`#16` ***Swan*** = **solo cello + two pianos**. `#19` ***Aquarium*** = rippling pianos + **glockenspiel/celesta** + flute.",
-    trackId: 16
-  },
-  {
-    id: "fc_024", chapter: "ch3_program_french", deck: "ppt3", slideNum: "Slide 19", type: "contrast",
-    front: "Compare the **Can-Can parody twins**: `#17` vs. `#18` (`7:00~`).",
-    hint: "Same tune, opposite speeds.",
-    back: "`#17` **Saint-Saëns (*'Tortoises'*)** = **slow-motion** parody with plodding piano chords. `#18` **Offenbach (*Orpheus*, `7:00~`)** = blazing **original Parisian Can-Can**.",
-    trackId: 18
-  },
-  {
-    id: "fc_025", chapter: "ch3_program_french", deck: "ppt3", slideNum: "Slide 20", type: "work",
-    front: "Match the **3 French 19th-C. masters**: **Gounod**, **Franck**, **Offenbach**.",
-    hint: "Bach melody, Violin Sonata, Operetta.",
-    back: "**Gounod** = *Ave Maria* / *Roméo et Juliette* · **Franck** = cyclic *Violin Sonata* · **Offenbach** = comic operetta (*Orpheus*, *Tales of Hoffmann*)."
+    id: "fc_023", chapter: "ch3_program_french", deck: "ppt3", slideNum: "Slide 19", type: "contrast",
+    front: "Which movement from Carnival of the Animals parodies Offenbach's fast Can-Can in slow motion?",
+    back: "Saint-Saëns's 'Tortoises'",
+    distractors: [
+      "Saint-Saëns's 'The Swan'",
+      "Saint-Saëns's 'The Aquarium'",
+      "Offenbach's Orpheus in the Underworld"
+    ],
+    why: "Offenbach plays the blazing original Can-Can (cue 7:00~); 'Tortoises' drags the exact tune to a hilarious crawl.",
+    trackId: 17
   },
 
   // =========================================================================
   // CHAPTER 4: ROMANTIC & VERISMO OPERA (8 cards)
   // =========================================================================
   {
-    id: "fc_026", chapter: "ch4_opera", deck: "ppt3", slideNum: "Slide 21", type: "contrast",
-    front: "Compare the **3 Romantic opera styles**: ***Bel Canto*** vs. ***Verismo*** vs. **Music Drama**.",
-    hint: "Beauty vs. realism vs. total art.",
-    back: "**Bel Canto** (Rossini/Bellini/Donizetti) = vocal agility & beauty · **Verismo** (Leoncavallo/Mascagni) = raw everyday realism · **Music Drama** (Wagner) = *Gesamtkunstwerk* & *Leitmotif*."
+    id: "fc_024", chapter: "ch4_opera", deck: "ppt3", slideNum: "Slide 21", type: "term",
+    front: "What does Italian 'Bel Canto' literally mean?",
+    back: "'Beautiful singing'",
+    distractors: [
+      "'Raw everyday realism'",
+      "'Total artwork'",
+      "'Speech-singing'"
+    ],
+    why: "Mastered by Rossini, Bellini, and Donizetti, Bel Canto prized agile, lyrical, ornamented vocal beauty."
   },
   {
-    id: "fc_027", chapter: "ch4_opera", deck: "ppt3", slideNum: "Slide 21", type: "work",
-    front: "Identify **Rossini's *William Tell* Overture Finale** (`#7`) by ear.",
-    hint: "Trumpet call → horse race.",
-    back: "Bright **trumpet fanfare** launching the galloping ***Lone Ranger*** finale.",
+    id: "fc_025", chapter: "ch4_opera", deck: "ppt3", slideNum: "Slide 21", type: "work",
+    front: "Which opera overture finale launches from a trumpet fanfare into the galloping 'Lone Ranger' theme?",
+    back: "Rossini's William Tell",
+    distractors: [
+      "Offenbach's Orpheus in the Underworld",
+      "Bizet's Carmen",
+      "Wagner's Lohengrin"
+    ],
+    why: "Its bright trumpet call and relentless gallop make it one of the fastest-recognized overtures on the exam.",
     trackId: 7
   },
   {
-    id: "fc_028", chapter: "ch4_opera", deck: "ppt3", slideNum: "Slide 22", type: "work",
-    front: "How did **Bizet's *Carmen*** bridge to Verismo, and tell **`#20` vs. `#21`** apart?",
-    hint: "Baritone march vs. accelerating dance.",
-    back: "*Carmen* spotlighted gritty working-class tragedy. `#20` ***Toreador*** = bold **baritone bullfighter march**. `#21` ***Gypsy Song*** = **mezzo + tambourines** speeding up wildly.",
+    id: "fc_026", chapter: "ch4_opera", deck: "ppt3", slideNum: "Slide 22", type: "work",
+    front: "Which opera bridged Romantic opera toward gritty Verismo (realism)?",
+    back: "Bizet's Carmen",
+    distractors: [
+      "Mozart's Marriage of Figaro",
+      "Rossini's William Tell",
+      "Wagner's Lohengrin"
+    ],
+    why: "Carmen spotlighted working-class jealousy and murder, sung in French ('Toreador' and 'Gypsy Song').",
     trackId: 20
   },
   {
-    id: "fc_029", chapter: "ch4_opera", deck: "ppt3", slideNum: "Slide 23", type: "contrast",
-    front: "Compare the twin **Verismo** works: ***Pagliacci* (`#22`)** vs. ***Cavalleria Rusticana* (`#23`)**.",
-    hint: "Sobbing tenor vs. zero singing.",
-    back: "`#22` **Leoncavallo (*'Vesti la giubba'*)** = weeping **tenor** clown tragedy. `#23` **Mascagni (*Intermezzo*)** = **purely instrumental** prayerful unison violins + harp.",
+    id: "fc_027", chapter: "ch4_opera", deck: "ppt3", slideNum: "Slide 23", type: "work",
+    front: "Which famous Verismo aria portrays a weeping clown singing 'Put on the Costume'?",
+    back: "Leoncavallo's 'Vesti la giubba' (Pagliacci)",
+    distractors: [
+      "Verdi's 'La donna è mobile' (Rigoletto)",
+      "Puccini's 'Nessun dorma' (Turandot)",
+      "Bizet's 'Toreador Song' (Carmen)"
+    ],
+    why: "Raw tragic minor-key emotion defines Verismo; contrast with Verdi's cheerful bouncy 3/8 Rigoletto aria.",
     trackId: 22
   },
   {
-    id: "fc_030", chapter: "ch4_opera", deck: "ppt3", slideNum: "Slide 24", type: "contrast",
-    front: "Contrast **Verdi's *Requiem 'Dies Irae'* (`#24`)** vs. ***Rigoletto 'La donna è mobile'* (`#25`)**.",
-    hint: "Sacred Mass vs. bouncy hit aria.",
-    back: "`#24` ***Dies Irae*** = **4 colossal bass-drum/brass slams + roaring Latin choir** (sacred Mass). `#25` ***La donna è mobile*** = cheerful **bouncy 3/8 tenor** aria ('Woman is fickle').",
+    id: "fc_028", chapter: "ch4_opera", deck: "ppt3", slideNum: "Slide 23", type: "work",
+    front: "How is Mascagni's Intermezzo from Cavalleria Rusticana immediately recognized?",
+    back: "Purely instrumental unison violins with harp/organ (zero singing)",
+    distractors: [
+      "Roaring Latin choir with four bass-drum slams",
+      "Blazing fast Can-Can with crashing cymbals",
+      "Coloratura soprano singing German trills"
+    ],
+    why: "It provides serene, prayerful instrumental calm right before the tragic Verismo climax.",
+    trackId: 23
+  },
+  {
+    id: "fc_029", chapter: "ch4_opera", deck: "ppt3", slideNum: "Slide 24", type: "work",
+    front: "Which Verdi masterpiece features four colossal bass-drum/brass blows and a roaring Latin choir?",
+    back: "Requiem ('Dies Irae')",
+    distractors: [
+      "Rigoletto ('La donna è mobile')",
+      "La Traviata ('Sempre libera')",
+      "Aida (Triumphal March)"
+    ],
+    why: "Verdi's Requiem is a sacred Latin Mass for the Dead rather than a staged opera.",
     trackId: 24
   },
   {
-    id: "fc_031", chapter: "ch4_opera", deck: "ppt3", slideNum: "Slide 25", type: "contrast",
-    front: "Contrast **Puccini's *Turandot* (`#26`)** vs. ***Gianni Schicchi* (`#27`)**.",
-    hint: "Triumphant tenor vs. sweet soprano.",
-    back: "`#26` ***'Nessun dorma'*** = starry **tenor + offstage chorus** → ***'Vincerò!'*** `#27` ***'O mio babbino caro'*** = gentle **soprano + harp** love plea ('Dearest Papa').",
-    trackId: 26
-  },
-  {
-    id: "fc_032", chapter: "ch4_opera", deck: "ppt3", slideNum: "Slide 25", type: "contrast",
-    front: "Separate the **3 Italian tenor arias**: `#22` vs. `#25` vs. `#26`.",
-    hint: "Sobbing vs. bouncy vs. soaring.",
-    back: "`#22` **Leoncavallo** = weeping minor-key tragedy · `#25` **Verdi** = upbeat bouncy 3/8 · `#26` **Puccini** = soaring night climax (*'Vincerò!'*).",
+    id: "fc_030", chapter: "ch4_opera", deck: "ppt3", slideNum: "Slide 24", type: "work",
+    front: "What is the literal English meaning of Verdi's bouncy tenor aria 'La donna è mobile'?",
+    back: "'Woman is fickle'",
+    distractors: [
+      "'No one shall sleep'",
+      "'Oh, my dearest papa'",
+      "'Put on the costume'"
+    ],
+    why: "Verdi kept this irresistibly catchy 3/8 tune secret until opening night of Rigoletto.",
     trackId: 25
   },
   {
-    id: "fc_033", chapter: "ch4_opera", deck: "ppt3", slideNum: "Slide 22", type: "contrast",
-    front: "Vocal Exam Shortcut: match the **3 sung languages** to their works.",
-    hint: "Listen to the language first!",
-    back: "**French**: Bizet *Carmen* (`#20`, `#21`) · **Italian**: `#22, #25, #26, #27` · **English**: Gershwin *'Summertime'* (`#56`, ONLY English vocal track!).",
-    trackId: 56
+    id: "fc_031", chapter: "ch4_opera", deck: "ppt3", slideNum: "Slide 25", type: "contrast",
+    front: "Which Puccini aria is the soaring tenor night aria climaxing on 'Vincerò!'?",
+    back: "'Nessun dorma' (from Turandot)",
+    distractors: [
+      "'O mio babbino caro' (from Gianni Schicchi)",
+      "'Vesti la giubba' (from Pagliacci)",
+      "'Summertime' (from Porgy and Bess)"
+    ],
+    why: "Contrast with Puccini's sweet, gentle soprano plea 'O mio babbino caro' from his comic opera Gianni Schicchi.",
+    trackId: 26
   },
 
   // =========================================================================
   // CHAPTER 5: NATIONALISM — CZECH, NORDIC, RUSSIAN (9 cards)
   // =========================================================================
   {
-    id: "fc_034", chapter: "ch5_nationalism", deck: "ppt3", slideNum: "Slide 26", type: "work",
-    front: "Identify the two **Czech Nationalist** landmarks: **Dvořák (`#28`)** and **Smetana**.",
-    hint: "Shark-like opening + a flowing river.",
-    back: "**Dvořák** = *New World* Sym. No. 9, 4th Mvt. (`#28`, accelerating *Jaws*-like low strings → heroic brass). **Smetana** = symphonic poem ***The Moldau***.",
+    id: "fc_032", chapter: "ch5_nationalism", deck: "ppt3", slideNum: "Slide 26", type: "work",
+    front: "Which symphony finale opens with accelerating low strings reminiscent of the 'Jaws' motif?",
+    back: "Dvořák's Symphony No. 9 'From the New World', 4th Mvt.",
+    distractors: [
+      "Tchaikovsky's Symphony No. 6 'Pathétique', 1st Mvt.",
+      "Brahms's Symphony No. 3, 3rd Mvt.",
+      "Mahler's Symphony No. 5, 4th Mvt."
+    ],
+    why: "Dvořák's pulsing minor-second tension builds into a heroic E-minor brass fanfare.",
     trackId: 28
   },
   {
-    id: "fc_035", chapter: "ch5_nationalism", deck: "ppt3", slideNum: "Slide 27", type: "work",
-    front: "Identify the **3 Nordic listening works**: **Grieg (`#29`, `#30`)** & **Sibelius (`#31`, `25:10~`)**.",
-    hint: "Timpani, sunrise flute, heavy violin stomp.",
-    back: "`#29` **Grieg Piano Concerto** = **timpani roll** + crashing minor piano · `#30` ***Morning Mood*** = flute/oboe sunrise · `#31` **Sibelius VC III (`25:10~`)** = 'polar bear polonaise' violin.",
+    id: "fc_033", chapter: "ch5_nationalism", deck: "ppt3", slideNum: "Slide 26", type: "work",
+    front: "Which Smetana symphonic poem musically depicts a great river flowing from twin springs through Prague?",
+    back: "The Moldau (Vltava)",
+    distractors: [
+      "Finlandia",
+      "Scheherazade",
+      "Danse Macabre"
+    ],
+    why: "Twin rippling flutes represent the two mountain springs uniting into the mighty river."
+  },
+  {
+    id: "fc_034", chapter: "ch5_nationalism", deck: "ppt3", slideNum: "Slide 27", type: "work",
+    front: "How does Grieg's Piano Concerto in A Minor (1st Mvt.) open?",
+    back: "Quiet timpani roll followed by descending minor piano chords",
+    distractors: [
+      "Four booming French horns before crashing chords",
+      "Wailing solo clarinet upward jazz glissando",
+      "Glittering solo harp cadenza"
+    ],
+    why: "Separates Grieg instantly from Tchaikovsky (4 French horns) and Gershwin (clarinet glissando).",
     trackId: 29
   },
   {
-    id: "fc_036", chapter: "ch5_nationalism", deck: "ppt3", slideNum: "Slide 28", type: "contrast",
-    front: "Who founded the **Russian School**, and how did ***The Five*** differ from **Tchaikovsky**?",
-    hint: "Folk nationalists vs. conservatory craft.",
-    back: "**Glinka** founded the Russian School. ***The Five* (*Mighty Handful*)** pushed native Russian folk identity; **Tchaikovsky** was conservatory-trained (NOT a member).",
-    bullets: ["Mussorgsky and Rimsky-Korsakov belonged to *The Five*."]
+    id: "fc_035", chapter: "ch5_nationalism", deck: "ppt3", slideNum: "Slide 27", type: "work",
+    front: "Which violin concerto finale (cue 25:10~) drives forward like a 'polar bear polonaise'?",
+    back: "Sibelius's Violin Concerto in D Minor, 3rd Mvt.",
+    distractors: [
+      "Mendelssohn's Violin Concerto in E Minor, 1st Mvt.",
+      "Paganini's Caprice No. 24",
+      "Elgar's 'Salut d'amour'"
+    ],
+    why: "Its heavy, thumping Nordic bass pulse distinguishes it cleanly from Mendelssohn's soaring lyricism.",
+    trackId: 31
+  },
+  {
+    id: "fc_036", chapter: "ch5_nationalism", deck: "ppt3", slideNum: "Slide 28", type: "composer",
+    front: "Who is honored as the 'Founder of the Russian School' (before 'The Five')?",
+    back: "Mikhail Glinka",
+    distractors: [
+      "Pyotr Ilyich Tchaikovsky",
+      "Sergei Rachmaninoff",
+      "Dmitri Shostakovich"
+    ],
+    why: "Glinka established native folk-inspired Russian opera; note Tchaikovsky was conservatory-trained and NOT in 'The Five.'"
   },
   {
     id: "fc_037", chapter: "ch5_nationalism", deck: "ppt3", slideNum: "Slide 28", type: "work",
-    front: "Match **Rimsky-Korsakov's** two featured works, including Track **`#32`**.",
-    hint: "Storyteller suite + buzzing scales.",
-    back: "***Scheherazade*** (violin storyteller) and ***'Flight of the Bumblebee'*** (`#32`, nonstop chromatic 16th-note buzz).",
+    front: "Which Rimsky-Korsakov showpiece uses nonstop, blindingly fast chromatic 16th-note buzzing scales?",
+    back: "'The Flight of the Bumblebee'",
+    distractors: [
+      "'The Aquarium'",
+      "'Danse Macabre'",
+      "'La Campanella'"
+    ],
+    why: "Rimsky-Korsakov (a member of 'The Five') also composed the lush Arabian Nights suite Scheherazade.",
     trackId: 32
   },
   {
     id: "fc_038", chapter: "ch5_nationalism", deck: "ppt3", slideNum: "Slide 29", type: "work",
-    front: "In **Mussorgsky's *Pictures at an Exhibition* (`#33`)**, what plays at `0:00` vs. **`3:20~`**, and who orchestrated it?",
-    hint: "Witch → cathedral bells.",
-    back: "`0:00` = ***'Baba Yaga'*** (fierce witch stomp). **`3:20~`** = ***'Great Gate of Kiev'*** (cathedral brass + bells). Orchestrated famously by **Ravel**.",
-    bullets: ["The recurring ***'Promenade'*** links each artwork together."],
+    front: "Which two movements close Mussorgsky's Pictures at an Exhibition (with cue 3:20~)?",
+    back: "'Baba Yaga' and 'The Great Gate of Kiev'",
+    distractors: [
+      "'Morning Mood' and 'Mountain King'",
+      "'Mars' and 'Jupiter'",
+      "'Tortoises' and 'The Swan'"
+    ],
+    why: "A fierce witch ride crashes straight into towering cathedral brass/bells (famously orchestrated by Ravel).",
     trackId: 33
   },
   {
     id: "fc_039", chapter: "ch5_nationalism", deck: "ppt3", slideNum: "Slide 30", type: "work",
-    front: "Name **Tchaikovsky's 3 ballets** and identify Tracks **`#34`** & **`#36`** by opening timbre.",
-    hint: "4 horns vs. solo harp cadenza.",
-    back: "Ballets: ***Swan Lake, Sleeping Beauty, Nutcracker***. `#34` **Piano Concerto No. 1** = **4 booming French horns**. `#36` ***Waltz of the Flowers*** = **solo harp cadenza** → horns.",
-    trackId: 34
-  },
-  {
-    id: "fc_040", chapter: "ch5_nationalism", deck: "ppt3", slideNum: "Slide 30", type: "work",
-    front: "What makes **Tchaikovsky's Sym. No. 6 *'Pathétique'* (`#35`, `4:50~`)** structurally unusual?",
-    hint: "Look at the ending.",
-    back: "Ends with a **slow, tragic *Adagio lamentoso* finale** instead of a joyful fast ending. Cue **`4:50~`** = aching muted-string love theme.",
+    front: "What makes Tchaikovsky's Symphony No. 6 ('Pathétique') structurally unusual?",
+    back: "It ends with a slow, tragic Adagio lamentoso finale",
+    distractors: [
+      "It contains zero string instruments",
+      "It opens with a solo alto saxophone",
+      "It is strictly four minutes of silence"
+    ],
+    why: "Instead of a triumphant fast finale, 'Pathétique' fades slowly into heartbroken silence.",
     trackId: 35
   },
   {
-    id: "fc_041", chapter: "ch5_nationalism", deck: "ppt3", slideNum: "Slide 31", type: "work",
-    front: "Identify **Rachmaninoff's Sym. 2/III (`#37`)** vs. **Piano Concerto No. 3 Finale (`#38`, `39:00~`)**.",
-    hint: "Woodwind love song vs. blazing climax.",
-    back: "`#37` **Sym. 2/III** = long swooning **solo clarinet** melody (`0:35~`). `#38` **Rach 3 Finale (`39:00~`)** = blazing, hyper-dense D-major piano whirlwind.",
-    trackId: 37
-  },
-  {
-    id: "fc_042", chapter: "ch5_nationalism", deck: "ppt3", slideNum: "Slide 31", type: "work",
-    front: "What clever trick creates the **18th Variation (`16:20~`)** in **Rachmaninoff's *Paganini Rhapsody*** (`#39`)?",
-    hint: "Flip the melody upside-down.",
-    back: "He **inverts (flips upside-down)** Paganini's sharp A-minor theme into a **slow, lush D-flat major love song**.",
+    id: "fc_040", chapter: "ch5_nationalism", deck: "ppt3", slideNum: "Slide 31", type: "work",
+    front: "What musical trick creates the famous 18th Variation (16:20~) in Rachmaninoff's Paganini Rhapsody?",
+    back: "Inverting Paganini's sharp minor theme upside-down into lush major",
+    distractors: [
+      "Playing the theme on unaccompanied guitar tremolo",
+      "Looping one unchanging snare-drum ostinato",
+      "Turning the theme into a jazz clarinet slide"
+    ],
+    why: "Flipping the pitch contour turns edgy Caprice No. 24 into a slow D-flat major love song.",
     trackId: 39
   },
 
@@ -442,57 +613,97 @@ window.FLASHCARDS = [
   // CHAPTER 6: LATE ROMANTICISM — WAGNER TO SPAIN (8 cards)
   // =========================================================================
   {
-    id: "fc_043", chapter: "ch6_late_romantic", deck: "ppt3", slideNum: "Slide 32", type: "term",
-    front: "Name **Wagner's 3 revolutionary operatic concepts**.",
-    hint: "Total artwork + recurring tags.",
-    back: "**Music Drama**, ***Gesamtkunstwerk*** (total artwork fusing all arts), and ***Leitmotif*** (short motive tagged to a character or idea)."
+    id: "fc_041", chapter: "ch6_late_romantic", deck: "ppt3", slideNum: "Slide 32", type: "term",
+    front: "What does Wagner's concept of 'Gesamtkunstwerk' mean?",
+    back: "'Total artwork' fusing music, poetry, drama, and staging",
+    distractors: [
+      "Pure instrumental music without any story",
+      "Short lyrical miniatures for parlor piano",
+      "Chance music relying on ambient room noise"
+    ],
+    why: "Wagner replaced separate opera numbers with continuous Music Drama unified by character-tagged Leitmotifs."
   },
   {
-    id: "fc_044", chapter: "ch6_late_romantic", deck: "ppt3", slideNum: "Slide 32", type: "term",
-    front: "Why is the **'Tristan chord'** a historic turning point?",
-    hint: "It delays going home.",
-    back: "Its **unresolved chromatic tension weakens functional tonality**, opening the door to 20th-century **atonality**."
+    id: "fc_042", chapter: "ch6_late_romantic", deck: "ppt3", slideNum: "Slide 32", type: "term",
+    front: "Why is Wagner's 'Tristan chord' historically revolutionary?",
+    back: "Its unresolved tension weakened traditional functional tonality",
+    distractors: [
+      "It invented the 12-bar blues progression",
+      "It brought back medieval Gregorian chant",
+      "It introduced the snare-drum Boléro ostinato"
+    ],
+    why: "Endlessly delaying harmonic resolution opened the doorway directly toward 20th-century atonality."
   },
   {
-    id: "fc_045", chapter: "ch6_late_romantic", deck: "ppt3", slideNum: "Slide 32", type: "work",
-    front: "Match **Wagner's** two listening works: **`#40`** & **`#41` (`3:20~`)** to their operas.",
-    hint: "Flying warriors vs. wedding march.",
-    back: "`#40` ***Ride of the Valkyries*** = ***Die Walküre*** (*Ring Cycle*). `#41` ***Bridal Chorus*** (`3:20~`) = ***Lohengrin***.",
+    id: "fc_043", chapter: "ch6_late_romantic", deck: "ppt3", slideNum: "Slide 32", type: "work",
+    front: "Which Wagner opera from the Ring Cycle contains 'The Ride of the Valkyries'?",
+    back: "Die Walküre",
+    distractors: [
+      "Lohengrin",
+      "Der Rosenkavalier",
+      "Aida"
+    ],
+    why: "Don't confuse with Lohengrin, which contains the famous 'Bridal Chorus' (cue 3:20~).",
     trackId: 40
   },
   {
-    id: "fc_046", chapter: "ch6_late_romantic", deck: "ppt3", slideNum: "Slide 33", type: "work",
-    front: "Which **only two instrument groups** play **Mahler's Sym. No. 5 *Adagietto*** (`#42`)?",
-    hint: "No winds, no brass, no drums.",
-    back: "**Strings + harp only** — ultra-slow, heartbreaking F-major sighs.",
+    id: "fc_044", chapter: "ch6_late_romantic", deck: "ppt3", slideNum: "Slide 33", type: "work",
+    front: "Which exact instruments perform Mahler's Symphony No. 5 Adagietto (4th Mvt.)?",
+    back: "Strings and harp only",
+    distractors: [
+      "Full brass section and timpani",
+      "Solo piano and two violins",
+      "Woodwinds and snare drum"
+    ],
+    why: "Stripping away winds, brass, and percussion creates heartbreaking, suspended F-major intimacy.",
     trackId: 42
   },
   {
-    id: "fc_047", chapter: "ch6_late_romantic", deck: "ppt3", slideNum: "Slide 34", type: "contrast",
-    front: "Distinguish **all 3 'Strausses'** (`#43`, `#44`, `#45`).",
-    hint: "One is NOT related!",
-    back: "**R. Strauss** (`#43` *Zarathustra* trumpet sunrise — **unrelated!**) · **J. Strauss Sr.** (`#44` *Radetzky March* clapping) · **J. Strauss Jr.** (`#45` *Voices of Spring* soprano waltz).",
+    id: "fc_045", chapter: "ch6_late_romantic", deck: "ppt3", slideNum: "Slide 34", type: "contrast",
+    front: "Which 'Strauss' composed the philosophical tone poem Also Sprach Zarathustra?",
+    back: "Richard Strauss (unrelated to the waltz family)",
+    distractors: [
+      "Johann Strauss Sr. (composer of Radetzky March)",
+      "Johann Strauss Jr. (the 'Waltz King')",
+      "Anton Bruckner (symphonist paired with Wagner)"
+    ],
+    why: "Classic exam trap: Richard Strauss is completely unrelated to father & son Johann Sr. and Johann Jr.",
     trackId: 43
   },
   {
-    id: "fc_048", chapter: "ch6_late_romantic", deck: "ppt3", slideNum: "Slide 34", type: "contrast",
-    front: "Quick Compare: the **3 orchestral waltzes** (`#36` vs. `#45` vs. `#57`).",
-    hint: "Harp vs. Soprano vs. Saxophone!",
-    back: "`#36` **Tchaikovsky** = **harp cadenza** (no singer) · `#45` **J. Strauss Jr.** = **coloratura soprano** singing · `#57` **Shostakovich** = smoky **alto saxophone** cabaret.",
+    id: "fc_046", chapter: "ch6_late_romantic", deck: "ppt3", slideNum: "Slide 34", type: "contrast",
+    front: "What instantly distinguishes Johann Strauss Jr.'s 'Voices of Spring Waltz' from Tchaikovsky's and Shostakovich's waltzes?",
+    back: "A solo coloratura soprano singing bright vocal fireworks",
+    distractors: [
+      "A glittering solo harp cadenza with no singer",
+      "A smoky solo alto saxophone melody",
+      "Four colossal bass-drum slams with Latin choir"
+    ],
+    why: "Harp = Tchaikovsky (#36); Soprano = J. Strauss Jr. (#45); Saxophone = Shostakovich (#57).",
     trackId: 45
   },
   {
-    id: "fc_049", chapter: "ch6_late_romantic", deck: "ppt3", slideNum: "Slide 35", type: "work",
-    front: "Match the **2 British Late-Romantic masters**: **Holst** & **Elgar (`#46`)**.",
-    hint: "5/4 planet war vs. violin greeting of love.",
-    back: "**Holst** = ***The Planets*** (*Mars* 5/4, *Jupiter*) · **Elgar** = ***Salut d'amour*** (`#46`, solo violin + piano), *Nimrod*, *Pomp and Circumstance*.",
+    id: "fc_047", chapter: "ch6_late_romantic", deck: "ppt3", slideNum: "Slide 35", type: "work",
+    front: "Which movement of Holst's suite The Planets drives forward in a menacing 5/4 meter?",
+    back: "'Mars, the Bringer of War'",
+    distractors: [
+      "'Jupiter, the Bringer of Jollity'",
+      "'Nimrod' (Elgar)",
+      "'Salut d'amour' (Elgar)"
+    ],
+    why: "Elgar represents the lyrical/ceremonial side of British Late Romanticism ('Salut d'amour', solo violin + piano).",
     trackId: 46
   },
   {
-    id: "fc_050", chapter: "ch6_late_romantic", deck: "ppt3", slideNum: "Slide 36", type: "work",
-    front: "What makes **Tárrega's *Recuerdos de la Alhambra*** (`#47`) unmistakable?",
-    hint: "Only solo guitar piece!",
-    back: "**Unaccompanied classical guitar** using rapid shimmering ***tremolo***.",
+    id: "fc_048", chapter: "ch6_late_romantic", deck: "ppt3", slideNum: "Slide 36", type: "work",
+    front: "Which technique gives Tárrega's 'Recuerdos de la Alhambra' its shimmering continuous melody?",
+    back: "Rapid solo classical guitar tremolo",
+    distractors: [
+      "Bowed violin pizzicato",
+      "Upward clarinet jazz glissando",
+      "Alternating hands on two pianos"
+    ],
+    why: "It is the ONLY unaccompanied solo classical guitar work on the Finals listening list.",
     trackId: 47
   },
 
@@ -500,125 +711,193 @@ window.FLASHCARDS = [
   // CHAPTER 7: IMPRESSIONISM — DEBUSSY, RAVEL, SATIE (6 cards)
   // =========================================================================
   {
-    id: "fc_051", chapter: "ch7_impressionism", deck: "ppt4", slideNum: "Slide 2", type: "term",
-    front: "What did **Impressionism** react **against**, and what are its **5 musical traits**?",
-    hint: "Color over thunderous drama.",
-    back: "Reacted against **Wagner's heavy Late Romanticism**. Traits: **'color' (timbre), ambiguous tonality, extended harmonies (7ths/9ths), modes/exotic scales, evocative nature/water titles**."
+    id: "fc_049", chapter: "ch7_impressionism", deck: "ppt4", slideNum: "Slide 2", type: "term",
+    front: "Against which earlier aesthetic did Debussy's French Impressionism directly react?",
+    back: "Wagner's heavy Late Romanticism",
+    distractors: [
+      "Baroque harpsichord dance suites",
+      "John Cage's aleatoric silence",
+      "Gershwin's jazz-classical fusion"
+    ],
+    why: "Instead of thunderous Wagnerian drama, Debussy favored delicate suggestion, pastel 'color,' and atmosphere."
   },
   {
-    id: "fc_052", chapter: "ch7_impressionism", deck: "ppt4", slideNum: "Slide 2", type: "contrast",
-    front: "Compare **Debussy *'Clair de lune'* (`#48`)** vs. **Ravel *'Jeux d'eau'* (`#51`)**.",
-    hint: "Still moonlight vs. splashing fountain.",
-    back: "`#48` **Debussy** = slow, misty, **still moonlight** with blurred rhythm. `#51` **Ravel** = fast, sparkling, **splashing fountain cascades**.",
+    id: "fc_050", chapter: "ch7_impressionism", deck: "ppt4", slideNum: "Slide 2", type: "term",
+    front: "Which musical toolkit defines French Impressionism?",
+    back: "Timbral 'color,' ambiguous tonality, extended chords, and exotic/whole-tone scales",
+    distractors: [
+      "Strict tonic-dominant cadences and heroic brass marches",
+      "Mandatory 12-tone serial rows banning consonance",
+      "Fast 2/4 polka rhythms with audience clapping"
+    ],
+    why: "Parallel 7th/9th chords and blurred rhythms soften classical outlines like shimmering reflections on water."
+  },
+  {
+    id: "fc_051", chapter: "ch7_impressionism", deck: "ppt4", slideNum: "Slide 2", type: "contrast",
+    front: "How do you separate Debussy's 'Clair de lune' from Ravel's 'Jeux d'eau'?",
+    back: "Clair de lune = slow still moonlight; Jeux d'eau = fast splashing fountains",
+    distractors: [
+      "Clair de lune uses brass fanfare; Jeux d'eau uses solo cello",
+      "Clair de lune is sung in English; Jeux d'eau in Latin",
+      "Both feature relentless snare-drum ostinatos"
+    ],
+    why: "Both are Impressionist solo piano pieces — listen straight away for tempo and sparkle.",
     trackId: 48
   },
   {
-    id: "fc_053", chapter: "ch7_impressionism", deck: "ppt4", slideNum: "Slide 2", type: "work",
-    front: "Which solo instrument opens **Debussy's *Prelude to the Afternoon of a Faun*** (`#49`)?",
-    hint: "Dreamy chromatic wind line.",
-    back: "A languid, free-floating **solo flute**.",
+    id: "fc_052", chapter: "ch7_impressionism", deck: "ppt4", slideNum: "Slide 2", type: "work",
+    front: "Which instrument opens Debussy's Prelude to the Afternoon of a Faun?",
+    back: "Solo flute",
+    distractors: [
+      "Solo clarinet",
+      "Four French horns",
+      "Timpani roll"
+    ],
+    why: "Its dreamy, chromatic solo flute melody is famously hailed as the spark of modern music.",
     trackId: 49
   },
   {
-    id: "fc_054", chapter: "ch7_impressionism", deck: "ppt4", slideNum: "Slide 3", type: "work",
-    front: "How does **Ravel's *Boléro*** (`#50`) break traditional Western symphonic rules?",
-    hint: "One rhythm, one giant volume dial.",
-    back: "Repeats **one snare-drum ostinato & melody** nonstop, building tension purely through **orchestration color + a massive *crescendo***.",
+    id: "fc_053", chapter: "ch7_impressionism", deck: "ppt4", slideNum: "Slide 3", type: "work",
+    front: "How does Ravel's Boléro break traditional Western symphonic rules?",
+    back: "Repeating one snare-drum ostinato and melody in a giant crescendo",
+    distractors: [
+      "Changing key and tempo in every bar",
+      "Using zero percussion instruments",
+      "Allowing players to sit silently for four minutes"
+    ],
+    why: "Orchestral timbral 'color' and sheer dynamic growth drive the entire piece until one late modulation.",
     trackId: 50
   },
   {
-    id: "fc_055", chapter: "ch7_impressionism", deck: "ppt4", slideNum: "Slide 4", type: "composer",
-    front: "What style did **Erik Satie** (*Gymnopédie No. 1*, *Gnossienne No. 1*) pioneer?",
-    hint: "Stripped away everything lush.",
-    back: "**Anti-Romantic minimalism** — ultra-sparse textures, floating repetition, zero heavy drama."
-  },
-  {
-    id: "fc_056", chapter: "ch7_impressionism", deck: "ppt4", slideNum: "Slide 3", type: "work",
-    front: "Name **Ravel's** other two major works alongside *Boléro* (`#50`) and *Jeux d'eau* (`#51`).",
-    hint: "A dead princess & a demonic piano triptych.",
-    back: "***Pavane pour une infante défunte*** and ***Gaspard de la nuit*** (also orchestrated Mussorgsky's *Pictures*)."
+    id: "fc_054", chapter: "ch7_impressionism", deck: "ppt4", slideNum: "Slide 4", type: "composer",
+    front: "Which composer pioneered anti-Romantic minimalism with sparse pieces like Gymnopédie No. 1?",
+    back: "Erik Satie",
+    distractors: [
+      "Richard Wagner",
+      "Franz Liszt",
+      "Sergei Rachmaninoff"
+    ],
+    why: "Satie stripped away lush Romantic excess, clearing the path toward modern minimalism."
   },
 
   // =========================================================================
-  // CHAPTER 8: 20TH & 21ST CENTURY MODERN (12 cards)
+  // CHAPTER 8: 20TH & 21ST CENTURY MODERN (10 cards)
   // =========================================================================
   {
-    id: "fc_057", chapter: "ch8_modern", deck: "ppt4", slideNum: "Slide 1", type: "term",
-    front: "What overarching shift defines **20th-century classical music**?",
-    hint: "Goodbye single home key.",
-    back: "The **breakdown of functional tonality** into diverse '-isms' (atonality, Primitivism, Neo-classicism, jazz fusion, aleatoric, minimalism)."
+    id: "fc_055", chapter: "ch8_modern", deck: "ppt4", slideNum: "Slide 5", type: "term",
+    front: "Which trio makes up the Second Viennese School?",
+    back: "Schoenberg, Berg, and Webern",
+    distractors: [
+      "Haydn, Mozart, and Beethoven",
+      "Debussy, Ravel, and Satie",
+      "Rossini, Bellini, and Donizetti"
+    ],
+    why: "Roughly a century after the 1st Viennese School, they pioneered atonality and 12-tone serialism."
   },
   {
-    id: "fc_058", chapter: "ch8_modern", deck: "ppt4", slideNum: "Slide 5", type: "contrast",
-    front: "Compare the **1st Viennese School** vs. the **2nd Viennese School**.",
-    hint: "Tonal balance vs. atonal serialism.",
-    back: "**1st**: Classical tonal masters (Haydn, Mozart, Beethoven). **2nd**: **Schoenberg, Berg, Webern** (atonality & 12-tone serialism)."
+    id: "fc_056", chapter: "ch8_modern", deck: "ppt4", slideNum: "Slide 5", type: "term",
+    front: "What is Schoenberg's '12-tone technique' (serialism)?",
+    back: "Ordering all 12 chromatic pitches equally with no central home key",
+    distractors: [
+      "Writing strictly on the seven white keys of C major",
+      "Improvising freely over a 12-bar blues progression",
+      "Repeating one snare-drum rhythm nonstop"
+    ],
+    why: "Schoenberg also used eerie 'speech-singing' (Sprechstimme) in his expressionist cycle Pierrot Lunaire."
   },
   {
-    id: "fc_059", chapter: "ch8_modern", deck: "ppt4", slideNum: "Slide 5", type: "term",
-    front: "Define **Atonality**, **12-Tone Technique**, and ***Sprechstimme*** (*Pierrot Lunaire*).",
-    hint: "No home key + equal 12 notes + speech-singing.",
-    back: "**Atonality** = no tonal center · **12-Tone** = strict tone row giving all 12 chromatic pitches equal weight · ***Sprechstimme*** = eerie gliding **'speech-singing'**."
-  },
-  {
-    id: "fc_060", chapter: "ch8_modern", deck: "ppt4", slideNum: "Slide 6", type: "contrast",
-    front: "Contrast **Primitivism (`#52`)** vs. **Neo-classicism (`#53`)**.",
-    hint: "Pagan fury vs. cool iron polish.",
-    back: "**Primitivism** = brutal polyrhythms & harsh dissonance (**Stravinsky** *Rite of Spring* `#52`). **Neo-classicism** = crisp Classical forms with modern bite (**Stravinsky** & **Prokofiev** *Romeo & Juliet* `#53`).",
+    id: "fc_057", chapter: "ch8_modern", deck: "ppt4", slideNum: "Slide 6", type: "work",
+    front: "Which Stravinsky ballet defines Primitivism with brutal polyrhythms and dissonant power?",
+    back: "The Rite of Spring",
+    distractors: [
+      "Romeo and Juliet",
+      "The Nutcracker",
+      "Boléro"
+    ],
+    why: "Its jagged pagan violence shocked audiences into an infamous opening-night riot.",
     trackId: 52
   },
   {
-    id: "fc_061", chapter: "ch8_modern", deck: "ppt4", slideNum: "Slide 6", type: "work",
-    front: "How do you spot **Prokofiev's *'Dance of the Knights'* (`#53`)** in 2 seconds?",
-    hint: "From *Romeo and Juliet*.",
-    back: "Heavy, sinister, iron-fisted **low-brass stomp** (`DUM... DUM-da-da-DUM!`).",
-    bullets: ["Other Prokofiev works: *Peter and the Wolf*, Piano Concerto No. 3."],
+    id: "fc_058", chapter: "ch8_modern", deck: "ppt4", slideNum: "Slide 6", type: "work",
+    front: "Which style category pairs Prokofiev's Romeo and Juliet ('Dance of the Knights') with Stravinsky's later works?",
+    back: "Neo-classicism",
+    distractors: [
+      "Impressionism",
+      "Aleatoric chance music",
+      "Nuevo Tango"
+    ],
+    why: "Neo-classicism blends crisp Classical forms and restraint with sharp modern harmony and biting weight.",
     trackId: 53
   },
   {
-    id: "fc_062", chapter: "ch8_modern", deck: "ppt4", slideNum: "Slide 7", type: "work",
-    front: "Which **2 combined -isms** define **Bartók**, and what plays on ***Romanian Folk Dances*** (`#54`, `5:40~`)?",
-    hint: "Village folk tunes + fierce rhythm.",
-    back: "**Primitivism + Nationalism** (ethnomusicology). `#54` = **string orchestra only** snapping through sharp peasant dances (`5:40~`).",
+    id: "fc_059", chapter: "ch8_modern", deck: "ppt4", slideNum: "Slide 7", type: "composer",
+    front: "Which two '-isms' combine in Béla Bartók's Romanian Folk Dances (cue 5:40~)?",
+    back: "Primitivism and Nationalism",
+    distractors: [
+      "Bel Canto and Verismo",
+      "Aleatoric chance and Minimalism",
+      "Jazz fusion and Impressionism"
+    ],
+    why: "Bartók collected authentic village folk music and fused it with driving modernist rhythms.",
     trackId: 54
   },
   {
-    id: "fc_063", chapter: "ch8_modern", deck: "ppt4", slideNum: "Slide 8", type: "work",
-    front: "What fusion defines **Gershwin**, and identify Tracks **`#55`** & **`#56`**.",
-    hint: "Clarinet slide + English blues lullaby.",
-    back: "**Jazz + Classical**. `#55` ***Rhapsody in Blue*** = wailing **solo clarinet glissando**. `#56` ***'Summertime'*** (*Porgy and Bess*) = **only English vocal track**.",
+    id: "fc_060", chapter: "ch8_modern", deck: "ppt4", slideNum: "Slide 8", type: "work",
+    front: "What unmistakable sound opens Gershwin's Rhapsody in Blue?",
+    back: "A wailing solo clarinet upward jazz glissando",
+    distractors: [
+      "Four booming French horns",
+      "A quiet timpani roll and minor piano crash",
+      "A rapid solo snare-drum ostinato"
+    ],
+    why: "Gershwin fused Jazz and Classical across Rhapsody in Blue and Porgy and Bess ('Summertime').",
     trackId: 55
   },
   {
-    id: "fc_064", chapter: "ch8_modern", deck: "ppt4", slideNum: "Slide 8", type: "contrast",
-    front: "Separate the **3 famous concerto openings**: `#29` Grieg vs. `#34` Tchaikovsky vs. `#55` Gershwin.",
-    hint: "Drums vs. horns vs. clarinet.",
-    back: "`#29` **Grieg** = **timpani roll** + minor piano crash · `#34` **Tchaikovsky** = **4 booming French horns** · `#55` **Gershwin** = **clarinet jazz glissando**."
+    id: "fc_061", chapter: "ch8_modern", deck: "ppt4", slideNum: "Slide 8", type: "work",
+    front: "What makes Gershwin's 'Summertime' unique among all vocal pieces on the Finals listening list?",
+    back: "It is the only vocal work sung in English",
+    distractors: [
+      "It is sung strictly in Latin with bass-drum slams",
+      "It uses unaccompanied German Sprechstimme",
+      "It is a purely instrumental prayer"
+    ],
+    why: "Spotting English immediately locks in 'Summertime' during blind listening.",
+    trackId: 56
   },
   {
-    id: "fc_065", chapter: "ch8_modern", deck: "ppt4", slideNum: "Slide 9", type: "contrast",
-    front: "Contrast **John Cage** (*4'33''*) vs. **György Ligeti** (*Atmosphères*, *Musica Ricercata*).",
-    hint: "Chance silence vs. sound clouds.",
-    back: "**Cage** = **Aleatoric (chance) music** — zero written notes; ambient sound *is* the piece. **Ligeti** = **Acoustic / Minimalism** — shimmering tone-cluster sound clouds."
+    id: "fc_062", chapter: "ch8_modern", deck: "ppt4", slideNum: "Slide 9", type: "term",
+    front: "What defines John Cage's Aleatoric music (exemplified by 4'33'')?",
+    back: "Elements of composition or performance are left to chance/ambient sound",
+    distractors: [
+      "Strict 12-tone pitch rows prohibiting repetition",
+      "Lush late-Romantic love songs for strings and harp",
+      "Fast Transylvanian fiddle dances"
+    ],
+    why: "In 4'33'', zero notes are played — the audience's environmental sounds become the music."
   },
   {
-    id: "fc_066", chapter: "ch8_modern", deck: "ppt4", slideNum: "Slide 10", type: "work",
-    front: "Match **Shostakovich (`#57`)**, **Villa-Lobos**, and **Barber** to their flagship works.",
-    hint: "Alto sax waltz, Bach + folk soprano, slow grieving strings.",
-    back: "**Shostakovich** = ***Waltz No. 2*** (`#57`, smoky **alto saxophone** cabaret) & Sym. 10 · **Villa-Lobos** = *Bachianas Brasileiras No. 5* · **Barber** = *Adagio for Strings* (*Platoon*).",
+    id: "fc_063", chapter: "ch8_modern", deck: "ppt4", slideNum: "Slide 10", type: "work",
+    front: "Which instrument gives Shostakovich's Waltz No. 2 its bittersweet cabaret character?",
+    back: "Solo alto saxophone",
+    distractors: [
+      "Glittering solo harp",
+      "High coloratura soprano",
+      "Solo classical guitar"
+    ],
+    why: "Alto sax = Shostakovich (#57); Soprano = J. Strauss Jr. (#45); Harp = Tchaikovsky (#36).",
     trackId: 57
   },
   {
-    id: "fc_067", chapter: "ch8_modern", deck: "ppt4", slideNum: "Slide 11", type: "work",
-    front: "What style and groove drive **Piazzolla's *Libertango*** (`#58`)?",
-    hint: "Bandoneón + syncopation.",
-    back: "***Nuevo Tango*** ('New Tango') — driving **minor-key `3+3+2` groove** powered by the **bandoneón**.",
+    id: "fc_064", chapter: "ch8_modern", deck: "ppt4", slideNum: "Slide 11", type: "work",
+    front: "Which style and lead instrument define Astor Piazzolla's Libertango?",
+    back: "Nuevo Tango driven by the bandoneón",
+    distractors: [
+      "Bel Canto opera led by coloratura soprano",
+      "Impressionism led by solo flute",
+      "East-West concerto led by Chinese zheng"
+    ],
+    why: "Piazzolla fused tango's driving 3+3+2 groove with jazz and Classical counterpoint.",
     trackId: 58
-  },
-  {
-    id: "fc_068", chapter: "ch8_modern", deck: "ppt4", slideNum: "Slide 11", type: "work",
-    front: "Match **Tan Dun**, **Takemitsu Tōru**, and **Yun Isang** to their signature East–West works.",
-    hint: "Plucked zither, shimmering rain, court gestures.",
-    back: "**Tan Dun** = *Zheng Concerto* · **Takemitsu** = *Rain Spell* · **Yun Isang** = *Réak*."
   }
 ];
